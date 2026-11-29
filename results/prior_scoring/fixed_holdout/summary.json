@@ -1,0 +1,57 @@
+{
+  "fit": {
+    "fit_protocol_sha256": "6350a1b307f5ef93b67e4dde376239537e2d677274bd4987685561fc302846b8",
+    "scores_sha256": "dd7cdda340964d39486c584e5674b2619f24ec7adfa443bb528e241b91ed9714",
+    "role_ids_sha256": "140997bc43e639e7071c5ae2c7a7795a47db3ec0db0265708649a5333d26d801"
+  },
+  "primary_setting": {
+    "history": 1,
+    "training_weight": 10,
+    "mixture_share": 0.6
+  },
+  "primary_ratio": 1.4529877041710715,
+  "equations_above_one": 104,
+  "median_ratio": 1.1313036356291597,
+  "test": 182,
+  "training": 510,
+  "grid_settings": 1260,
+  "grid_above_one": 1195,
+  "grid_all_branches_above_one": 734,
+  "branches": {
+    "QM": {
+      "ratio": 1.1691253711774747,
+      "targets": 38,
+      "above_one": 20
+    },
+    "EM": {
+      "ratio": 1.125119400633969,
+      "targets": 73,
+      "above_one": 37
+    },
+    "Waves+optics": {
+      "ratio": 0.8292181444133953,
+      "targets": 28,
+      "above_one": 11
+    },
+    "Mechanics": {
+      "ratio": 1.5601419040411344,
+      "targets": 24,
+      "above_one": 14
+    },
+    "Thermo": {
+      "ratio": 2.345461910657526,
+      "targets": 16,
+      "above_one": 13
+    },
+    "Fluid+continuum": {
+      "ratio": 4.165495588232719,
+      "targets": 15,
+      "above_one": 9
+    },
+    "Astrophysics": {
+      "ratio": 2.9301776833127393,
+      "targets": 18,
+      "above_one": 14
+    }
+  }
+}
