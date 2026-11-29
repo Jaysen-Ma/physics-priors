@@ -1,0 +1,505 @@
+{
+  "rank_counts_sha256": "1877c9b5f621e8c10069c068830f93e458e47f762aa67e4979e6e663a1cfe6a7",
+  "zipf_mandelbrot_max_offset": 1000000,
+  "collections": {
+    "branches": [
+      {
+        "id": "astrophysics",
+        "label": "Astrophysics and cosmology",
+        "n_equations": 137,
+        "counts": [
+          422,
+          351,
+          222,
+          174,
+          159,
+          91,
+          52,
+          47,
+          42,
+          33,
+          22,
+          20,
+          16,
+          12,
+          10,
+          6,
+          4,
+          4,
+          1
+        ],
+        "exponential": {
+          "beta": 0.29167488366414435,
+          "log_rmse": 0.24976026524068307
+        },
+        "zipf_mandelbrot": {
+          "alpha": 291677.5534016485,
+          "offset": 1000000,
+          "offset_bound_reached": true,
+          "curvature": 9.99999000001e-07,
+          "first_rank_slope": 0.2916772617243868,
+          "log_rmse": 0.2497612423285586
+        }
+      },
+      {
+        "id": "QM",
+        "label": "Quantum mechanics",
+        "n_equations": 231,
+        "counts": [
+          756,
+          573,
+          240,
+          216,
+          194,
+          132,
+          102,
+          91,
+          81,
+          76,
+          31,
+          30,
+          26,
+          22,
+          3,
+          3,
+          2
+        ],
+        "exponential": {
+          "beta": 0.3279012203238312,
+          "log_rmse": 0.4657168498309173
+        },
+        "zipf_mandelbrot": {
+          "alpha": 327903.8743471641,
+          "offset": 1000000,
+          "offset_bound_reached": true,
+          "curvature": 9.99999000001e-07,
+          "first_rank_slope": 0.3279035464436177,
+          "log_rmse": 0.4657190100608194
+        }
+      },
+      {
+        "id": "Waves+optics",
+        "label": "Waves and optics",
+        "n_equations": 167,
+        "counts": [
+          579,
+          380,
+          169,
+          159,
+          129,
+          118,
+          77,
+          63,
+          41,
+          29,
+          24,
+          20,
+          18,
+          3,
+          2,
+          2
+        ],
+        "exponential": {
+          "beta": 0.3478765281291955,
+          "log_rmse": 0.40584519265644364
+        },
+        "zipf_mandelbrot": {
+          "alpha": 347879.19863317464,
+          "offset": 1000000,
+          "offset_bound_reached": true,
+          "curvature": 9.99999000001e-07,
+          "first_rank_slope": 0.3478788507543239,
+          "log_rmse": 0.40584715370652896
+        }
+      },
+      {
+        "id": "EM",
+        "label": "Electromagnetism",
+        "n_equations": 450,
+        "counts": [
+          1599,
+          1161,
+          505,
+          487,
+          346,
+          337,
+          155,
+          146,
+          81,
+          60,
+          51,
+          27,
+          24,
+          21,
+          11,
+          8,
+          6,
+          6,
+          1
+        ],
+        "exponential": {
+          "beta": 0.35367658264896135,
+          "log_rmse": 0.2917846409366924
+        },
+        "zipf_mandelbrot": {
+          "alpha": 353679.76327279815,
+          "offset": 1000000,
+          "offset_bound_reached": true,
+          "curvature": 9.99999000001e-07,
+          "first_rank_slope": 0.35367940959338856,
+          "log_rmse": 0.2917859099603772
+        }
+      },
+      {
+        "id": "fluid",
+        "label": "Fluid and continuum mechanics",
+        "n_equations": 90,
+        "counts": [
+          348,
+          209,
+          162,
+          125,
+          49,
+          47,
+          38,
+          21,
+          20,
+          16,
+          12,
+          10,
+          4,
+          3,
+          2,
+          1,
+          1
+        ],
+        "exponential": {
+          "beta": 0.35971250382917996,
+          "log_rmse": 0.22154247530756851
+        },
+        "zipf_mandelbrot": {
+          "alpha": 359715.4450637191,
+          "offset": 1000000,
+          "offset_bound_reached": true,
+          "curvature": 9.99999000001e-07,
+          "first_rank_slope": 0.3597150853486338,
+          "log_rmse": 0.22154337838320912
+        }
+      },
+      {
+        "id": "Mechanics",
+        "label": "Mechanics",
+        "n_equations": 154,
+        "counts": [
+          555,
+          285,
+          154,
+          122,
+          107,
+          83,
+          73,
+          56,
+          33,
+          29,
+          16,
+          15,
+          12,
+          3,
+          1,
+          1
+        ],
+        "exponential": {
+          "beta": 0.3685394067745574,
+          "log_rmse": 0.4614916510889959
+        },
+        "zipf_mandelbrot": {
+          "alpha": 368542.2065763321,
+          "offset": 1000000,
+          "offset_bound_reached": true,
+          "curvature": 9.99999000001e-07,
+          "first_rank_slope": 0.3685418380344941,
+          "log_rmse": 0.46149412141467355
+        }
+      },
+      {
+        "id": "Thermo",
+        "label": "Thermodynamics and kinetic theory",
+        "n_equations": 96,
+        "counts": [
+          372,
+          275,
+          116,
+          103,
+          51,
+          37,
+          31,
+          23,
+          23,
+          16,
+          6,
+          5,
+          2,
+          2,
+          1,
+          1
+        ],
+        "exponential": {
+          "beta": 0.39872635730105693,
+          "log_rmse": 0.2544873974716795
+        },
+        "zipf_mandelbrot": {
+          "alpha": 398729.4306755276,
+          "offset": 1000000,
+          "offset_bound_reached": true,
+          "curvature": 9.99999000001e-07,
+          "first_rank_slope": 0.39872903194649567,
+          "log_rmse": 0.25448785026357057
+        }
+      }
+    ],
+    "single_branch_collections": [
+      {
+        "id": "inflation",
+        "label": "Inflationary potentials",
+        "n_equations": 70,
+        "counts": [
+          365,
+          219,
+          168,
+          166,
+          81,
+          69,
+          57,
+          56,
+          45,
+          30,
+          26,
+          25,
+          24,
+          17,
+          8,
+          4,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "exponential": {
+          "beta": 0.2668559316941156,
+          "log_rmse": 0.33117482352365185
+        },
+        "zipf_mandelbrot": {
+          "alpha": 117.04459333257003,
+          "offset": 426.9772729450953,
+          "offset_bound_reached": false,
+          "curvature": 0.002336572671531296,
+          "first_rank_slope": 0.2734831981313773,
+          "log_rmse": 0.3307344029172089
+        }
+      },
+      {
+        "id": "fr",
+        "label": "$f(R)$ modified gravity, all forms",
+        "n_equations": 37,
+        "counts": [
+          232,
+          96,
+          85,
+          68,
+          49,
+          45,
+          19,
+          15,
+          7,
+          7,
+          5,
+          4,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "exponential": {
+          "beta": 0.27039863223976873,
+          "log_rmse": 0.5589273600577339
+        },
+        "zipf_mandelbrot": {
+          "alpha": 3.760542329972009,
+          "offset": 4.828214986315521,
+          "offset_bound_reached": false,
+          "curvature": 0.17157912025345168,
+          "first_rank_slope": 0.6452305446524627,
+          "log_rmse": 0.28264559618076013
+        }
+      },
+      {
+        "id": "fr_one",
+        "label": "$f(R)$ modified gravity, one of 16 variants",
+        "n_equations": 22,
+        "counts": [
+          143,
+          60,
+          52,
+          32,
+          30,
+          30,
+          18,
+          12,
+          7,
+          6,
+          5,
+          3,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "exponential": {
+          "beta": 0.2979331460731783,
+          "log_rmse": 0.29569609933996766
+        },
+        "zipf_mandelbrot": {
+          "alpha": 7.505999676413597,
+          "offset": 16.79516453448882,
+          "offset_bound_reached": false,
+          "curvature": 0.056195040965308266,
+          "first_rank_slope": 0.4217999593016527,
+          "log_rmse": 0.23513811417699254
+        }
+      }
+    ],
+    "mixed_branch_collections": [
+      {
+        "id": "wiki",
+        "label": "Wikipedia",
+        "n_equations": 76,
+        "counts": [
+          351,
+          185,
+          107,
+          103,
+          66,
+          43,
+          38,
+          36,
+          22,
+          12,
+          11,
+          10,
+          7,
+          7,
+          6,
+          2,
+          1
+        ],
+        "exponential": {
+          "beta": 0.31444315854776156,
+          "log_rmse": 0.2794153156408867
+        },
+        "zipf_mandelbrot": {
+          "alpha": 314445.77344039426,
+          "offset": 1000000,
+          "offset_bound_reached": true,
+          "curvature": 9.99999000001e-07,
+          "first_rank_slope": 0.31444545899493526,
+          "log_rmse": 0.2794154118938283
+        }
+      },
+      {
+        "id": "feynman",
+        "label": "AI Feynman benchmark",
+        "n_equations": 100,
+        "counts": [
+          333,
+          255,
+          138,
+          114,
+          113,
+          80,
+          36,
+          30,
+          18,
+          11,
+          10,
+          9,
+          9,
+          5,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "exponential": {
+          "beta": 0.34169717812850764,
+          "log_rmse": 0.23583503194730848
+        },
+        "zipf_mandelbrot": {
+          "alpha": 74.95370738177687,
+          "offset": 210.39818828766332,
+          "offset_bound_reached": false,
+          "curvature": 0.00473040950870986,
+          "first_rank_slope": 0.35456173011181374,
+          "log_rmse": 0.23466052850605532
+        }
+      },
+      {
+        "id": "feynman_all",
+        "label": "Expanded Feynman",
+        "n_equations": 1016,
+        "counts": [
+          3493,
+          2302,
+          986,
+          846,
+          742,
+          718,
+          387,
+          379,
+          196,
+          181,
+          142,
+          114,
+          81,
+          31,
+          26,
+          16,
+          13,
+          11,
+          6,
+          2,
+          2,
+          1
+        ],
+        "exponential": {
+          "beta": 0.35357588810550206,
+          "log_rmse": 0.33852479810181013
+        },
+        "zipf_mandelbrot": {
+          "alpha": 353579.4451152495,
+          "offset": 1000000,
+          "offset_bound_reached": true,
+          "curvature": 9.99999000001e-07,
+          "first_rank_slope": 0.35357909153615796,
+          "log_rmse": 0.3385299461151157
+        }
+      }
+    ]
+  }
+}

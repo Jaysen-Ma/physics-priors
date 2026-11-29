@@ -70,6 +70,14 @@ The saved decay-rate figures and data under `results/exponential_fit/` use the C
 
 The manuscript's main branch figure includes a merged fluid sample of 90 expressions. The [fluid roster](../data/fluid_branch.csv) gives the catalogue IDs for the Feynman and Wikipedia expressions, plus the transcriptions, sources, and variable and constant classifications for the 25 additions. Refit this branch alone with `physics-priors-fit --fluid-branch-only`. The command updates the [fluid decay-rate estimate](../results/exponential_fit/fluid_branch.json) and redraws the figure using the [saved comparison estimates](../results/exponential_fit/branch_plot_reference.json).
 
+To fit both rank laws for Appendix B, run the comparison on the [operator counts behind the main decay-rate figure](../results/exponential_fit/figure2_rank_counts.json).
+
+```bash
+.venv/bin/python -m physics_priors.analysis.rank_law_comparison
+```
+
+This regenerates the [fit parameters and log errors](../results/exponential_fit/rank_law_comparison.json) and the combined appendix figure. The Zipf–Mandelbrot fit caps the rank shift at 10⁶ to report finite parameters for curves near the exponential limit.
+
 ## Reproduce the SBI intervals
 
 Use a separate Python 3.12 environment for the simulation-based inference comparison in Section 3.2.1.
@@ -86,19 +94,21 @@ The command uses 100 Feynman benchmark expressions, the 41 released Wikipedia ex
 
 Each run writes a summary and a posterior density grid for each collection to `results/sbi/run/`. Use `--collection` to select one or more collections and `--output` to choose a new directory. Changing `--beta-min` or `--beta-max` changes the prior and regenerates the training simulations. The resulting posterior intervals describe uncertainty under the simulator and the chosen prior.
 
-## Reproduce the seven-branch prior comparison
+## Reproduce the fixed-holdout prior comparison
 
-Run from the checkout using the analysis environment installed above.
+The [study split](../data/catalog/prior_split.json) identifies the 510 training and 182 test equations, the 359 documented exclusions and the 39 cases withheld while their physical dependencies remain unresolved. Each exclusion links to its affected test equations. The [formula roster](../data/priors/seven_branch_folds.json) supplies the expression trees and branch labels through its `rows` field. The fixed-holdout study takes its assignments from the study split.
+
+The [saved Katz scores](../results/prior_scoring/fixed_holdout/scores.csv.gz) give pooled and branch-weighted whole-tree log probabilities for each of the 212 test equation–label pairs at fourteen history lengths. One pooled fit counts each training equation once. Each branch fit counts training equations carrying that label a total of $w$ times and every other training equation once. The scorer combines the two probabilities with mixture share $\alpha$. To regenerate the results and the fourteen tables in Appendix D from the saved fits, run
 
 ```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/physics-priors-compare-seven-branches --workers 4
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m physics_priors.analysis.discovery_holdout
 ```
 
-The [frozen fold plan](../data/priors/seven_branch_folds.json) records all 1,090 formulas, their source IDs, branch labels, reviewed groups, and the ordered expression trees supplied to the model. It lists the exact training and test IDs in each fold. The scorer verifies the plan and excludes every formula in a held-out formula's reviewed group from that fold's training set. Each formula appears in the test set once, together with all its labels. Formulas describing different physical relations can share an encoded tree.
+The command writes `summary.json`, `grid.csv` and `prior_grid_tables.tex` to `.scratch/discovery-holdout-tables/`. At the primary setting (one history slot, tenfold training weight, 60% mixture share), the geometric mean across 182 equations is 1.453. For an equation with multiple labels, its contribution is the mean of its label-specific log ratios before averaging across equations. The [tables in the write-up](../writeup/generated/prior_grid_tables.tex) use the equation-weighted ratio and the number of branches above one for each setting.
 
-The command refits all ten model variants at eightfold branch weighting and a 25% whole-expression blend. It writes the paired log probabilities by formula and branch and compares the resulting ratios against the [Section 4 reference](../results/prior_scoring/expanded_fluid_cv.json). The output summary also records whether each score file has the archived checksum. Choose a new directory with `--output` for another run. The default is `.scratch/seven_branch_cv/`.
+### Earlier six-fold comparison
 
-To reproduce the [weight and mixture ablation](../results/prior_scoring/expanded_fluid_ablation.json), add `--ablation --output .scratch/seven_branch_ablation`. This refits the models for the whole weight sweep, verifies the reported appendix values, and saves the full grid.
+The six-fold grid was used for model development. The archived fold assignments are in the [formula roster](../data/priors/seven_branch_folds.json). Run `physics-priors-compare-seven-branches --numeric-leaves --ablation --workers 4` to reproduce the [earlier six-fold grid](../results/prior_scoring/expanded_fluid_numeric_grid.csv).
 
 ## Reproduce the earlier Feynman-only comparison
 

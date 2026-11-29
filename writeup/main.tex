@@ -25,44 +25,42 @@
 \end{center}
 
 \begin{abstract}
-Bayesian symbolic regression uses a prior to express which equation forms are plausible before considering the data, and such a prior can be learned from a curated collection of scientific equations. In physics, ranked operator frequencies have been found to decline more slowly in a collection of inflationary potentials than in broader physics collections. This raises the question of whether physics equations have different statistical signatures across domains, which might explain the difference in decay rates. We revisit the gap using direct log least squares, a computationally simpler approach than training a simulation-based estimator. The gap persists after changes to constant conventions. To analyse a larger collection of expressions, we expand the Feynman collection to about 1,000 expressions, with 967 assigned to six branches. We also build a corpus of 37 expressions for proposed $f(R)$ modified-gravity models and include 76 formulas from Wikipedia's list of scientific equations named after people and 70 potentials from Encyclopaedia Inflationaris. We created a public formula catalogue for searching expressions, tracing their sources, inspecting expression trees and operator counts, and exploring plots of decay rate against complexity. We estimate exponential decay rates and nominal 95\% bootstrap intervals for the collections and branches. The estimates suggest that the decay rate varies across branches of physics. Variation in operator use motivates asking whether adapting a symbolic regression prior to a specific branch gives more probability to the functional forms of equations from that branch. We test this using six-fold cross-validation on 1,090 formulas from Feynman, Wikipedia, and curated collections in astrophysics and fluid mechanics. Across ten variants of a Katz back-off model, the branch-dependent prior gives more training weight to formulas from the relevant branch in the same training set. It assigns 1.25 times as much probability as the pooled prior on a geometric-average basis. The ratio exceeds one in every branch for all ten variants.
+Bayesian symbolic regression uses a prior to express which equation forms are plausible before considering the data. Such a prior can be learned from a collection of scientific equations. Earlier work found that ranked operator frequencies decline more slowly in inflationary potentials than in broader physics collections. To investigate proposed explanations for this gap, we built a public formula catalogue. We expanded the AI Feynman benchmark to 1,016 expressions using equations from all three volumes of \textit{The Feynman Lectures on Physics}, expanded the Wikipedia collection of named equations, and consolidated the inflationary potentials from \textit{Encyclopaedia Inflationaris}. We also curated collections in modified gravity, astrophysics and continuum mechanics. The catalogue lets readers trace formulas to their sources and inspect their expression trees, operator counts and associated data. The fitted decay rates suggest differences in the statistical patterns of operator use across physics branches. This motivates adapting a prior to the known branch of a symbolic regression task to give the underlying equation form more prior probability. From 1,090 formulas across seven branches, we hold out 182 and use a review of physical dependencies to select 510 training formulas. Both priors learn from the same training formulas, with the branch-dependent prior giving greater weight to those carrying the target branch label. We compare the probabilities assigned to each held-out equation form and give each equation equal weight in the overall geometric mean. At the setting chosen in earlier exploratory work, the branch-dependent prior assigns 45.3\% more probability on this scale, with gains in six of seven branches. Across fourteen Katz context lengths and 90 combinations of training weight and mixture share, the overall ratio exceeds one in 1,195 of 1,260 comparisons (94.8\%). Fine-tuning the Katz back-off prior with branch information thus gives higher probability, on average, to held-out equation forms in this collection.
 \end{abstract}
 
 \section{Introduction}
-Symbolic regression searches for equations that explain observations and make testable predictions. In Bayesian symbolic regression, a prior expresses which equation forms are plausible before considering the data. These preferences can be learned from existing equations. Guimer\`a et al. constructed a prior from operator counts in 4,080 mathematical expressions collected from Wikipedia. Bartlett et al. trained a language model on 161 scientific equations to learn how operators are arranged within expression trees~\citep{guimera2020,bartlett2023}.
+Symbolic regression searches for equations that explain observations and make testable predictions. In Bayesian symbolic regression, a prior over equation forms expresses which mathematical structures are plausible before the measurements are considered. One way to construct such a prior is to learn from equations already used in science. Guimer\`a et al. used operator counts from 4,080 mathematical expressions collected from Wikipedia. Bartlett et al. trained a Katz back-off language model on 161 scientific equations to learn which operators tend to occur together and how they are arranged in an expression tree~\citep{guimera2020,bartlett2023}.
 
-Constantin et al. found that the ranked frequencies of mathematical operators in physics equations follow an approximate exponential decay law, which they call a meta-law. This is analogous to Zipf's law in natural language, where word frequencies decline with rank according to a power law. They represented each expression as a tree, counted occurrences of each operator type, and ranked the types from most to least frequent. The fitted law has the form
+Constantin et al. identified a statistical regularity in the use of mathematical operators across collections of physics equations. They counted the occurrences of each operator type in a collection and ranked the types from most to least frequent. This is analogous to ranking words by frequency in a language, where Zipf's law describes a power-law decline. For the physics collections, Constantin et al. found that the frequency $f(r)$ at rank $r$ followed an approximate exponential law, which they proposed as a meta-law for physics equations~\citep{constantin2026}
 \[
-f(r)\propto e^{-\beta r},
+f(r)\propto e^{-\beta r}
 \]
-where $f(r)$ is the frequency at rank $r$ and $\beta$ is the decay rate~\citep{constantin2026}.
+At $\beta=0$, all observed operator types have the same fitted frequency. As $\beta$ increases, a few common types account for a larger share of the occurrences. Constantin et al. reported $\beta\approx 1/3$ for the Feynman benchmark, Wikipedia's named equations and the \textit{Cambridge Handbook of Physics Formulas}. For the potentials in \textit{Encyclopaedia Inflationaris}, they reported a slower decline, with $\beta\approx 1/4$~\citep{constantin2026,martin2014}.
 
-At $\beta=0$, all operator types in the fit have the same frequency. At large $\beta$, most occurrences are concentrated among the few most frequent types. Constantin et al. found decay rates of about $\beta=1/3$ for the Feynman benchmark, the Wikipedia equations and the \textit{Cambridge Handbook of Physics Formulas}. The potentials in \textit{Encyclopaedia Inflationaris} had a lower decay rate of about $\beta=1/4$. The three broader collections bring together equations from several branches of established physics. \textit{Encyclopaedia Inflationaris} collects proposed potentials for single-field slow-roll inflation. Its expressions describe a single physical quantity in a speculative area of high-energy cosmology and are written using natural units~\citep{constantin2026,martin2014}.
+Several features distinguish the inflationary collection. The three broader collections draw on many branches of established physics. The inflationary collection describes a single physical quantity, the potential of the inflaton field, through proposed models of single-field slow-roll inflation. These models use natural units and typically share an amplitude prefactor. Constantin et al. also raised the possibility that $\beta$ varies with energy scale~\citep{constantin2026}. We revisit the gap by fitting the exponential law directly to the log frequencies and resampling whole expressions to estimate uncertainty. This computationally simpler alternative to simulation-based inference closely reproduces the published difference between the Feynman and inflationary point estimates.
 
-We revisit the gap to examine whether a common decay rate can describe equations across physics, a question that informs whether we should build one prior for physics or adapt it to individual branches. We estimate the decay rate by least squares on the log frequencies and estimate uncertainty by resampling whole equations. This computationally simpler procedure gives rates close to the published simulation-based estimates for the Feynman benchmark and the inflationary potentials and reproduces the gap between them~\citep{constantin2026}.
+To examine these possible factors, we built a public formula catalogue. We expanded the 100-expression AI Feynman benchmark to 1,016 expressions using all three volumes of \textit{The Feynman Lectures on Physics}~\citep{udrescu2020,feynman}. We expanded the Wikipedia collection to 76 named equations, consolidated 70 inflationary potentials and curated 37 proposed $f(R)$ modified-gravity functions. We also assembled 143 expressions in astrophysics and cosmology and added 25 sourced formulas to the Feynman and Wikipedia equations in fluid and continuum mechanics. The catalogue links formulas to their sources and records their expression trees, operator counts and, where applicable, branch labels.
 
-To make the comparisons reproducible and support further analysis, we curate a formula catalogue that includes the 100-expression Feynman benchmark, 76 equations from Wikipedia, 70 inflationary potentials and 37 expressions for proposed $f(R)$ gravity models. We expand the Feynman benchmark with formulas from all three volumes of \textit{The Feynman Lectures on Physics}, bringing the collection to about 1,000 expressions, of which 967 are assigned to six physics branches~\citep{udrescu2020,feynman}. The \href{https://jaysen-ma.github.io/physics-priors/data/catalog/index.html}{public formula catalogue} lets readers search expressions, trace their sources, inspect expression trees and operator counts, and explore plots of decay rate against expression complexity.
+Setting $c=\hbar=1$ where applicable and removing the common amplitude prefactor from the inflationary potentials changes the fitted Feynman--inflation gap only slightly. The $f(R)$ models offer a comparison with another collection of proposed forms for a single physical quantity~\citep{sotiriou2010}. Its fitted decay rate is close to that of the inflationary potentials, but its bootstrap interval spans both the inflationary and Feynman estimates. The two collections share both a narrow physical focus and the use of hypothetical models, so their comparison leaves the contributions of these factors unresolved.
 
-We first examine whether the gap is sensitive to constant conventions. Setting $c=\hbar=1$ where applicable and removing the common amplitude prefactor from the inflationary potentials changes the gap with the Feynman benchmark very little. The $f(R)$ collection, another set of proposed forms for a single physical quantity, gives a similarly low fitted rate~\citep{sotiriou2010}. With 37 expressions, its bootstrap interval is wide enough to span both the inflationary and Feynman benchmark estimates. The comparison leaves the cause of the gap open.
+The suggestion that $\beta$ might vary with energy scale raises a broader question about pooling equations across physics. A single rate fitted to a mixed collection can obscure differences among its branches. Across the seven branches in our catalogue comparison, the fitted rates range from $0.292$ for astrophysics and cosmology to $0.399$ for thermodynamics and kinetic theory. We treat this spread as descriptive evidence and leave open whether the branches share a common underlying decay rate. The decay rate summarises how often operators occur but does not record their relative positions in an expression tree, so operator arrangements could differ substantially even between branches with similar rates.
 
-Constantin et al. also suggested that $\beta$ could vary with energy scale~\citep{constantin2026}. The three broader collections pool equations from several fields, so fitting a single rate to each collection may obscure differences between its constituent branches. We therefore estimate the decay rate for seven physics branches. We draw on the expanded Feynman collection and broaden the fluid and continuum mechanics sample with equations from Wikipedia and additional sources. We also include the separately curated astrophysics and cosmology collection. The resulting estimates are highest for thermodynamics and kinetic theory and lowest for astrophysics and cosmology.
+To test whether knowing the branch helps predict these arrangements, we compare two Katz priors on a fixed set of 182 equations. We reserve approximately one sixth of the formulas in each branch and review the remaining equations for dependencies on the held-out laws. For example, if a derivation starts by assuming a held-out law, its result could reveal that law to a prior trained on it. After review, both priors learn from the same 510 formulas. The pooled prior counts each formula once. For the branch-dependent prior, we give greater training weight to formulas labelled with the relevant branch, then mix the resulting model's probability for each complete tree with the pooled probability.
 
-This variation motivates building a prior for a new symbolic regression task that is adapted to its known physics branch. We compare a pooled prior that learns operator arrangements across all training branches with a branch-dependent prior that gives greater training weight to formulas from the relevant branch in the same training set.
+We compare the probabilities assigned to the recorded form of each held-out equation. Each equation counts once in the overall geometric mean, including those with more than one branch label. At the previously chosen setting, the branch-dependent prior assigns 1.453 times as much probability as the pooled prior on this scale. The ratio exceeds one in six of the seven branches and in 1,195 of 1,260 settings overall. These results suggest that adapting the prior to a known branch helps describe the forms of held-out physics equations.
 
-We evaluate both priors on 1,090 formulas using six-fold cross-validation. We exclude training expressions that share a reviewed formula group with a held-out expression. Across ten Katz model variants, the branch-dependent prior assigns 1.25 times as much probability as the pooled prior on a geometric-average basis. All ten variants yield higher average probabilities in each of the seven branches.
-
-Section~\ref{sec:data} describes the sources of the formula catalogue and how we selected expressions. It explains how we assigned Feynman formulas to physics branches and what the public formula catalogue records. Section~\ref{sec:decay} explains how we estimate exponential decay rates and their uncertainty. We revisit the inflationary gap and compare the fitted rates across the physics branches. Section~\ref{sec:priors} describes how we learn and adapt a pooled prior over operator arrangements. It compares the two priors on held-out formulas, both overall and within each branch. Section~\ref{sec:discussion} discusses what the decay-rate and prior comparisons tell us about the structure of physics equations. It considers how these findings might inform symbolic regression and what remains to be tested.
+Section~\ref{sec:data} describes the formula catalogue and how we assigned branch labels. Section~\ref{sec:decay} revisits the inflationary gap and compares decay rates across branches. Section~\ref{sec:priors} describes the two priors and evaluates them on held-out equations. Section~\ref{sec:discussion} discusses the scope of the results, reuse of the catalogue and implications for symbolic regression in physics. Section~\ref{sec:conclusion} summarises the whole study.
 
 \section{Formula catalogue}\label{sec:data}
 
-We curated a \href{https://jaysen-ma.github.io/physics-priors/data/catalog/index.html}{public formula catalogue} to support the analyses in this paper and make the expressions available for reuse. Readers can search for formulas, trace them to their sources, inspect expression trees and operator counts, and explore how fitted decay rates vary with expression complexity.
+We curated a \href{https://jaysen-ma.github.io/physics-priors/data/catalog/index.html}{public formula catalogue} to support the analyses in this paper and make the expressions available for reuse. Readers can search for formulas, trace them to their sources, inspect expression trees and operator counts, and explore how fitted decay rates vary with expression complexity. The entry for each formula in the prior study shows its training or test assignment or explains why it was excluded from training.
 
 \subsection{Sources and coverage}
 The catalogue includes the \nFeynBench{} expressions in the AI Feynman benchmark, \nWiki{} formulas from entries in Wikipedia's \textit{List of scientific equations named after people}, and \nEI{} inflaton potentials from \textit{Encyclopaedia Inflationaris}~\citep{constantin2026,udrescu2020,wikinamed,martin2014}.
 
 We expand the AI Feynman benchmark with expressions from all three volumes of \textit{The Feynman Lectures on Physics}~\citep{feynman}. After selection and deduplication, we add \nLectAdded{} expressions, comprising 278 from Volume~I, 442 from Volume~II and 196 from Volume~III. The expanded Feynman collection contains \nFeynAll{} expressions.
 
-We curate 143 expressions in astrophysics and cosmology from 22 lecture-note documents and research papers. The collection covers stellar structure, radiation, orbital dynamics, compact objects, galaxies, gravitational lensing, and cosmology. It draws on lecture notes from MIT and Princeton and on sources for specific topics such as cosmological distances, dark-matter halo profiles, and exoplanet transits~\citep{vogelsberger2023,princetonast403,tongcosmology,hogg2000,navarro1997,winn2010}. We use 137 of these expressions for the decay-rate fit in Section~\ref{sec:results} and 103 for the prior comparison in Section~\ref{sec:prior-evaluation}.
+We curate 143 expressions in astrophysics and cosmology from 22 lecture-note documents and research papers. The collection covers stellar structure, radiation, orbital dynamics, compact objects, galaxies, gravitational lensing, and cosmology. It draws on lecture notes from MIT and Princeton and on sources for specific topics such as cosmological distances, dark-matter halo profiles, and exoplanet transits~\citep{vogelsberger2023,princetonast403,tongcosmology,hogg2000,navarro1997,winn2010}. We use 137 of these expressions for the decay-rate fit in Section~\ref{sec:results} and consider 103 as candidates for the prior study in Section~\ref{sec:prior-evaluation}.
 
 The fluid and continuum mechanics collection contains 90 expressions. We combine 47 from the expanded Feynman collection and 18 from Wikipedia's named-equation list with 25 expressions from additional sources~\citep{feynman,wikinamed}. The additions extend the coverage to topics such as compressible flow, capillarity, sediment transport, and elastic contact~\citep{nasa-isentropic,washburn1921,ferguson2004,ciulli2022}. The catalogue records the source location and the assumptions for each addition. Appendix~\ref{app:branch-sources} lists the sources for both collections.
 
@@ -96,8 +94,8 @@ For each collection, we add up the occurrences of each operator type across all 
 
 We write $\mathcal{D}_i$ for the set of expressions in collection $i$. Let $n_{i,r}$ be the operator count at rank $r$, and let $R_i$ be the number of operator types observed in $\mathcal{D}_i$. The observed frequency at rank $r$ is
 \[
-f_{i,r}=\frac{n_{i,r}}{\sum_{s=1}^{R_i}n_{i,s}},
-\qquad r=1,\ldots,R_i.
+f_{i,r}=\frac{n_{i,r}}{\sum_{s=1}^{R_i}n_{i,s}}
+\qquad r=1,\ldots,R_i
 \]
 
 We construct the ranking separately for each collection. Both the number of observed operator types and the operator occupying a given rank can therefore vary across collections. Two collections can show a similar decline in frequency with rank even if they use different operators most often.
@@ -106,7 +104,7 @@ We construct the ranking separately for each collection. Both the number of obse
 
 For each collection $\mathcal{D}_i$, we model the frequency at rank $r$ as
 \begin{equation}
-p_{i,r}(\beta_i)=\frac{e^{-\beta_i r}}{\sum_{s=1}^{R_i}e^{-\beta_i s}}.
+p_{i,r}(\beta_i)=\frac{e^{-\beta_i r}}{\sum_{s=1}^{R_i}e^{-\beta_i s}}
 \label{eq:law}
 \end{equation}
 
@@ -118,13 +116,13 @@ We estimate the decay rate by least squares on the log frequencies.
 =
 \underset{0<\beta_i<30}{\arg\min}
 \sum_{r=1}^{R_i}
-\left[\log f_{i,r}-\log p_{i,r}(\beta_i)\right]^2.
+\left[\log f_{i,r}-\log p_{i,r}(\beta_i)\right]^2
 \label{eq:logls}
 \end{equation}
 
 Each observed rank receives equal weight. For example, a fitted frequency equal to half the observed frequency contributes the same squared error at a common rank as it does at a rare rank. This gives a direct, one-parameter fit to the observed frequencies.
 
-Appendix~\ref{app:zipf-limit} shows how the exponential law arises as a limit of the Zipf--Mandelbrot distribution, a generalisation of Zipf's law used to describe word frequencies~\citep{mandelbrot1953}. As the rank shift $b$ and exponent $\alpha$ grow with $\alpha/b$ approaching $\beta_i>0$, the Zipf--Mandelbrot curve approaches the exponential curve over the observed ranks. The same family can therefore approximate the exponential fits for the physics collections and the univariate distribution collection.
+Appendix~\ref{app:zipf-limit} shows how the exponential law arises as a limit of the Zipf--Mandelbrot distribution, a generalisation of Zipf's law used to describe word frequencies~\citep{mandelbrot1953}. As the rank shift $b$ and exponent $\alpha$ grow with $\alpha/b$ approaching $\beta_i>0$, the Zipf--Mandelbrot curve approaches the exponential curve over the observed ranks. The appendix also compares both fits for the collections in Figure~\ref{fig:main}.
 
 \subsubsection{Estimating uncertainty}
 
@@ -163,15 +161,24 @@ Within each collection, the intervals from the two methods overlap. Both methods
 
 Setting a physical constant to one can simplify an expression and change its operator counts. We set $c=\hbar=1$ in the Feynman benchmark and the expanded Wikipedia collection of 76 formulas. For the inflationary potentials, we set $M=1$, removing the common amplitude factor $M^4$.
 
-The Feynman estimate falls from $0.342$ to $0.332$, and its nominal 95\% bootstrap interval shifts from $[0.319,0.371]$ to $[0.309,0.362]$. The expanded Wikipedia estimate changes by about $0.0001$, with both intervals rounding to $[0.284,0.344]$. The inflationary estimate falls from $0.267$ to $0.259$, and its interval shifts from $[0.252,0.291]$ to $[0.244,0.285]$ (Figure~\ref{fig:constant-conventions}).
+Table~\ref{tab:constant-conventions} shows that the fitted rate falls for the Feynman benchmark and the inflationary potentials. The expanded Wikipedia estimate changes by about $0.0001$.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrlll@{}}
+\toprule
+Collection & $n$ & Substitution & As written & After substitution \\
+\midrule
+Feynman benchmark & 100 & $c=\hbar=1$ & $0.3417\ [0.319,0.371]$ & $0.3316\ [0.309,0.362]$ \\
+Expanded Wikipedia & 76 & $c=\hbar=1$ & $0.3144\ [0.284,0.344]$ & $0.3145\ [0.284,0.344]$ \\
+\textit{Encyclopaedia Inflationaris} & 70 & $M=1$ & $0.2669\ [0.252,0.291]$ & $0.2593\ [0.244,0.285]$ \\
+\bottomrule
+\end{tabular}
+\caption{Fitted decay rates and nominal 95\% whole-expression bootstrap intervals before and after each substitution. Each fit uses the same $n$ expressions before and after substitution.}
+\label{tab:constant-conventions}
+\end{table}
 
 The Feynman--inflation gap changes from $0.075$ to $0.072$. Using the same resampled expressions for the two versions of each collection, we obtain a nominal 95\% bootstrap interval of $[-0.011,0.007]$ for the change in the gap. The tested conventions leave most of the gap intact.
-
-\begin{figure}[H]\centering
-\includegraphics[width=0.53\linewidth]{constant-conventions.pdf}
-\caption{Decay rates before and after the indicated substitutions. Bars show nominal 95\% whole-expression bootstrap intervals.}
-\label{fig:constant-conventions}
-\end{figure}
 
 \subsubsection{Comparison with modified gravity}\label{sec:fr}
 
@@ -193,7 +200,7 @@ The fitted rates range from $0.292$ for astrophysics and cosmology to $0.399$ fo
 
 The nominal 95\% bootstrap interval for fluid and continuum mechanics, $[0.327,0.394]$, overlaps those for the other five branches drawn from Feynman. The interval for astrophysics and cosmology, $[0.268,0.317]$, overlaps those for quantum mechanics, waves and optics, and mechanics. It is separated from the intervals for electromagnetism, thermodynamics and kinetic theory, and fluid and continuum mechanics.
 
-\begin{figure}[H]\centering
+\begin{figure}[!tb]\centering
 \includegraphics[width=0.94\linewidth]{beta_by_branch.pdf}
 \caption{Fitted decay rates and nominal individual 95\% bootstrap intervals for seven physics branches and the comparison collections. The fluid estimate uses the merged collection. The reduced $f(R)$ fit retains the square-root variant from the 16-member family. Parentheses give the number of expressions in each fit.}\label{fig:main}
 \end{figure}
@@ -204,89 +211,93 @@ We treat the branch comparisons as descriptive. The bootstrap intervals summaris
 
 \section{Branch-dependent priors for expression structure}\label{sec:priors}
 
-In this section, we explore whether knowing which branch of physics a symbolic regression task belongs to can help us construct a prior that favours the true underlying functional form. We compare a pooled prior, which learns from formulas across all seven branches, with a branch-dependent prior, which gives greater training weight to formulas carrying the relevant branch label. Both priors use the same set of training expressions in each fold.
+In this section, we explore whether knowing which branch of physics a symbolic regression task belongs to can help us construct a prior that favours the true underlying functional form. We compare a pooled prior, which learns from formulas across all seven branches, with a branch-dependent prior, which gives greater training weight to formulas carrying the relevant branch label. Both priors use the same 510 training expressions.
 
-We compare the probabilities the two priors assign to held-out expression trees using six-fold cross-validation. We repeat the comparison with ten variants of the Katz back-off model to check whether the advantage of using branch information holds across context settings.
+We compare the probabilities the priors assign to the expression trees of 182 held-out equations. We retain this test set across all context lengths, training weights and mixture shares.
 
 \subsection{Expression trees and the pooled prior}
-Following Bartlett et al.~\citep{bartlett2023}, we represent each formula as an ordered expression tree and use a Katz back-off language model to learn how its operators are arranged. We anonymise the leaves while preserving whether two sibling leaves are identical. We fit one conditional model for right children of binary operators and another for the remaining nodes, including the root. The context of a right child includes the token of its left sibling and can include ancestor operators.
+Following Bartlett et al.~\citep{bartlett2023}, we represent each formula as an ordered expression tree and reuse their Katz back-off implementation. We assign separate leaf tokens to symbols and numbers, treating numerical literals and $\pi$ as numbers. For two sibling symbols, the encoding distinguishes a repeated symbol, as in $x+x$, from distinct symbols, as in $x+y$. We fit separate conditional models for right children of binary operators and for the remaining nodes.
 
-The model estimates conditional token probabilities from counts in the training trees. When a context is unseen, the model backs off to a shorter one. For variant $m$, the probability assigned to an encoded formula $g$ is the product of the conditional probabilities of its nodes,
+The context length (or history length) $h$ counts the available conditioning slots. A right child uses one slot for its left sibling's token and up to $h-1$ slots for its nearest ancestors. Other nodes use up to $h$ nearest ancestors. We vary $h$ from 1 to 14, enough to include the full history of every node in the evaluation set. The model backs off to shorter histories when the training counts are sparse. At context length $h$, the probability assigned to an encoded formula $g$ is the product of the conditional probabilities of its nodes,
 \begin{equation}
-P_m(g)=\prod_{v\in g}p_m(t_v\mid h_{m,v}),
+P_h(g)=\prod_{v\in g}p_h(t_v\mid c_{h,v})
 \label{eq:tree-score}
 \end{equation}
-where $t_v$ is the token at node $v$ and $h_{m,v}$ is the context used to predict it.
-
-Eight variants use histories of three through ten context tokens. The other two use three or four tokens and also include the node's depth from the root, grouping depths of four or more together. Longer histories can include ancestors farther up the tree. For every variant, the pooled prior $P_{m,0}$ counts each eligible training formula once. Appendix~\ref{app:prior-fitting} gives the results for the individual variants.
+Here $t_v$ is the token at node $v$ and $c_{h,v}$ is the context used to predict it. At each context length, the pooled prior $P_{h,0}$ counts each eligible training formula once.
 
 \subsection{Branch-dependent adjustment}
-For each variant $m$ and branch $b$, we refit the model on the same training formulas as the pooled prior. Each formula carrying label $b$ is counted eight times, and every other formula is counted once. A formula with several labels receives the eightfold weight in the separate fit for each branch it belongs to.
+For each context length $h$ and branch $b$, we refit the model on the same training formulas as the pooled prior. Each formula carrying label $b$ is counted $w$ times, and every other formula is counted once. A formula with several labels receives weight $w$ in the separate fit for each branch it belongs to.
 
-Let $P^{(8)}_{m,b}(g)$ denote the probability that the weighted fit assigns to formula $g$. We compute both probabilities for the whole expression tree and combine them using a mixture weight $\alpha$,
+Let $P^{(w)}_{h,b}(g)$ denote the probability that the weighted fit assigns to formula $g$. We compute both probabilities for the whole expression tree and combine them using a mixture weight $\alpha$
 \begin{equation}
-P_{m,b}(g)=(1-\alpha)P_{m,0}(g)+\alpha P^{(8)}_{m,b}(g).
+P_{h,b}(g)=(1-\alpha)P_{h,0}(g)+\alpha P^{(w)}_{h,b}(g)
 \label{eq:branch-prior}
 \end{equation}
-We set $\alpha=0.25$. The eightfold weight controls how much the relevant branch contributes during training. The mixture weight controls how much the fitted branch-weighted model contributes to the final probability. We use the same settings in every fold, branch, and variant.
+We evaluate training weights $w=2,\ldots,10$ and mixture shares $\alpha=0.1,0.2,\ldots,1$ at every context length. Each pair uses the same training and test assignments. Appendix~\ref{app:prior-ablation} reports the full grid.
 
-\subsection{Six-fold cross-validation}\label{sec:prior-evaluation}
-We evaluate the priors on 1,090 expressions across seven branches. The evaluation set comprises 933 Feynman formulas, 103 from the astrophysics and cosmology collection, 29 from Wikipedia, and 25 additional formulas in fluid and continuum mechanics. Where our review identified variants of the same physical relation, we retained one representative.
+\subsection{A fixed train and test split}\label{sec:prior-evaluation}
+We start with 1,090 distinct formulas across seven branches, comprising 933 Feynman formulas, 103 from the astrophysics and cosmology collection, 29 from Wikipedia and 25 additional formulas in fluid and continuum mechanics. We assign a random priority to each formula and select a single test set with approximately one sixth of the formulas from each branch. A formula with two branch labels fills a place in both branch quotas and enters the test set once. Before scoring, we adjusted the initial draw to retain at most one test representative of each identified set of equivalent physical relations while preserving the quotas. This gives 182 distinct targets, of which 30 carry two labels.
 
-Each formula is assigned to one fold together with all of its branch labels. We hold out each fold in turn and fit both priors using formulas from the other five folds. Before fitting, we exclude any training formula that belongs to the same reviewed group as a held-out formula. A group can include relations for different quantities derived from the same physical model. Equations from different groups can remain in training when they share an encoded tree with a held-out formula.
+Our training rule is motivated by the information that would be available when seeking a law. We exclude formulas that restate a held-out relation or whose documented derivation uses it. For example, Feynman obtains the potential of a moving charge by transforming the Coulomb potential of a stationary charge~\citep[Vol.~II, Sec.~25--5]{feynman}. Because the stationary-charge potential is a test equation, we exclude the resulting moving-charge formula from training. A formula for a different physical quantity can remain eligible when its source establishes an independent basis, even if the two expressions have the same tree. Discovery dates do not enter the selection.
 
-\subsection{Probability ratios}
-For each held-out formula $g_i$, we divide the probability from each applicable branch-dependent prior separately by the pooled probability for the same formula. For branch $b$ and variant $m$, the ratio is
+We used separate GPT-6.2 Astra sessions to review the dependencies from both directions. One pass started from each test law and looked for its consequences among the 908 possible training formulas. The other started from each training candidate and checked which laws its source derivation assumes. The reviewers had access to formulas and source material, with earlier verdicts and prior scores withheld. Further source checks addressed disagreements. We excluded 359 candidates with a documented link to at least one target and withheld another 39 for which the evidence remained inconclusive. The resulting 510 training formulas are shared by both priors for every target. The catalogue records the affected test equations and the reasoning for each exclusion. The test set had been scored in earlier exploratory work, and the review can only identify dependencies supported by the available sources.
+
+\subsection{Probability ratios}\label{sec:probability-ratios}
+For a fixed context length $h$, training weight $w$ and mixture share $\alpha$, let $g_i$ be a held-out expression tree and let $B_i$ be its set of branch labels. For each $b\in B_i$, we compare the probability assigned by the branch-dependent prior with the pooled probability of the same tree
 \begin{equation}
-r_{i,m,b}=\frac{P_{m,b}(g_i)}{P_{m,0}(g_i)}.
+r_{i,h,b}=\frac{P_{h,b}(g_i)}{P_{h,0}(g_i)}
 \label{eq:formula-ratio}
 \end{equation}
-Let $\mathcal{T}_{b,k}$ be the set of indices of the $n_{b,k}$ held-out formulas carrying branch label $b$ in fold $k$. For model variant $m$, the geometric-mean probability ratio in that fold is
+For an equation with two labels, we take the geometric mean of its two ratios. A singly labelled equation contributes its ratio directly. With $N=182$ distinct test equations, the equation-level ratio $r_{i,h}$ and overall ratio $R_h$ are
 \begin{equation}
-R_{m,b,k}=\left(\prod_{i\in\mathcal{T}_{b,k}}r_{i,m,b}\right)^{1/n_{b,k}}.
-\label{eq:fold-prior-ratio}
+r_{i,h}=\left(\prod_{b\in B_i} r_{i,h,b}\right)^{1/|B_i|},
+\qquad
+R_h=\left(\prod_{i=1}^{N}r_{i,h}\right)^{1/N}
+\label{eq:overall-prior-ratio}
 \end{equation}
-We combine the six fold ratios, weighting each by the number of held-out formulas carrying that branch label,
+This gives every held-out equation equal weight. To describe each branch separately, we take the geometric mean over its $n_b$ held-out formulas
 \begin{equation}
-R_{m,b}=
-\left(\prod_{k=1}^{6}R_{m,b,k}^{\,n_{b,k}}\right)^{1/\sum_{k=1}^{6}n_{b,k}}.
+R_{h,b}=\left(\prod_{i:\, b\in B_i} r_{i,h,b}\right)^{1/n_b}
 \label{eq:variant-branch-ratio}
 \end{equation}
-We then take the geometric mean of $R_{m,b}$ across the ten variants to obtain the reported branch ratio. We also count the variants with $R_{m,b}>1$ to show how consistently the branch-dependent prior comes out ahead across context settings.
-
-For the overall comparison, a formula carrying several labels contributes the geometric mean of its branch ratios. For example, a formula labelled both fluid and continuum mechanics and waves and optics contributes one ratio to each branch comparison and one combined ratio to the overall comparison. We take the geometric mean of these formula-level ratios across all held-out formulas and variants.
+A ratio above one means that the branch-dependent prior assigns higher probability to the recorded equation forms on average. We also report how many individual equations have $r_{i,h}>1$.
 
 \subsection{Results}
-The branch-dependent prior assigns 1.246 times as much probability as the pooled prior on a geometric-average basis across the 1,090 held-out formulas (Table~\ref{tab:prior-ratios}). The ratio exceeds one in each of the seven branches for all ten variants. Thermodynamics and kinetic theory has the largest average ratio, at 1.882, and waves and optics has the smallest, at 1.071.
+For the primary comparison, we retain the setting chosen in earlier exploratory work. It uses one context slot, tenfold training weight on formulas from the target branch, and a 60\% share of the branch-weighted probability. The overall ratio is 1.453. The branch-dependent prior therefore assigns 45.3\% more probability to the held-out equation forms on a geometric-average basis. Of the 182 equations, 104 receive higher probability, and the median equation-level ratio is 1.131.
 
-\begin{table}[H]\centering\small
-\begin{tabular}{lrrr}
-\toprule
-Branch & Formulas & Probability ratio & Variants above one \\
+\begin{table}[!htbp]\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Branch & Test equations & Ratio & Equations gaining \\
 \midrule
-Mechanics & 145 & 1.126 & 10/10 \\
-Electromagnetism & 440 & 1.317 & 10/10 \\
-Waves and optics & 168 & 1.071 & 10/10 \\
-Thermodynamics and kinetic theory & 98 & 1.882 & 10/10 \\
-Quantum mechanics & 227 & 1.165 & 10/10 \\
-Fluid and continuum mechanics & 90 & 1.130 & 10/10 \\
-Astrophysics and cosmology & 105 & 1.487 & 10/10 \\
+Quantum mechanics & 38 & 1.169 & 20 \\
+Electromagnetism & 73 & 1.125 & 37 \\
+Waves and optics & 28 & 0.829 & 11 \\
+Mechanics & 24 & 1.560 & 14 \\
+Thermodynamics and kinetic theory & 16 & 2.345 & 13 \\
+Fluid and continuum mechanics & 15 & 4.165 & 9 \\
+Astrophysics and cosmology & 18 & 2.930 & 14 \\
 \midrule
-Overall & 1,090 & 1.246 & 10/10 \\
-\bottomrule
-\end{tabular}
-\caption{Geometric-mean probabilities under the branch-dependent prior relative to the pooled prior. The ratios summarise ten Katz variants. Formulas with multiple labels contribute to each applicable branch row and are counted once in the overall row.}
-\label{tab:prior-ratios}
+All distinct equations & 182 & 1.453 & 104 \\
+\bottomrule\end{tabular}
+\caption{Held-out probability ratios at the primary setting. An equation with two labels appears in both branch rows and contributes once to the overall result.}
+\label{tab:fixed-prior-results}
 \end{table}
 
-The ten variants share the same training and test sets within each fold. Their agreement shows how consistently the branch-dependent prior improves held-out probabilities across context settings. Appendix~\ref{app:prior-ablation} reports an exploratory ablation of the training weight and mixture share.
+The branch ratio exceeds one in six of the seven branches (Table~\ref{tab:fixed-prior-results}). Waves and optics has a ratio of 0.829. Fluid and continuum mechanics has the largest ratio, 4.165, although only nine of its fifteen targets receive higher probability. Across the full grid, the overall ratio exceeds one in 1,195 of 1,260 settings (94.8\%), and all seven branch ratios exceed one together in 734 settings (58.3\%). The same equations are evaluated at every setting. Appendix~\ref{app:prior-ablation} gives the results for each combination.
 
 \section{Discussion}\label{sec:discussion}
-The lower inflationary decay rate persists after the tested changes to constant conventions. The similar rate in the $f(R)$ collection is consistent with explanations involving the narrow scope or hypothetical status of both collections. These features occur together, and the cause of the gap remains open. The branch comparison shows variation among the selected expressions. Its interpretation depends on how equations are assigned to branches.
 
-The decay-rate analysis uses a selection of explicit expressions. The exponential curve captures the rare-operator tail poorly. Several operator types may occur once or twice, creating a plateau in the ranked frequencies. Their inclusion still affects the fit because log least squares gives each observed rank equal weight. The bootstrap intervals describe variability under resampling from the observed collection. Related equations from the same chapter may introduce dependence. The simulation in Appendix~\ref{app:calibration} finds that the intervals can miss the true rate more often than their nominal level suggests.
+\begin{enumerate}
+\item \textbf{Motivation from operator use.} Explain how the differences between fitted decay rates motivated the branch-dependent prior. Whether all branches could share a common decay rate remains open because we did not formally test that hypothesis.
+\item \textbf{Reuse of the public catalogue.} Describe how researchers can trace expressions to their sources, assemble collections for their own analyses and train priors for new symbolic regression tasks. Discuss how adding equations from other fields of science could extend these uses beyond physics.
+\item \textbf{Extending the catalogue.} Explain the current focus on a single quantity expressed in terms of others. Outline the ongoing work needed to represent equations with general expressions on both sides, derivatives and integrals, tensor and matrix equations, and quantum bra--ket notation.
+\item \textbf{Application to dark matter haloes.} Discuss how a prior tailored to astrophysics, cosmology or particle physics could help researchers rank candidate halo density profiles in exhaustive symbolic regression (ESR). If the roughly 45\% gain in prior probability observed on held-out forms transfers, highly ranked profiles could suggest physical mechanisms from which to derive them.
+\item \textbf{An empirical test on a solved problem.} Choose a task with an established equation, such as the dependence of a pendulum's small-amplitude period on its length. Hold that relation and its variants out of prior training. Fit the ESR candidates to the same measurements once, then compare the rank of the established form under the pooled and branch-dependent priors. This comparison remains future work.
+\end{enumerate}
 
-The expression-prior comparison gives a more direct test of whether branch information is informative at the equation level. The branch-dependent prior assigned higher probabilities to the held-out formulas overall in every Katz variant. The largest average gain was in thermodynamics and kinetic theory. We chose the weighting and mixture through exploratory comparisons on overlapping formula collections. A larger independent collection of equation families would help establish how the gain transfers to other sources. Whether favouring forms familiar to a branch helps recover equations from measurements remains open.
+\section{Conclusion}\label{sec:conclusion}
+
+Using log least squares, we recover the lower decay rate of inflationary potentials and find that the gap persists under the tested changes to constant conventions. The $f(R)$ comparison leaves the cause of the gap open, and the fitted decay rates suggest variation across seven physics branches. On the fixed set of 182 held-out equations, the branch-dependent prior assigned 45.3\% more probability to the recorded functional form on a geometric-average basis, giving each equation equal weight. At that setting, six of seven branches improved. The overall ratio exceeded one in 94.8\% of the settings across all fourteen Katz context lengths. These results support using branch labels to inform priors over equation structure.
 
 \bibliographystyle{unsrtnat}
 \begingroup
@@ -433,84 +444,83 @@ Taylor small deformation of a drop in shear & Small-deformation theory~\citep{me
 Stokes oscillating-wall velocity & Lecture 16, p.~13~\citep{mit-marine2005} \\
 \end{longtable}
 
-\section{Bootstrap calibration}\label{app:calibration}
-A 95\% interval should contain the true decay rate about 95 times in 100 repetitions. To check this, we generate data with a known rate, fit each dataset, and count how often the bootstrap interval includes that rate. We generate 200 datasets in each of three scenarios. Each dataset has seven groups of equations, and we use 400 bootstrap replicates to calculate the intervals. All scenarios have population marginal operator frequencies following an exponential with rate $\beta=0.35$. The first uses identical distributions and independent equation count vectors. The second varies equation counts, operator vocabularies and expression lengths, with dependence within an equation introduced through a shared random probability vector. The third introduces a shared random probability vector within each chapter and resamples whole chapters, including a branch with only four chapters.
-
-Across the seven groups, the intervals included the true rate between 170 and 189 times out of 200 when we resampled equations, and between 149 and 169 times when we resampled chapters. Coverage fell below the nominal 95\% level, with the largest shortfall in the chapter-dependent scenario. We also recorded failed fits. These results describe simulations of operator counts and give an indication of how the reported intervals can behave.
-
 \section{Exponential limit of the Zipf--Mandelbrot distribution}\label{app:zipf-limit}
 For a fixed set of ranks $r=1,\ldots,R$, the normalised Zipf--Mandelbrot distribution is
 \begin{equation}
-p_r(\alpha,b)=\frac{(r+b)^{-\alpha}}{\sum_{s=1}^{R}(s+b)^{-\alpha}},
-\qquad \alpha>0,\quad b>0.
+p_r(\alpha,b)=\frac{(r+b)^{-\alpha}}{\sum_{s=1}^{R}(s+b)^{-\alpha}}
+\qquad \alpha>0,\quad b\geq0
 \end{equation}
 An exponential distribution is obtained when $b\to\infty$ and $\alpha/b\to\beta>0$. To see this, cancel the common factor $b^{-\alpha}$ from the numerator and denominator:
 \begin{equation}
-p_r(\alpha,b)=\frac{\exp[-\alpha\log(1+r/b)]}{\sum_{s=1}^{R}\exp[-\alpha\log(1+s/b)]}.
+p_r(\alpha,b)=\frac{\exp[-\alpha\log(1+r/b)]}{\sum_{s=1}^{R}\exp[-\alpha\log(1+s/b)]}
 \end{equation}
 Since $R$ is fixed, the expansion
 \begin{equation}
 \alpha\log(1+r/b)=\frac{\alpha}{b}r+O\!\left(\frac{\alpha R^2}{b^2}\right)
 \end{equation}
-holds uniformly over the ranks. Under the specified scaling, the remainder tends to zero and hence
+holds uniformly over the ranks. Under the specified scaling, the remainder tends to zero and we recover Eq.~\eqref{eq:law} in the limit
 \begin{equation}
-p_r(\alpha,b)\longrightarrow\frac{e^{-\beta r}}{\sum_{s=1}^{R}e^{-\beta s}},
+p_r(\alpha,b)\longrightarrow\frac{e^{-\beta r}}{\sum_{s=1}^{R}e^{-\beta s}}
 \end{equation}
-recovering Eq.~\eqref{eq:law}. The scaling of both parameters matters: if $b$ increases while $\alpha$ is held fixed, the limiting distribution is uniform, $p_r\to1/R$.
+The scaling of both parameters matters: if $b$ increases while $\alpha$ is held fixed, the limiting distribution is uniform, $p_r\to1/R$.
 
-This limiting relationship helps interpret comparisons of the Zipf--Mandelbrot and exponential models. Whether fitted parameters for a particular corpus approach this regime requires examining their values relative to the observed rank range. The limiting argument alone makes no claim about the empirical preference between the models.
+\subsection{Comparison of fitted rank laws}
 
-\clearpage
-\section{Katz context variants}\label{app:prior-fitting}
+We fit both laws to the operator counts underlying Figure~\ref{fig:main}. For each collection, we normalise the observed counts and minimise the sum of squared differences between observed and fitted log frequencies over the same ranks, as in Eq.~\eqref{eq:logls}. We fit the Zipf--Mandelbrot law in terms of $s=\alpha/(1+b)$ and $\kappa=1/(1+b)$. With $x=r-1$, the unnormalised log weight at rank $r$ is $-s\log(1+\kappa x)/\kappa$. We impose the numerical bound $0\leq b\leq10^6$ to report finite parameters for curves near the exponential limit.
 
-The tree history consists of the nearest available ancestor operators, with the left sibling's token occupying the last history slot for a right child. Slots beyond the root use a padding token. In the depth-augmented variants, the depth from the root is prepended to the history and capped at four. For each context, we normalise the conditional probabilities over the legal tokens and mix them with the uniform distribution over those tokens at a weight of 0.001.
+The Zipf--Mandelbrot fit reaches the shift bound for all seven physics branches, expanded Feynman, and Wikipedia (Table~\ref{tab:rank-law-fits}). In these collections, the fitted curves are visually indistinguishable from the exponential curves. The AI Feynman benchmark and the inflationary potentials give smaller shifts with little change in the in-sample root-mean-square log error. The largest difference occurs in the full $f(R)$ collection, where the error decreases from $0.559$ to $0.283$. The reduction remains visible when we retain one representative of the 16-member family. Figure~\ref{fig:rank-laws} shows the observed counts and both fitted curves, obtained by multiplying the fitted probabilities by the total operator count of each collection.
 
-\begin{table}[H]\centering\small
-\begin{tabular}{rrr}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.92\textheight,keepaspectratio]{rank_laws_comparison.pdf}
+\caption{Observed operator counts and both fitted rank laws for the 13 series in Figure~\ref{fig:main}. The first two rows show the seven physics branches, the third shows the single-branch collections, and the fourth shows the mixed-branch collections.}
+\label{fig:rank-laws}
+\end{figure}
+
+\begin{table}[!tb]\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-History length & Ratio without depth & Ratio with depth \\
+& \multicolumn{1}{c}{Exponential} & \multicolumn{2}{c}{Zipf--Mandelbrot} & \multicolumn{2}{c}{Log RMSE} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Collection & $\hat\beta$ & $\hat\alpha$ & $\hat b$ & Exp. & ZM \\
 \midrule
-3 & 1.189 & 1.191 \\
-4 & 1.181 & 1.198 \\
-5 & 1.238 & --- \\
-6 & 1.283 & --- \\
-7 & 1.293 & --- \\
-8 & 1.298 & --- \\
-9 & 1.298 & --- \\
-10 & 1.298 & --- \\
+Astrophysics and cosmology & 0.292 & $2.917\times10^5$ & $10^6$ & 0.2498 & 0.2498 \\
+Quantum mechanics & 0.328 & $3.279\times10^5$ & $10^6$ & 0.4657 & 0.4657 \\
+Waves and optics & 0.348 & $3.479\times10^5$ & $10^6$ & 0.4058 & 0.4058 \\
+Electromagnetism & 0.354 & $3.537\times10^5$ & $10^6$ & 0.2918 & 0.2918 \\
+Fluid and continuum mechanics & 0.360 & $3.597\times10^5$ & $10^6$ & 0.2215 & 0.2215 \\
+Mechanics & 0.369 & $3.685\times10^5$ & $10^6$ & 0.4615 & 0.4615 \\
+Thermodynamics and kinetic theory & 0.399 & $3.987\times10^5$ & $10^6$ & 0.2545 & 0.2545 \\
+\addlinespace
+Inflationary potentials & 0.267 & 117.04 & 426.98 & 0.3312 & 0.3307 \\
+$f(R)$ modified gravity, all forms & 0.270 & 3.76 & 4.83 & 0.5589 & 0.2826 \\
+$f(R)$ modified gravity, reduced & 0.298 & 7.51 & 16.80 & 0.2957 & 0.2351 \\
+\addlinespace
+Wikipedia & 0.314 & $3.144\times10^5$ & $10^6$ & 0.2794 & 0.2794 \\
+AI Feynman benchmark & 0.342 & 74.95 & 210.40 & 0.2358 & 0.2347 \\
+Expanded Feynman & 0.354 & $3.536\times10^5$ & $10^6$ & 0.3385 & 0.3385 \\
 \bottomrule
 \end{tabular}
-\caption{Overall geometric-mean probability ratios for each Katz context variant on the same six folds.}
-\label{tab:katz-variants}
+\caption{Log-least-squares fits to the count series in Figure~\ref{fig:main}. Log RMSE is the root-mean-square residual on the log-frequency scale. A fitted shift of $10^6$ indicates that the fit reached the numerical bound. The corresponding exponent is conditional on that bound.}
+\label{tab:rank-law-fits}
 \end{table}
+
+
+\section{Katz context lengths}\label{app:prior-fitting}
+
+The history contains the nearest ancestor operators and, for a right child, the left sibling's token in the last slot. Empty slots near the root use a padding token. At one slot, a right child uses only the sibling token, while a left child or the sole child of a unary operator uses its parent. The longest path in the original set of 1,090 formulas has 13 edges. We retain the corresponding scan from one to fourteen slots. In the fixed split, the longest training path has 12 edges and the longest test path has 10. For each context, we normalise over legal tokens and give the uniform distribution over those tokens a weight of 0.001.
 
 \section{Training weight and mixture share}\label{app:prior-ablation}
 
-We varied the training weight $w$ for formulas carrying the relevant branch label and the mixture share $\alpha$ assigned to the weighted prior. We used the same six folds, training exclusions, and ten Katz variants as in Section~\ref{sec:priors}. We refitted the branch-weighted models for integer weights from 2 to 10, with $w=1$ corresponding to the pooled fit. For each weight, we used $P^{(w)}_{m,b}$ in place of $P^{(8)}_{m,b}$ in Equation~\eqref{eq:branch-prior} and varied $\alpha$ from 0 to 1 in steps of 0.001. The cases $w=1$ and $\alpha=0$ both give the pooled prior.
+For each context length, we fit the pooled prior and refit the branch-weighted prior for each integer training weight $w$ from 2 to 10. We use mixture shares $\alpha=0.1,0.2,\ldots,1$ to combine their probabilities for the complete expression tree. All settings use the same 510 training and 182 test equations.
 
-Table~\ref{tab:prior-ablation} shows the overall geometric-mean probability ratio at selected mixture shares. With eightfold weighting, the ratio is 1.246 at the main setting of $\alpha=0.25$ and falls to 0.801 when the weighted model supplies the entire probability ($\alpha=1$). The highest overall ratio on the grid is 1.299 at $w=4$ and $\alpha=0.646$. This maximum is exploratory because we selected it on the same folds used for evaluation.
+Tables~\ref{tab:katz-grid-h1}--\ref{tab:katz-grid-h14} give the 90 combinations for each context length. Each cell contains the overall geometric-mean ratio with equal weight per test equation, followed in parentheses by the number of branches with a ratio greater than one. We compute the counts before rounding the ratios.
 
-\begin{table}[H]\centering\small
-\begin{tabular}{rrrrrrr}
-\toprule
-& \multicolumn{6}{c}{Mixture share $\alpha$} \\
-\cmidrule(lr){2-7}
-Training weight $w$ & 0.00 & 0.10 & 0.25 & 0.50 & 0.75 & 1.00 \\
-\midrule
-1 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
-2 & 1.000 & 1.070 & 1.127 & 1.191 & 1.233 & 1.253 \\
-3 & 1.000 & 1.117 & 1.192 & 1.263 & 1.289 & 1.250 \\
-4 & 1.000 & 1.142 & 1.224 & 1.289 & 1.293 & 1.176 \\
-5 & 1.000 & 1.156 & 1.238 & 1.293 & 1.275 & 1.078 \\
-6 & 1.000 & 1.164 & 1.244 & 1.288 & 1.251 & 0.979 \\
-7 & 1.000 & 1.169 & 1.246 & 1.280 & 1.226 & 0.888 \\
-8 & 1.000 & 1.172 & \textbf{1.246} & 1.270 & 1.201 & 0.801 \\
-9 & 1.000 & 1.173 & 1.244 & 1.260 & 1.177 & 0.723 \\
-10 & 1.000 & 1.174 & 1.242 & 1.250 & 1.156 & 0.657 \\
-\bottomrule
-\end{tabular}
-\caption{Overall geometric-mean probability ratios relative to the pooled prior at selected training weights and mixture shares. The bold entry marks the setting used in Section~\ref{sec:priors}.}
-\label{tab:prior-ablation}
-\end{table}
+% Keep the grid tables together at the top of float pages.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{10pt}
+\makeatother
+\input{generated/prior_grid_tables.tex}
 
 \end{document}

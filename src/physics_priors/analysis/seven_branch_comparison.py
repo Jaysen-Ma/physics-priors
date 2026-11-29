@@ -1,10 +1,11 @@
-"""Refit and verify the seven-branch comparison on the manuscript's frozen folds."""
+"""Reproduce the seven-branch comparison and supplements on the manuscript's frozen folds."""
 
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 import csv
 import hashlib
+from itertools import groupby
 import json
 import math
 from pathlib import Path
@@ -15,7 +16,7 @@ import numpy as np
 from physics_priors.analysis.multilabel_comparison import KATZ_WARNINGS
 from physics_priors.paths import ROOT, code_hashes, require_checkout
 from physics_priors.priors import model
-from physics_priors.priors.history_katz import fit_and_score, history_events
+from physics_priors.priors.history_katz import fit_and_score, history_events, numeric_prefix
 
 
 FOLDS = ROOT / 'data/priors/seven_branch_folds.json'
@@ -24,6 +25,9 @@ FIELDS = ('id', 'group', 'fold', 'branch', 'source', 'training', 'pooled', 'adap
 TOLERANCE = 1e-12
 MODEL_FILES = ('priors/encoding.py', 'priors/model.py',
                'priors/_katz/back_off.py', 'priors/_katz/good_turing.py')
+NUMERIC_WEIGHT = 4
+NUMERIC_SHARE = 0.7
+NUMERIC_MIXTURE_GRID = {'minimum': 0.0, 'maximum': 1.0, 'step': 0.1, 'size': 11}
 
 
 def read_json(path):
@@ -93,12 +97,14 @@ def fit_variant(name, plan, weights, output):
     keys, rows, scores = [], [], []
     alpha = plan['share']
     primary = weights.index(plan['weight'])
+    numeric_leaves = plan.get('numeric_leaves', False)
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter('always', RuntimeWarning)
         for fold, train, test, blocks in fold_blocks(plan):
-            pooled = fit_and_score(train, test, events)
+            pooled = fit_and_score(train, test, events, numeric_leaves=numeric_leaves)
             for branch, target, held in blocks:
-                fits = [pooled] + [fit_and_score(train + target * (weight - 1), held, events)
+                fits = [pooled] + [fit_and_score(train + target * (weight - 1), held, events,
+                                                numeric_leaves=numeric_leaves)
                                    for weight in weights[1:]]
                 for ident in held:
                     values = [fit[ident] for fit in fits]
@@ -192,6 +198,114 @@ def summarize_main(plan, reference, fits, averages, counts, weights, shares):
     }
 
 
+def summarize_depth(plan, reference, fits, averages, counts):
+    names = [*plan['branches'], 'Overall']
+    variants = {}
+    for name, gains in zip(fits, averages[:, 1, 0], strict=True):
+        length, _ = plan['settings'][name]
+        baseline = reference['mean_log_ratios_by_variant'][f'h{length}']
+        ratios = dict(zip(names, map(math.exp, gains), strict=True))
+        variants[name] = {
+            'history_length': length,
+            'ratio_without_depth': math.exp(baseline['overall']),
+            'ratio_with_depth': ratios.pop('Overall'),
+            'ratios_with_depth_by_branch': ratios,
+            'score_file': fits[name][2],
+        }
+    return {
+        'design': {
+            'folds': len(plan['folds']),
+            'weight': plan['weight'],
+            'blend': plan['share'],
+            'formulas_by_branch': counts,
+        },
+        'variants': variants,
+    }
+
+
+def summarize_numeric(plan, fits, averages, counts, weights, shares):
+    names = [*plan['branches'], 'Overall']
+    share_index = np.flatnonzero(np.isclose(shares, plan['share'], rtol=0, atol=TOLERANCE)).item()
+    main = np.exp(averages[:, weights.index(plan['weight']), share_index])
+    return {
+        'design': {
+            'folds': len(plan['folds']), 'weight': plan['weight'], 'blend': plan['share'],
+            'history_lengths': [length for length, _ in plan['settings'].values()],
+            'depth_token': False, 'numeric_leaves': 'literals and pi',
+            'prefix_sha256': hashlib.sha256(json.dumps(
+                [(row['id'], row['prefix']) for row in plan['rows']], separators=(',', ':')
+            ).encode()).hexdigest(),
+        },
+        'formula_counts': counts,
+        'ratios_by_history': {name: dict(zip(names, ratios.tolist(), strict=True))
+                              for name, ratios in zip(fits, main, strict=True)},
+        'score_files': {name: receipt for name, (_, _, receipt) in fits.items()},
+    }
+
+
+def numeric_grid_peak(ratios, weights, shares, history_names):
+    h, w, a = np.unravel_index(np.argmax(ratios), ratios.shape)
+    return {
+        'weight': weights[w], 'share': round(float(shares[a]), 1),
+        'history': history_names[h], 'overall_ratio': float(ratios[h, w, a]),
+    }
+
+
+def write_numeric_ablation(path, averages, weights, shares, history_names, branches):
+    # The baseline weight and zero mixture share both reproduce the pooled model.
+    active_weights, active_shares = weights[1:], shares[1:]
+    active = averages[:, 1:, 1:]
+    ratios = np.exp(active)
+    branch_balanced = np.exp(active[..., :-1].mean(axis=-1))
+    branch_wins = (active[..., :-1] > 0).sum(axis=-1)
+    with path.open('x', newline='', encoding='utf-8') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(['history_length', 'training_weight', 'mixture_share', 'overall',
+                         'overall_equal_branch', 'branches_above_one', *branches])
+        for h, name in enumerate(history_names):
+            for w, weight in enumerate(active_weights):
+                for a, share in enumerate(active_shares):
+                    writer.writerow([int(name[1:]), weight, round(float(share), 1),
+                                     ratios[h, w, a, -1], branch_balanced[h, w, a],
+                                     branch_wins[h, w, a], *ratios[h, w, a, :-1]])
+    return {
+        'grid_sha256': digest(path),
+        'weights': list(active_weights),
+        'mixture_shares': [round(float(share), 1) for share in active_shares],
+        'peak_formula_weighted': numeric_grid_peak(ratios[..., -1], active_weights,
+                                                    active_shares, history_names),
+        'peak_equal_branch': numeric_grid_peak(branch_balanced, active_weights,
+                                                active_shares, history_names),
+    }
+
+
+def write_numeric_ablation_tables(path, grid_path):
+    """Render one LaTeX table per history from the branch-balanced grid."""
+    with grid_path.open(newline='', encoding='utf-8') as stream, path.open('x', encoding='utf-8') as output:
+        for history, rows in groupby(csv.DictReader(stream), key=lambda row: row['history_length']):
+            cells = {(int(row['training_weight']), float(row['mixture_share'])): (
+                float(row['overall_equal_branch']), int(row['branches_above_one'])) for row in rows}
+            weights = sorted({w for w, _ in cells})
+            shares = sorted({a for _, a in cells})
+            output.write(
+                '\\begin{table}[!htbp]\\centering\\footnotesize\n'
+                '\\setlength{\\tabcolsep}{3pt}\n'
+                f'\\begin{{tabular}}{{@{{}}r*{{{len(weights)}}}{{r}}@{{}}}}\n'
+                '\\toprule\n'
+                f'& \\multicolumn{{{len(weights)}}}{{c}}{{Training weight $w$}} \\\\\n'
+                f'\\cmidrule(l){{2-{len(weights) + 1}}}\n'
+                'Mixture share $\\alpha$ & ' + ' & '.join(map(str, weights)) + ' \\\\\n\\midrule\n'
+            )
+            for share in shares:
+                values = [f'{ratio:.4f} ({wins})' for ratio, wins in (cells[w, share] for w in weights)]
+                output.write(' & '.join([f'{share:.1f}', *values]) + ' \\\\\n')
+            output.write(
+                '\\bottomrule\n\\end{tabular}\n'
+                f'\\caption{{Overall probability ratios and branch counts for history length {history}.}}\n'
+                f'\\label{{tab:katz-grid-h{history}}}\n\\end{{table}}\n\n'
+            )
+
+
 def write_ablation(output, branches, weights, shares, averages, reference):
     names = [*branches, 'Overall']
     ratios = np.exp(averages.mean(axis=0))
@@ -232,14 +346,33 @@ def write_ablation(output, branches, weights, shares, averages, reference):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=ROOT / '.scratch/seven_branch_cv',
-                        help='New output directory (default: .scratch/seven_branch_cv).')
+    parser.add_argument('--output', type=Path,
+                        help='New output directory under .scratch by default, named for the selected mode.')
     parser.add_argument('--workers', type=int, default=1, help='Concurrent model variants.')
-    parser.add_argument('--ablation', action='store_true', help='Also reproduce the weight and mixture sweep.')
+    parser.add_argument('--numeric-leaves', action='store_true',
+                        help='Compare history lengths 1 through 14 with a separate number token.')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--ablation', action='store_true', help='Also reproduce the weight and mixture sweep.')
+    mode.add_argument('--depth-supplement', action='store_true',
+                      help='Fit the six supplementary depth variants (histories of 5 through 10).')
     args = parser.parse_args()
     require_checkout()
     reference = read_json(RESULTS / 'expanded_fluid_cv.json')
     plan = load_frozen_plan(reference)
+    if args.numeric_leaves:
+        if args.depth_supplement:
+            parser.error('--numeric-leaves uses histories without a depth token.')
+        plan['settings'] = {f'h{length}': (length, False) for length in range(1, 15)}
+        plan['weight'], plan['share'] = NUMERIC_WEIGHT, NUMERIC_SHARE
+        plan['numeric_leaves'] = True
+        for row in plan['rows']:
+            row['prefix'] = numeric_prefix(row['formula'], row['prefix'])
+    if args.depth_supplement:
+        plan['settings'] = {f'h{length}-depth': (length, True) for length in range(5, 11)}
+    if args.output is None:
+        folder = ('seven_branch_numeric' if args.numeric_leaves
+                  else 'seven_branch_depth' if args.depth_supplement else 'seven_branch_cv')
+        args.output = ROOT / '.scratch' / folder
     if not 1 <= args.workers <= len(plan['settings']):
         parser.error(f"--workers must be between 1 and {len(plan['settings'])}.")
     ablation = read_json(RESULTS / 'expanded_fluid_ablation.json') if args.ablation else None
@@ -249,7 +382,7 @@ def main():
         if design['main_plan_sha256'] != reference['design']['roster_plan_sha256']:
             raise ValueError('The ablation uses a different fold file.')
         weights = tuple(design['weights'])
-        grid = design['mixture_grid']
+        grid = NUMERIC_MIXTURE_GRID if args.numeric_leaves else design['mixture_grid']
         shares = np.linspace(grid['minimum'], grid['maximum'], grid['size'])
     try:
         args.output.mkdir(parents=True)
@@ -260,6 +393,24 @@ def main():
                 for name in plan['settings']}
         fits = {name: job.result() for name, job in jobs.items()}
     scores, counts = aggregate(fits, plan['branches'], weights, shares)
+    if args.numeric_leaves:
+        summary = summarize_numeric(plan, fits, scores, counts, weights, shares)
+        summary['fold_plan_sha256'] = digest(FOLDS)
+        if ablation:
+            grid_path = args.output / 'ablation.csv'
+            summary['ablation'] = write_numeric_ablation(
+                grid_path, scores, weights, shares, list(fits), plan['branches'])
+            write_numeric_ablation_tables(args.output / 'ablation_tables.tex', grid_path)
+            np.save(args.output / 'log_ratio_grid.npy', scores, allow_pickle=False)
+        (args.output / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+        print(f"Fit {len(fits)} numerical-leaf variants across {counts['Overall']:,} formulas.")
+        return 0
+    if args.depth_supplement:
+        summary = summarize_depth(plan, reference, fits, scores, counts)
+        summary['fold_plan_sha256'] = digest(FOLDS)
+        (args.output / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+        print(f"Fit {len(fits)} depth variants on the frozen folds across {counts['Overall']:,} formulas.")
+        return 0
     summary = summarize_main(plan, reference, fits, scores, counts, weights, shares)
     check_result(summary, {field: reference[field] for field in
                            ('overall', 'by_branch', 'mean_log_ratios_by_variant')})
