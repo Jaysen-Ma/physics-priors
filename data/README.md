@@ -45,9 +45,9 @@ The branch codes are the analysis identifiers for mechanics (`Mechanics`), elect
 
 Astrophysics and cosmology is the seventh branch in the combined catalogue. Special relativity can appear as a framework in a formula’s details.
 
-## Training and test tags
+## Retrospective discovery study
 
-**Train** marks the 510 equations used by both priors. **Test** marks the 182 held-out equations. **Excluded** marks the 359 formulas with a documented dependency on a test law or an equivalent statement of it. **Withheld** marks the 39 formulas left out of training because the evidence was inconclusive. The details for each exclusion link to the relevant test equations and explain the decision. Formulas outside the 1,090 considered for the study carry no split tag.
+Select a formula in the catalogue to see its role under **Retrospective discovery study** in the right-hand metadata panel. **Train** marks the 510 equations used by both priors. **Test** marks the 182 held-out equations. **Excluded** marks the 359 formulas with a documented dependency on a test law or an equivalent statement of it. **Withheld** marks the 39 formulas left out of training because the evidence was inconclusive. The details for each exclusion link to the relevant test equations and explain the decision. Formulas outside the 1,090 considered for this study carry no split tag.
 
 Search for `train` or `test` to find the corresponding formulas in the current view. Search for `excluded` to find both kinds of training exclusion, or `withheld` to see only unresolved cases. Each formula has the same assignment under all of its branch labels.
 
