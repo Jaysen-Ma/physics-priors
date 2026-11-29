@@ -25,10 +25,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 10,
-      "original_n_variables": 3,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 10,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -42,6 +38,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Continuum mechanics",
+      "public": true,
       "tree": {
         "label": "sqrt",
         "arity": "unary",
@@ -107,9 +105,7 @@
           }
         ]
       },
-      "latex": "\\sqrt{\\frac{K + \\frac{4}{3} \\mu}{\\rho}}",
-      "csv_disagreements": {},
-      "branch": "Continuum mechanics"
+      "latex": "\\sqrt{\\frac{K + \\frac{4}{3} \\mu}{\\rho}}"
     },
     {
       "corpus": "wiki",
@@ -122,10 +118,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 4,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 4,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -139,6 +131,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Continuum mechanics",
+      "public": true,
       "tree": {
         "label": "sqrt",
         "arity": "unary",
@@ -165,9 +159,7 @@
           }
         ]
       },
-      "latex": "\\sqrt{\\frac{\\mu}{\\rho}}",
-      "csv_disagreements": {},
-      "branch": "Continuum mechanics"
+      "latex": "\\sqrt{\\frac{\\mu}{\\rho}}"
     },
     {
       "corpus": "wiki",
@@ -180,10 +172,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 9,
-      "original_n_variables": 2,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -197,6 +185,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Continuum mechanics",
+      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -256,9 +246,7 @@
           }
         ]
       },
-      "latex": "v_{p}^{2} - \\frac{4}{3} v_{s}^{2}",
-      "csv_disagreements": {},
-      "branch": "Continuum mechanics"
+      "latex": "v_{p}^{2} - \\frac{4}{3} v_{s}^{2}"
     },
     {
       "corpus": "wiki",
@@ -271,10 +259,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -288,6 +272,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "wear",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -333,9 +319,7 @@
           }
         ]
       },
-      "latex": "\\frac{K W L}{H}",
-      "csv_disagreements": {},
-      "branch": "wear"
+      "latex": "\\frac{K W L}{H}"
     },
     {
       "corpus": "wiki",
@@ -348,10 +332,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 8,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 8,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -365,6 +345,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "wear",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -417,9 +399,7 @@
           }
         ]
       },
-      "latex": "P \\pi a^{2} dV",
-      "csv_disagreements": {},
-      "branch": "wear"
+      "latex": "P \\pi a^{2} dV"
     },
     {
       "corpus": "wiki",
@@ -432,10 +412,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 10,
-      "original_n_variables": 2,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 10,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -449,6 +425,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "wear",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -514,9 +492,7 @@
           }
         ]
       },
-      "latex": "\\frac{2 \\pi a^{3} dQ}{3}",
-      "csv_disagreements": {},
-      "branch": "wear"
+      "latex": "\\frac{2 \\pi a^{3} dQ}{3}"
     },
     {
       "corpus": "wiki",
@@ -529,10 +505,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 9,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -541,13 +513,15 @@
       "source_kind": "html",
       "source_url": "https://en.wikipedia.org/wiki/Arrhenius_equation",
       "source_locator": "Arrhenius equation",
-      "notes": "Arrhenius k = A exp(-E_a/(R T)). R is the gas constant; CSV already 3 variables / 1 constant.",
+      "notes": "Arrhenius rate law. R is the molar gas constant.",
       "name": "Arrhenius rate",
       "constant_names": [
         "R"
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "chemical kinetics",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -607,9 +581,7 @@
           }
         ]
       },
-      "latex": "A e^{\\frac{-E_{a}}{R T}}",
-      "csv_disagreements": {},
-      "branch": "chemical kinetics"
+      "latex": "A e^{\\frac{-E_{a}}{R T}}"
     },
     {
       "corpus": "wiki",
@@ -622,10 +594,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 15,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 15,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -641,6 +609,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "chemical kinetics",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -739,14 +709,7 @@
           }
         ]
       },
-      "latex": "A \\left(\\frac{T}{T_{0}}\\right)^{n} e^{\\frac{-E_{a}}{R T}}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 5,
-          "catalog": 6
-        }
-      },
-      "branch": "chemical kinetics"
+      "latex": "A \\left(\\frac{T}{T_{0}}\\right)^{n} e^{\\frac{-E_{a}}{R T}}"
     },
     {
       "corpus": "wiki",
@@ -759,10 +722,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 11,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 11,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -778,6 +737,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "chemical kinetics",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -850,9 +811,7 @@
           }
         ]
       },
-      "latex": "A e^{-\\left(\\frac{E_{a}}{R T}\\right)^{\\beta}}",
-      "csv_disagreements": {},
-      "branch": "chemical kinetics"
+      "latex": "A e^{-\\left(\\frac{E_{a}}{R T}\\right)^{\\beta}}"
     },
     {
       "corpus": "wiki",
@@ -865,10 +824,6 @@
       "n_numbers": 0,
       "n_constants": 3,
       "complexity": 13,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 3,
-      "original_complexity": 12,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -886,6 +841,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -972,12 +929,6 @@
         ]
       },
       "latex": "\\frac{k_{b} T}{h} e^{\\frac{-dG}{R T}}",
-      "csv_disagreements": {
-        "complexity": {
-          "csv": 12,
-          "catalog": 13
-        }
-      },
       "hbar1": {
         "formula": "kb*T/(2*pi)*exp(-dG/(R*T))",
         "latex": "\\frac{k_{b} T}{2 \\pi} e^{\\frac{-dG}{R T}}",
@@ -1087,9 +1038,7 @@
           "R",
           "kb"
         ]
-      },
-      "branch": "",
-      "public": true
+      }
     },
     {
       "corpus": "wiki",
@@ -1102,10 +1051,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 7,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1121,6 +1066,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "Thermodynamics and kinetic theory",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1167,9 +1114,7 @@
           }
         ]
       },
-      "latex": "-k_{b} T \\log\\left(Z_{n}\\right)",
-      "csv_disagreements": {},
-      "branch": "Thermodynamics and kinetic theory"
+      "latex": "-k_{b} T \\log\\left(Z_{n}\\right)"
     },
     {
       "corpus": "wiki",
@@ -1182,10 +1127,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 9,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1199,6 +1140,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "phase-change kinetics",
+      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -1258,9 +1201,7 @@
           }
         ]
       },
-      "latex": "1 - e^{-k t^{n}}",
-      "csv_disagreements": {},
-      "branch": "phase-change kinetics"
+      "latex": "1 - e^{-k t^{n}}"
     },
     {
       "corpus": "wiki",
@@ -1273,10 +1214,6 @@
       "n_numbers": 2,
       "n_constants": 3,
       "complexity": 62,
-      "original_n_variables": 22,
-      "original_n_numbers": 2,
-      "original_n_constants": 3,
-      "original_complexity": 62,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1294,6 +1231,8 @@
         "c"
       ],
       "consideration": "",
+      "branch": "Thermodynamics and kinetic theory",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -1701,9 +1640,7 @@
           }
         ]
       },
-      "latex": "\\rho R T + \\left(B_{0} R T - A_{0} - \\frac{C_{0}}{T^{2}}\\right) \\rho^{2} + \\left(b R T - a\\right) \\rho^{3} + \\alpha a \\rho^{6} + \\frac{c \\rho^{3}}{T^{2}} \\left(1 + \\gamma \\rho^{2}\\right) e^{-\\gamma \\rho^{2}}",
-      "csv_disagreements": {},
-      "branch": "Thermodynamics and kinetic theory"
+      "latex": "\\rho R T + \\left(B_{0} R T - A_{0} - \\frac{C_{0}}{T^{2}}\\right) \\rho^{2} + \\left(b R T - a\\right) \\rho^{3} + \\alpha a \\rho^{6} + \\frac{c \\rho^{3}}{T^{2}} \\left(1 + \\gamma \\rho^{2}\\right) e^{-\\gamma \\rho^{2}}"
     },
     {
       "corpus": "wiki",
@@ -1716,10 +1653,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 10,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 10,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1733,6 +1666,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -1798,9 +1733,7 @@
           }
         ]
       },
-      "latex": "\\frac{v^{2}}{2} + \\psi + \\frac{P}{\\rho}",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "\\frac{v^{2}}{2} + \\psi + \\frac{P}{\\rho}"
     },
     {
       "corpus": "wiki",
@@ -1813,10 +1746,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 14,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1832,6 +1761,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -1923,9 +1854,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\rho v^{2}}{2} + \\rho g z + p",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "\\frac{\\rho v^{2}}{2} + \\rho g z + p"
     },
     {
       "corpus": "wiki",
@@ -1938,10 +1867,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 7,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1959,6 +1884,8 @@
         "h"
       ],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -2004,9 +1931,7 @@
           }
         ]
       },
-      "latex": "q + \\rho g h",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "q + \\rho g h"
     },
     {
       "corpus": "wiki",
@@ -2019,10 +1944,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 7,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2038,6 +1959,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -2083,9 +2006,7 @@
           }
         ]
       },
-      "latex": "p_{0} + \\rho g z",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "p_{0} + \\rho g z"
     },
     {
       "corpus": "wiki",
@@ -2098,10 +2019,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 6,
-      "original_n_variables": 2,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 6,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2115,6 +2032,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -2154,9 +2073,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\rho v^{2}}{2}",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "\\frac{\\rho v^{2}}{2}"
     },
     {
       "corpus": "wiki",
@@ -2169,10 +2086,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 7,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2188,6 +2101,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -2233,9 +2148,7 @@
           }
         ]
       },
-      "latex": "z + \\frac{p}{\\rho g}",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "z + \\frac{p}{\\rho g}"
     },
     {
       "corpus": "wiki",
@@ -2248,10 +2161,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 14,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 14,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2267,6 +2176,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -2358,9 +2269,7 @@
           }
         ]
       },
-      "latex": "z + \\frac{p}{\\rho g} + \\frac{v^{2}}{2 g}",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "z + \\frac{p}{\\rho g} + \\frac{v^{2}}{2 g}"
     },
     {
       "corpus": "wiki",
@@ -2373,10 +2282,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 18,
-      "original_n_variables": 6,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 18,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2392,6 +2297,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -2509,9 +2416,7 @@
           }
         ]
       },
-      "latex": "\\frac{v^{2}}{2} + g z + \\frac{\\gamma}{\\gamma - 1} \\frac{p}{\\rho}",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "\\frac{v^{2}}{2} + g z + \\frac{\\gamma}{\\gamma - 1} \\frac{p}{\\rho}"
     },
     {
       "corpus": "wiki",
@@ -2524,10 +2429,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 8,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 8,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2541,6 +2442,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -2593,9 +2496,7 @@
           }
         ]
       },
-      "latex": "\\frac{v^{2}}{2} + \\Psi + w",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "\\frac{v^{2}}{2} + \\Psi + w"
     },
     {
       "corpus": "wiki",
@@ -2608,10 +2509,6 @@
       "n_numbers": 13,
       "n_constants": 0,
       "complexity": 41,
-      "original_n_variables": 8,
-      "original_n_numbers": 13,
-      "original_n_constants": 0,
-      "original_complexity": 41,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2625,6 +2522,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Continuum mechanics",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2891,9 +2790,7 @@
           }
         ]
       },
-      "latex": "\\frac{3 B_{0}}{2} \\left(\\left(\\frac{V_{0}}{V}\\right)^{\\frac{7}{3}} - \\left(\\frac{V_{0}}{V}\\right)^{\\frac{5}{3}}\\right) \\left(1 + \\frac{3}{4} \\left(BP_{0} - 4\\right) \\left(\\left(\\frac{V_{0}}{V}\\right)^{\\frac{2}{3}} - 1\\right)\\right)",
-      "csv_disagreements": {},
-      "branch": "Continuum mechanics"
+      "latex": "\\frac{3 B_{0}}{2} \\left(\\left(\\frac{V_{0}}{V}\\right)^{\\frac{7}{3}} - \\left(\\frac{V_{0}}{V}\\right)^{\\frac{5}{3}}\\right) \\left(1 + \\frac{3}{4} \\left(BP_{0} - 4\\right) \\left(\\left(\\frac{V_{0}}{V}\\right)^{\\frac{2}{3}} - 1\\right)\\right)"
     },
     {
       "corpus": "wiki",
@@ -2906,10 +2803,6 @@
       "n_numbers": 5,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 2,
-      "original_n_numbers": 5,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2923,6 +2816,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Continuum mechanics",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3014,9 +2909,7 @@
           }
         ]
       },
-      "latex": "\\frac{1}{2} \\left(\\left(\\frac{V}{V_{0}}\\right)^{\\frac{-2}{3}} - 1\\right)",
-      "csv_disagreements": {},
-      "branch": "Continuum mechanics"
+      "latex": "\\frac{1}{2} \\left(\\left(\\frac{V}{V_{0}}\\right)^{\\frac{-2}{3}} - 1\\right)"
     },
     {
       "corpus": "wiki",
@@ -3029,10 +2922,6 @@
       "n_numbers": 12,
       "n_constants": 0,
       "complexity": 45,
-      "original_n_variables": 10,
-      "original_n_numbers": 12,
-      "original_n_constants": 0,
-      "original_complexity": 44,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3046,6 +2935,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Continuum mechanics",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -3339,14 +3230,7 @@
           }
         ]
       },
-      "latex": "E_{0} + \\frac{9 V_{0} B_{0}}{16} \\left(\\left(\\left(\\frac{V_{0}}{V}\\right)^{\\frac{2}{3}} - 1\\right)^{3} BP_{0} + \\left(\\left(\\frac{V_{0}}{V}\\right)^{\\frac{2}{3}} - 1\\right)^{2} \\left(6 - 4 \\left(\\frac{V_{0}}{V}\\right)^{\\frac{2}{3}}\\right)\\right)",
-      "csv_disagreements": {
-        "complexity": {
-          "csv": 44,
-          "catalog": 45
-        }
-      },
-      "branch": "Continuum mechanics"
+      "latex": "E_{0} + \\frac{9 V_{0} B_{0}}{16} \\left(\\left(\\left(\\frac{V_{0}}{V}\\right)^{\\frac{2}{3}} - 1\\right)^{3} BP_{0} + \\left(\\left(\\frac{V_{0}}{V}\\right)^{\\frac{2}{3}} - 1\\right)^{2} \\left(6 - 4 \\left(\\frac{V_{0}}{V}\\right)^{\\frac{2}{3}}\\right)\\right)"
     },
     {
       "corpus": "wiki",
@@ -3359,10 +3243,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 13,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 13,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3378,6 +3258,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "reliability",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3463,9 +3345,7 @@
           }
         ]
       },
-      "latex": "A j^{-n} e^{\\frac{Q}{k_{b} T}}",
-      "csv_disagreements": {},
-      "branch": "reliability"
+      "latex": "A j^{-n} e^{\\frac{Q}{k_{b} T}}"
     },
     {
       "corpus": "wiki",
@@ -3478,10 +3358,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 2,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3495,6 +3371,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "hydrology",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3540,9 +3418,7 @@
           }
         ]
       },
-      "latex": "p \\left(0.457 T_{m} + 8.128\\right)",
-      "csv_disagreements": {},
-      "branch": "hydrology"
+      "latex": "p \\left(0.457 T_{m} + 8.128\\right)"
     },
     {
       "corpus": "wiki",
@@ -3555,10 +3431,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 4,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3572,6 +3444,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3657,9 +3531,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\rho}{2} \\left(1 - \\frac{A_{1}}{A_{2}}\\right)^{2} v_{1}^{2}",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "\\frac{\\rho}{2} \\left(1 - \\frac{A_{1}}{A_{2}}\\right)^{2} v_{1}^{2}"
     },
     {
       "corpus": "wiki",
@@ -3672,10 +3544,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 5,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 5,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3691,6 +3559,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -3723,9 +3593,7 @@
           }
         ]
       },
-      "latex": "\\frac{DE}{\\rho g}",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "\\frac{DE}{\\rho g}"
     },
     {
       "corpus": "wiki",
@@ -3738,10 +3606,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 8,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 8,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3755,6 +3619,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Quantum mechanics",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -3807,9 +3673,7 @@
           }
         ]
       },
-      "latex": "\\frac{p^{2}}{2 m} + V",
-      "csv_disagreements": {},
-      "branch": "Quantum mechanics"
+      "latex": "\\frac{p^{2}}{2 m} + V"
     },
     {
       "corpus": "wiki",
@@ -3822,10 +3686,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 21,
-      "original_n_variables": 8,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 21,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3839,6 +3699,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "empirical thermometry",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3976,9 +3838,7 @@
           }
         ]
       },
-      "latex": "R_{0} \\left(1 + A T + B T^{2} + \\left(T - 100\\right) C T^{3}\\right)",
-      "csv_disagreements": {},
-      "branch": "empirical thermometry"
+      "latex": "R_{0} \\left(1 + A T + B T^{2} + \\left(T - 100\\right) C T^{3}\\right)"
     },
     {
       "corpus": "wiki",
@@ -3991,10 +3851,6 @@
       "n_numbers": 3,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 4,
-      "original_n_numbers": 3,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4008,6 +3864,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "polymer chemistry",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -4092,9 +3950,7 @@
           }
         ]
       },
-      "latex": "\\frac{1 + r}{1 + r - 2 r p}",
-      "csv_disagreements": {},
-      "branch": "polymer chemistry"
+      "latex": "\\frac{1 + r}{1 + r - 2 r p}"
     },
     {
       "corpus": "wiki",
@@ -4107,10 +3963,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 11,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4124,6 +3976,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Waves and optics",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -4196,9 +4050,7 @@
           }
         ]
       },
-      "latex": "B + \\frac{C}{\\lambda^{2}} + \\frac{D}{\\lambda^{4}}",
-      "csv_disagreements": {},
-      "branch": "Waves and optics"
+      "latex": "B + \\frac{C}{\\lambda^{2}} + \\frac{D}{\\lambda^{4}}"
     },
     {
       "corpus": "wiki",
@@ -4211,10 +4063,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 3,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 3,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4228,6 +4076,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "geometry",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -4247,9 +4097,7 @@
           }
         ]
       },
-      "latex": "\\frac{C}{s}",
-      "csv_disagreements": {},
-      "branch": "geometry"
+      "latex": "\\frac{C}{s}"
     },
     {
       "corpus": "wiki",
@@ -4262,10 +4110,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 4,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 4,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4279,6 +4123,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "geometry",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -4305,9 +4151,7 @@
           }
         ]
       },
-      "latex": "\\frac{C}{\\sqrt{s}}",
-      "csv_disagreements": {},
-      "branch": "geometry"
+      "latex": "\\frac{C}{\\sqrt{s}}"
     },
     {
       "corpus": "wiki",
@@ -4320,10 +4164,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 3,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 3,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4337,6 +4177,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "geometry",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4356,9 +4198,7 @@
           }
         ]
       },
-      "latex": "C s",
-      "csv_disagreements": {},
-      "branch": "geometry"
+      "latex": "C s"
     },
     {
       "corpus": "wiki",
@@ -4371,10 +4211,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4388,6 +4224,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "geometry",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -4434,9 +4272,7 @@
           }
         ]
       },
-      "latex": "\\frac{a}{s^{2} + a^{2}}",
-      "csv_disagreements": {},
-      "branch": "geometry"
+      "latex": "\\frac{a}{s^{2} + a^{2}}"
     },
     {
       "corpus": "wiki",
@@ -4449,10 +4285,6 @@
       "n_numbers": 16,
       "n_constants": 0,
       "complexity": 40,
-      "original_n_variables": 4,
-      "original_n_numbers": 16,
-      "original_n_constants": 0,
-      "original_complexity": 40,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4466,6 +4298,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "empirical heat-transfer correlation",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -4726,9 +4560,7 @@
           }
         ]
       },
-      "latex": "0.3 + \\frac{0.62 \\sqrt{Re} Pr^{\\frac{1}{3}} \\left(1 + \\left(\\frac{Re}{282000}\\right)^{\\frac{5}{8}}\\right)^{\\frac{4}{5}}}{\\left(1 + \\left(\\frac{0.4}{Pr}\\right)^{\\frac{2}{3}}\\right)^{\\frac{1}{4}}}",
-      "csv_disagreements": {},
-      "branch": "empirical heat-transfer correlation"
+      "latex": "0.3 + \\frac{0.62 \\sqrt{Re} Pr^{\\frac{1}{3}} \\left(1 + \\left(\\frac{Re}{282000}\\right)^{\\frac{5}{8}}\\right)^{\\frac{4}{5}}}{\\left(1 + \\left(\\frac{0.4}{Pr}\\right)^{\\frac{2}{3}}\\right)^{\\frac{1}{4}}}"
     },
     {
       "corpus": "wiki",
@@ -4741,10 +4573,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 12,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 12,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4758,6 +4586,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -4836,9 +4666,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\frac{f_{D} L \\rho V^{2}}{D}}{2}",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "\\frac{\\frac{f_{D} L \\rho V^{2}}{D}}{2}"
     },
     {
       "corpus": "wiki",
@@ -4851,10 +4679,6 @@
       "n_numbers": 1,
       "n_constants": 3,
       "complexity": 21,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 3,
-      "original_complexity": 21,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4871,6 +4695,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "electrolyte theory",
+      "public": true,
       "tree": {
         "label": "exp",
         "arity": "unary",
@@ -5009,9 +4835,7 @@
           }
         ]
       },
-      "latex": "e^{\\frac{-\\left(z^{2} q^{2} \\kappa\\right)}{8 \\pi \\varepsilon_{r} \\varepsilon_{0} k_{b} T}}",
-      "csv_disagreements": {},
-      "branch": "electrolyte theory"
+      "latex": "e^{\\frac{-\\left(z^{2} q^{2} \\kappa\\right)}{8 \\pi \\varepsilon_{r} \\varepsilon_{0} k_{b} T}}"
     },
     {
       "corpus": "wiki",
@@ -5024,10 +4848,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 7,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -5043,6 +4863,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "Waves and optics",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5089,12 +4911,6 @@
         ]
       },
       "latex": "\\left(1 + \\frac{D_{v}}{c}\\right) f_{0}",
-      "csv_disagreements": {
-        "numbers": {
-          "csv": 0,
-          "catalog": 1
-        }
-      },
       "c1": {
         "formula": "(1+D_v)*f0",
         "latex": "\\left(1 + D_{v}\\right) f_{0}",
@@ -5135,8 +4951,7 @@
         "n_constants": 0,
         "complexity": 5,
         "constant_names": []
-      },
-      "branch": "Waves and optics"
+      }
     },
     {
       "corpus": "wiki",
@@ -5149,10 +4964,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 7,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5166,6 +4977,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Astronomy and astrophysics",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5250,9 +5063,7 @@
           }
         ]
       },
-      "latex": "R_{\\text{star}} f_{p} n_{e} f_{l} f_{i} f_{c} L",
-      "csv_disagreements": {},
-      "branch": "Astronomy and astrophysics"
+      "latex": "R_{\\text{star}} f_{p} n_{e} f_{l} f_{i} f_{c} L"
     },
     {
       "corpus": "wiki",
@@ -5265,10 +5076,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 15,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 15,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5282,6 +5089,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "chemical engineering",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -5380,9 +5189,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\log\\left(\\frac{X_{d}}{1 - X_{d}} \\frac{1 - X_{b}}{X_{b}}\\right)}{\\log\\left(\\alpha\\right)}",
-      "csv_disagreements": {},
-      "branch": "chemical engineering"
+      "latex": "\\frac{\\log\\left(\\frac{X_{d}}{1 - X_{d}} \\frac{1 - X_{b}}{X_{b}}\\right)}{\\log\\left(\\alpha\\right)}"
     },
     {
       "corpus": "wiki",
@@ -5395,10 +5202,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 20,
-      "original_n_variables": 8,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 20,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5412,6 +5215,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Waves and optics",
+      "public": true,
       "tree": {
         "label": "Pow2",
         "arity": "unary",
@@ -5544,9 +5349,7 @@
           }
         ]
       },
-      "latex": "\\left(\\frac{n_{1} \\cos\\left(\\theta_{i}\\right) - n_{2} \\cos\\left(\\theta_{t}\\right)}{n_{1} \\cos\\left(\\theta_{i}\\right) + n_{2} \\cos\\left(\\theta_{t}\\right)}\\right)^{2}",
-      "csv_disagreements": {},
-      "branch": "Waves and optics"
+      "latex": "\\left(\\frac{n_{1} \\cos\\left(\\theta_{i}\\right) - n_{2} \\cos\\left(\\theta_{t}\\right)}{n_{1} \\cos\\left(\\theta_{i}\\right) + n_{2} \\cos\\left(\\theta_{t}\\right)}\\right)^{2}"
     },
     {
       "corpus": "wiki",
@@ -5559,10 +5362,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 20,
-      "original_n_variables": 8,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 20,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5576,6 +5375,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Waves and optics",
+      "public": true,
       "tree": {
         "label": "Pow2",
         "arity": "unary",
@@ -5708,9 +5509,7 @@
           }
         ]
       },
-      "latex": "\\left(\\frac{n_{1} \\cos\\left(\\theta_{t}\\right) - n_{2} \\cos\\left(\\theta_{i}\\right)}{n_{1} \\cos\\left(\\theta_{t}\\right) + n_{2} \\cos\\left(\\theta_{i}\\right)}\\right)^{2}",
-      "csv_disagreements": {},
-      "branch": "Waves and optics"
+      "latex": "\\left(\\frac{n_{1} \\cos\\left(\\theta_{t}\\right) - n_{2} \\cos\\left(\\theta_{i}\\right)}{n_{1} \\cos\\left(\\theta_{t}\\right) + n_{2} \\cos\\left(\\theta_{i}\\right)}\\right)^{2}"
     },
     {
       "corpus": "wiki",
@@ -5723,10 +5522,6 @@
       "n_numbers": 0,
       "n_constants": 2,
       "complexity": 30,
-      "original_n_variables": 13,
-      "original_n_numbers": 0,
-      "original_n_constants": 2,
-      "original_complexity": 30,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5743,6 +5538,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "physiology",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5938,9 +5735,7 @@
           }
         ]
       },
-      "latex": "\\frac{R T}{F} \\log\\left(\\frac{P_{\\text{Na}} Na_{\\text{out}} + P_{K} K_{\\text{out}} + P_{\\text{Cl}} Cl_{\\text{in}}}{P_{\\text{Na}} Na_{\\text{in}} + P_{K} K_{\\text{in}} + P_{\\text{Cl}} Cl_{\\text{out}}}\\right)",
-      "csv_disagreements": {},
-      "branch": "physiology"
+      "latex": "\\frac{R T}{F} \\log\\left(\\frac{P_{\\text{Na}} Na_{\\text{out}} + P_{K} K_{\\text{out}} + P_{\\text{Cl}} Cl_{\\text{in}}}{P_{\\text{Na}} Na_{\\text{in}} + P_{K} K_{\\text{in}} + P_{\\text{Cl}} Cl_{\\text{out}}}\\right)"
     },
     {
       "corpus": "wiki",
@@ -5953,10 +5748,6 @@
       "n_numbers": 4,
       "n_constants": 1,
       "complexity": 26,
-      "original_n_variables": 8,
-      "original_n_numbers": 4,
-      "original_n_constants": 1,
-      "original_complexity": 26,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5974,6 +5765,8 @@
         "R"
       ],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6143,9 +5936,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\frac{\\frac{2}{3} R^{2} g \\left(\\rho_{b} - \\rho_{0}\\right)}{\\mu_{0}} \\left(\\mu_{0} + \\mu_{b}\\right)}{2 \\mu_{0} + 3 \\mu_{b}}",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "\\frac{\\frac{\\frac{2}{3} R^{2} g \\left(\\rho_{b} - \\rho_{0}\\right)}{\\mu_{0}} \\left(\\mu_{0} + \\mu_{b}\\right)}{2 \\mu_{0} + 3 \\mu_{b}}"
     },
     {
       "corpus": "wiki",
@@ -6158,10 +5949,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 3,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 3,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -6175,6 +5962,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "physical organic chemistry",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6194,9 +5983,7 @@
           }
         ]
       },
-      "latex": "\\sigma \\rho",
-      "csv_disagreements": {},
-      "branch": "physical organic chemistry"
+      "latex": "\\sigma \\rho"
     },
     {
       "corpus": "wiki",
@@ -6209,10 +5996,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 4,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 11,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -6228,6 +6011,8 @@
         "R"
       ],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6299,9 +6084,7 @@
           }
         ]
       },
-      "latex": "k C R^{0.63} S^{0.54}",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "k C R^{0.63} S^{0.54}"
     },
     {
       "corpus": "wiki",
@@ -6314,10 +6097,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 6,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 6,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -6331,6 +6110,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "acid-base chemistry",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -6370,9 +6151,7 @@
           }
         ]
       },
-      "latex": "pK_{a} + \\log\\left(\\frac{Base}{Acid}\\right)",
-      "csv_disagreements": {},
-      "branch": "acid-base chemistry"
+      "latex": "pK_{a} + \\log\\left(\\frac{Base}{Acid}\\right)"
     },
     {
       "corpus": "wiki",
@@ -6385,10 +6164,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 9,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 9,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -6402,6 +6177,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "biochemistry",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6460,9 +6237,7 @@
           }
         ]
       },
-      "latex": "\\frac{L^{n}}{K_{d} + L^{n}}",
-      "csv_disagreements": {},
-      "branch": "biochemistry"
+      "latex": "\\frac{L^{n}}{K_{d} + L^{n}}"
     },
     {
       "corpus": "wiki",
@@ -6475,10 +6250,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 21,
-      "original_n_variables": 9,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 21,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -6492,6 +6263,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "ionic lattice chemistry",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6629,9 +6402,7 @@
           }
         ]
       },
-      "latex": "\\frac{K \\nu \\left|z_{p}\\right| \\left|z_{m}\\right|}{r_{p} + r_{m}} \\left(1 - \\frac{d}{r_{p} + r_{m}}\\right)",
-      "csv_disagreements": {},
-      "branch": "ionic lattice chemistry"
+      "latex": "\\frac{K \\nu \\left|z_{p}\\right| \\left|z_{m}\\right|}{r_{p} + r_{m}} \\left(1 - \\frac{d}{r_{p} + r_{m}}\\right)"
     },
     {
       "corpus": "wiki",
@@ -6644,10 +6415,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -6661,6 +6428,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "NMR chemistry",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -6746,9 +6515,7 @@
           }
         ]
       },
-      "latex": "A \\cos\\left(2 \\phi\\right) + B \\cos\\left(\\phi\\right) + C",
-      "csv_disagreements": {},
-      "branch": "NMR chemistry"
+      "latex": "A \\cos\\left(2 \\phi\\right) + B \\cos\\left(\\phi\\right) + C"
     },
     {
       "corpus": "wiki",
@@ -6761,10 +6528,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 19,
-      "original_n_variables": 6,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 19,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -6778,6 +6541,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6903,9 +6668,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\frac{150 \\mu}{\\phi^{2} d_{p}^{2}} \\left(1 - eps\\right)^{2}}{eps^{3}} V_{0}",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "\\frac{\\frac{150 \\mu}{\\phi^{2} d_{p}^{2}} \\left(1 - eps\\right)^{2}}{eps^{3}} V_{0}"
     },
     {
       "corpus": "wiki",
@@ -6918,10 +6681,6 @@
       "n_numbers": 3,
       "n_constants": 2,
       "complexity": 17,
-      "original_n_variables": 3,
-      "original_n_numbers": 3,
-      "original_n_constants": 2,
-      "original_complexity": 17,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -6939,6 +6698,8 @@
         "R"
       ],
       "consideration": "",
+      "branch": "Astronomy and astrophysics",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7050,9 +6811,7 @@
           }
         ]
       },
-      "latex": "\\frac{16}{3 \\pi G} R \\left(2 V_{R}^{2} + V_{T}^{2}\\right)",
-      "csv_disagreements": {},
-      "branch": "Astronomy and astrophysics"
+      "latex": "\\frac{16}{3 \\pi G} R \\left(2 V_{R}^{2} + V_{T}^{2}\\right)"
     },
     {
       "corpus": "wiki",
@@ -7065,10 +6824,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 7,
-      "original_n_variables": 2,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 7,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7084,6 +6839,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "Waves and optics",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -7129,9 +6886,7 @@
           }
         ]
       },
-      "latex": "\\frac{N \\alpha}{3 \\varepsilon_{0}}",
-      "csv_disagreements": {},
-      "branch": "Waves and optics"
+      "latex": "\\frac{N \\alpha}{3 \\varepsilon_{0}}"
     },
     {
       "corpus": "wiki",
@@ -7144,10 +6899,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 5,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 5,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7161,6 +6912,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "polymer chemistry",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7193,9 +6946,7 @@
           }
         ]
       },
-      "latex": "K M^{a}",
-      "csv_disagreements": {},
-      "branch": "polymer chemistry"
+      "latex": "K M^{a}"
     },
     {
       "corpus": "wiki",
@@ -7208,10 +6959,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7225,6 +6972,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "biochemistry",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -7270,9 +7019,7 @@
           }
         ]
       },
-      "latex": "\\frac{V_{\\text{max}} a}{K_{m} + a}",
-      "csv_disagreements": {},
-      "branch": "biochemistry"
+      "latex": "\\frac{V_{\\text{max}} a}{K_{m} + a}"
     },
     {
       "corpus": "wiki",
@@ -7285,10 +7032,6 @@
       "n_numbers": 0,
       "n_constants": 2,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 2,
-      "original_complexity": 14,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7305,6 +7048,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "electrochemistry",
+      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -7396,9 +7141,7 @@
           }
         ]
       },
-      "latex": "E_{0} - \\frac{R T}{z F} \\log\\left(\\frac{a_{\\text{Red}}}{a_{\\text{Ox}}}\\right)",
-      "csv_disagreements": {},
-      "branch": "electrochemistry"
+      "latex": "E_{0} - \\frac{R T}{z F} \\log\\left(\\frac{a_{\\text{Red}}}{a_{\\text{Ox}}}\\right)"
     },
     {
       "corpus": "wiki",
@@ -7411,10 +7154,6 @@
       "n_numbers": 4,
       "n_constants": 0,
       "complexity": 27,
-      "original_n_variables": 10,
-      "original_n_numbers": 4,
-      "original_n_constants": 0,
-      "original_complexity": 27,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7428,6 +7167,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "hydrology",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -7603,9 +7344,7 @@
           }
         ]
       },
-      "latex": "\\frac{0.408 \\delta \\left(R_{n} - G_{\\text{soil}}\\right) + \\frac{900}{T} \\gamma u_{2} \\delta_{e}}{\\delta + \\gamma \\left(1 + 0.34 u_{2}\\right)}",
-      "csv_disagreements": {},
-      "branch": "hydrology"
+      "latex": "\\frac{0.408 \\delta \\left(R_{n} - G_{\\text{soil}}\\right) + \\frac{900}{T} \\gamma u_{2} \\delta_{e}}{\\delta + \\gamma \\left(1 + 0.34 u_{2}\\right)}"
     },
     {
       "corpus": "wiki",
@@ -7618,10 +7357,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 12,
-      "original_n_variables": 6,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 12,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7635,6 +7370,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7713,9 +7450,7 @@
           }
         ]
       },
-      "latex": "\\frac{L}{D} \\left(a V + b V^{2}\\right)",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "\\frac{L}{D} \\left(a V + b V^{2}\\right)"
     },
     {
       "corpus": "wiki",
@@ -7728,10 +7463,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 6,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 6,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7745,6 +7476,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -7784,9 +7517,7 @@
           }
         ]
       },
-      "latex": "\\rho u^{2} + p",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "\\rho u^{2} + p"
     },
     {
       "corpus": "wiki",
@@ -7799,10 +7530,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 6,
-      "original_n_variables": 2,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 6,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7818,6 +7545,8 @@
         "h"
       ],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -7857,9 +7586,7 @@
           }
         ]
       },
-      "latex": "h + \\frac{u^{2}}{2}",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "h + \\frac{u^{2}}{2}"
     },
     {
       "corpus": "wiki",
@@ -7872,10 +7599,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 18,
-      "original_n_variables": 6,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 18,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7891,6 +7614,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "Thermodynamics and kinetic theory",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8009,9 +7734,7 @@
           }
         ]
       },
-      "latex": "\\frac{2}{\\lambda_{\\text{th}}^{3}} \\frac{g_{ip_{1}}}{g_{i}} e^{\\frac{-\\left(eps_{ip_{1}} - eps_{i}\\right)}{k_{b} T}}",
-      "csv_disagreements": {},
-      "branch": "Thermodynamics and kinetic theory"
+      "latex": "\\frac{2}{\\lambda_{\\text{th}}^{3}} \\frac{g_{ip_{1}}}{g_{i}} e^{\\frac{-\\left(eps_{ip_{1}} - eps_{i}\\right)}{k_{b} T}}"
     },
     {
       "corpus": "wiki",
@@ -8024,10 +7747,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 10,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 10,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8041,6 +7760,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Thermodynamics and kinetic theory",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8106,9 +7827,7 @@
           }
         ]
       },
-      "latex": "\\frac{C}{e^{\\frac{c_{2}}{\\lambda_{x} T}} - 1}",
-      "csv_disagreements": {},
-      "branch": "Thermodynamics and kinetic theory"
+      "latex": "\\frac{C}{e^{\\frac{c_{2}}{\\lambda_{x} T}} - 1}"
     },
     {
       "corpus": "wiki",
@@ -8121,10 +7840,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 31,
-      "original_n_variables": 12,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 31,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8138,6 +7853,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Waves and optics",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -8342,9 +8059,7 @@
           }
         ]
       },
-      "latex": "1 + \\frac{B_{1} \\lambda^{2}}{\\lambda^{2} - C_{1}} + \\frac{B_{2} \\lambda^{2}}{\\lambda^{2} - C_{2}} + \\frac{B_{3} \\lambda^{2}}{\\lambda^{2} - C_{3}}",
-      "csv_disagreements": {},
-      "branch": "Waves and optics"
+      "latex": "1 + \\frac{B_{1} \\lambda^{2}}{\\lambda^{2} - C_{1}} + \\frac{B_{2} \\lambda^{2}}{\\lambda^{2} - C_{2}} + \\frac{B_{3} \\lambda^{2}}{\\lambda^{2} - C_{3}}"
     },
     {
       "corpus": "wiki",
@@ -8357,10 +8072,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 8,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 8,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8374,6 +8085,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "chemical engineering",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8426,9 +8139,7 @@
           }
         ]
       },
-      "latex": "k \\sqrt{\\frac{\\rho_{L} - \\rho_{V}}{\\rho_{V}}}",
-      "csv_disagreements": {},
-      "branch": "chemical engineering"
+      "latex": "k \\sqrt{\\frac{\\rho_{L} - \\rho_{V}}{\\rho_{V}}}"
     },
     {
       "corpus": "wiki",
@@ -8441,10 +8152,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 7,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8458,6 +8165,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "physiology",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8542,9 +8251,7 @@
           }
         ]
       },
-      "latex": "L_{p} S \\left(P_{c} - P_{i} - \\sigma \\left(\\pi_{p} - \\pi_{g}\\right)\\right)",
-      "csv_disagreements": {},
-      "branch": "physiology"
+      "latex": "L_{p} S \\left(P_{c} - P_{i} - \\sigma \\left(\\pi_{p} - \\pi_{g}\\right)\\right)"
     },
     {
       "corpus": "wiki",
@@ -8557,10 +8264,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 11,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 11,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8576,6 +8279,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "Thermodynamics and kinetic theory",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8647,9 +8352,7 @@
           }
         ]
       },
-      "latex": "\\frac{k_{b} T}{6 \\pi \\eta r}",
-      "csv_disagreements": {},
-      "branch": "Thermodynamics and kinetic theory"
+      "latex": "\\frac{k_{b} T}{6 \\pi \\eta r}"
     },
     {
       "corpus": "wiki",
@@ -8662,10 +8365,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8679,6 +8378,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "physical organic chemistry",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -8724,9 +8425,7 @@
           }
         ]
       },
-      "latex": "\\rho_{\\text{star}} \\sigma_{\\text{star}} + \\delta E_{s}",
-      "csv_disagreements": {},
-      "branch": "physical organic chemistry"
+      "latex": "\\rho_{\\text{star}} \\sigma_{\\text{star}} + \\delta E_{s}"
     },
     {
       "corpus": "wiki",
@@ -8739,10 +8438,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 6,
-      "original_n_variables": 1,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 6,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8760,6 +8455,8 @@
         "h"
       ],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "sqrt",
         "arity": "unary",
@@ -8799,9 +8496,7 @@
           }
         ]
       },
-      "latex": "\\sqrt{2 g h}",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "\\sqrt{2 g h}"
     },
     {
       "corpus": "wiki",
@@ -8814,10 +8509,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 6,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 6,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8831,6 +8522,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Mechanics",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8870,9 +8563,7 @@
           }
         ]
       },
-      "latex": "v_{e} \\log\\left(\\frac{m_{0}}{m_{f}}\\right)",
-      "csv_disagreements": {},
-      "branch": "Classical mechanics"
+      "latex": "v_{e} \\log\\left(\\frac{m_{0}}{m_{f}}\\right)"
     },
     {
       "corpus": "wiki",
@@ -8885,10 +8576,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 9,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 9,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8902,6 +8589,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "chemical engineering",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -8960,9 +8649,7 @@
           }
         ]
       },
-      "latex": "A + \\frac{B}{u} + C u",
-      "csv_disagreements": {},
-      "branch": "chemical engineering"
+      "latex": "A + \\frac{B}{u} + C u"
     },
     {
       "corpus": "wiki",
@@ -8975,10 +8662,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 12,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 12,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8994,6 +8677,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "Thermodynamics and kinetic theory",
+      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -9072,9 +8757,7 @@
           }
         ]
       },
-      "latex": "\\frac{R T}{v - b} - \\frac{a}{v^{2}}",
-      "csv_disagreements": {},
-      "branch": "Thermodynamics and kinetic theory"
+      "latex": "\\frac{R T}{v - b} - \\frac{a}{v^{2}}"
     },
     {
       "corpus": "wiki",
@@ -9087,10 +8770,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 6,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 6,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -9104,6 +8783,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -9143,9 +8824,7 @@
           }
         ]
       },
-      "latex": "\\gamma_{\\text{SL}} + \\gamma_{\\text{LG}} \\cos\\left(\\theta\\right)",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "\\gamma_{\\text{SL}} + \\gamma_{\\text{LG}} \\cos\\left(\\theta\\right)"
     },
     {
       "corpus": "wiki",
@@ -9158,10 +8837,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 10,
-      "original_n_variables": 3,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 10,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -9175,6 +8850,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "Fluid mechanics",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9240,9 +8917,7 @@
           }
         ]
       },
-      "latex": "-\\gamma \\left(\\frac{1}{R_{1}} + \\frac{1}{R_{2}}\\right)",
-      "csv_disagreements": {},
-      "branch": "Fluid mechanics"
+      "latex": "-\\gamma \\left(\\frac{1}{R_{1}} + \\frac{1}{R_{2}}\\right)"
     },
     {
       "corpus": "wiki",
@@ -9255,10 +8930,6 @@
       "n_numbers": 1,
       "n_constants": 3,
       "complexity": 20,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 3,
-      "original_complexity": 20,
       "status": "qm",
       "family": null,
       "family_role": null,
@@ -9275,6 +8946,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -9413,8 +9086,7 @@
           }
         ]
       },
-      "latex": "I \\hbar \\partial \\Psi = \\frac{-\\hbar^{2}}{2 m} \\partial^{2} \\Psi + V \\Psi",
-      "csv_disagreements": {}
+      "latex": "I \\hbar \\partial \\Psi = \\frac{-\\hbar^{2}}{2 m} \\partial^{2} \\Psi + V \\Psi"
     },
     {
       "corpus": "wiki",
@@ -9427,10 +9099,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 17,
-      "original_n_variables": 6,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 17,
       "status": "qm",
       "family": null,
       "family_role": null,
@@ -9446,6 +9114,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -9564,8 +9234,7 @@
           }
         ]
       },
-      "latex": "E \\psi = \\frac{-\\hbar^{2}}{2 m} \\partial^{2} \\psi + V \\psi",
-      "csv_disagreements": {}
+      "latex": "E \\psi = \\frac{-\\hbar^{2}}{2 m} \\partial^{2} \\psi + V \\psi"
     },
     {
       "corpus": "wiki",
@@ -9578,10 +9247,6 @@
       "n_numbers": 0,
       "n_constants": 6,
       "complexity": 24,
-      "original_n_variables": 6,
-      "original_n_numbers": 0,
-      "original_n_constants": 6,
-      "original_complexity": 24,
       "status": "qm",
       "family": null,
       "family_role": null,
@@ -9599,6 +9264,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -9763,7 +9430,6 @@
         ]
       },
       "latex": "I \\hbar \\alpha \\cdot \\nabla \\psi + \\beta m c \\psi = \\frac{I \\hbar}{c} \\partial \\psi",
-      "csv_disagreements": {},
       "c1": {
         "formula": "I*hbar*Dot(alpha,Grad(psi))+beta*m*psi=I*hbar*Partial(psi)",
         "latex": "I \\hbar \\alpha \\cdot \\nabla \\psi + \\beta m \\psi = I \\hbar \\partial \\psi",
@@ -9925,10 +9591,6 @@
       "n_numbers": 1,
       "n_constants": 3,
       "complexity": 20,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 3,
-      "original_complexity": 20,
       "status": "qm",
       "family": null,
       "family_role": null,
@@ -9945,6 +9607,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -10085,7 +9749,6 @@
         ]
       },
       "latex": "\\frac{\\partial^{2} \\phi}{c^{2}} - \\nabla^{2} \\phi + \\frac{m^{2} c^{2}}{\\hbar^{2}} \\phi = 0",
-      "csv_disagreements": {},
       "c1": {
         "formula": "Partial2(phi)-Laplacian(phi)+m**2/hbar**2*phi=0",
         "latex": "\\partial^{2} \\phi - \\nabla^{2} \\phi + \\frac{m^{2}}{\\hbar^{2}} \\phi = 0",
@@ -10208,10 +9871,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 26,
-      "original_n_variables": 10,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 26,
       "status": "qm",
       "family": null,
       "family_role": null,
@@ -10228,6 +9887,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -10404,8 +10065,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\sigma \\cdot \\left(p - q A\\right)^{2}}{2 m} \\psi + q \\phi \\psi = I \\hbar \\partial \\psi",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\sigma \\cdot \\left(p - q A\\right)^{2}}{2 m} \\psi + q \\phi \\psi = I \\hbar \\partial \\psi"
     },
     {
       "corpus": "wiki",
@@ -10418,10 +10078,6 @@
       "n_numbers": 0,
       "n_constants": 2,
       "complexity": 12,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 2,
-      "original_complexity": 12,
       "status": "qm",
       "family": null,
       "family_role": null,
@@ -10438,6 +10094,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -10523,8 +10181,7 @@
           }
         ]
       },
-      "latex": "\\mathrm{d} A = \\frac{I}{\\hbar} \\left[H, A\\right] + \\partial A",
-      "csv_disagreements": {}
+      "latex": "\\mathrm{d} A = \\frac{I}{\\hbar} \\left[H, A\\right] + \\partial A"
     },
     {
       "corpus": "wiki",
@@ -10537,10 +10194,6 @@
       "n_numbers": 0,
       "n_constants": 3,
       "complexity": 8,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 3,
-      "original_complexity": 8,
       "status": "qm",
       "family": null,
       "family_role": null,
@@ -10558,6 +10211,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -10616,8 +10271,7 @@
           }
         ]
       },
-      "latex": "\\left[x, p\\right] = I \\hbar id",
-      "csv_disagreements": {}
+      "latex": "\\left[x, p\\right] = I \\hbar id"
     },
     {
       "corpus": "wiki",
@@ -10630,10 +10284,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 21,
-      "original_n_variables": 6,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 21,
       "status": "qm",
       "family": null,
       "family_role": null,
@@ -10650,6 +10300,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -10795,8 +10447,7 @@
           }
         ]
       },
-      "latex": "j = \\frac{-I \\hbar}{2 m} \\left(\\Psi^{*} \\nabla \\Psi - \\Psi \\nabla \\Psi^{*}\\right)",
-      "csv_disagreements": {}
+      "latex": "j = \\frac{-I \\hbar}{2 m} \\left(\\Psi^{*} \\nabla \\Psi - \\Psi \\nabla \\Psi^{*}\\right)"
     },
     {
       "corpus": "wiki",
@@ -10809,10 +10460,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 6,
-      "original_n_variables": 2,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 6,
       "status": "qm",
       "family": null,
       "family_role": null,
@@ -10826,6 +10473,8 @@
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -10872,8 +10521,7 @@
           }
         ]
       },
-      "latex": "\\nabla\\cdot j + \\partial \\rho = 0",
-      "csv_disagreements": {}
+      "latex": "\\nabla\\cdot j + \\partial \\rho = 0"
     },
     {
       "corpus": "wiki",
@@ -10886,10 +10534,6 @@
       "n_numbers": 0,
       "n_constants": 2,
       "complexity": 15,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 2,
-      "original_complexity": 15,
       "status": "qm",
       "family": null,
       "family_role": null,
@@ -10906,6 +10550,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -11012,8 +10658,7 @@
           }
         ]
       },
-      "latex": "\\mathrm{d} \\langle A \\rangle = \\frac{\\langle \\left[A, H\\right] \\rangle}{I \\hbar} + \\langle \\partial A \\rangle",
-      "csv_disagreements": {}
+      "latex": "\\mathrm{d} \\langle A \\rangle = \\frac{\\langle \\left[A, H\\right] \\rangle}{I \\hbar} + \\langle \\partial A \\rangle"
     },
     {
       "corpus": "wiki",
@@ -11026,10 +10671,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 12,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 12,
       "status": "qm",
       "family": null,
       "family_role": null,
@@ -11045,6 +10686,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -11130,8 +10773,7 @@
           }
         ]
       },
-      "latex": "\\psi = \\frac{1}{Z} \\int \\left(e^{I S} \\psi_{0}\\right)",
-      "csv_disagreements": {}
+      "latex": "\\psi = \\frac{1}{Z} \\int \\left(e^{I S} \\psi_{0}\\right)"
     },
     {
       "corpus": "wiki",
@@ -11144,10 +10786,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 12,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 12,
       "status": "qm",
       "family": null,
       "family_role": null,
@@ -11163,6 +10801,8 @@
       ],
       "variable_names": [],
       "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -11248,8 +10888,7 @@
           }
         ]
       },
-      "latex": "\\gamma = \\frac{2 \\pi}{\\hbar} \\left|H_{\\text{fi}}\\right|^{2} \\rho",
-      "csv_disagreements": {}
+      "latex": "\\gamma = \\frac{2 \\pi}{\\hbar} \\left|H_{\\text{fi}}\\right|^{2} \\rho"
     }
   ]
 }

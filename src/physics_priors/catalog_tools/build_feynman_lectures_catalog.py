@@ -150,7 +150,6 @@ def row_to_json(row: dict, vol: str) -> dict:
         corpus=f"feynman_lectures_v{VOLS[vol]}", original_id=eq or row["key"], id=rid,
         formula=row["py"], original_formula=row["py"], output=None,
         n_variables=0, n_numbers=0, n_constants=0, complexity=0,
-        original_n_variables=0, original_n_numbers=0, original_n_constants=0, original_complexity=0,
         status="extension", family=None, family_role=None, representative=True, in_released=False,
         source_kind="html", source_url=row["url"],
         source_locator=f"Vol. {vol}, ch. {row['chapter']} {row['chapter_title']}, sec. {row['section']}, {where}",
@@ -159,8 +158,6 @@ def row_to_json(row: dict, vol: str) -> dict:
         consideration="in", public=PUBLIC,
     )
     rec = attach_counts(apply_constants(rec))
-    rec.original_n_variables, rec.original_n_numbers = rec.n_variables, rec.n_numbers
-    rec.original_n_constants, rec.original_complexity = rec.n_constants, rec.complexity
     d = rec.to_json()
     d["latex"] = M.formula_latex(rec.formula, symbol_tex=symbol_tex)
     d.update(volume=vol, chapter=row["chapter"], chapter_name=row["chapter_title"], section=row["section"],

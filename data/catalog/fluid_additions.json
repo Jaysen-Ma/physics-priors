@@ -17,10 +17,6 @@
       "n_numbers": 6,
       "n_constants": 1,
       "complexity": 35,
-      "original_n_variables": 9,
-      "original_n_numbers": 6,
-      "original_n_constants": 1,
-      "original_complexity": 35,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -274,7 +270,6 @@
         ]
       },
       "latex": "\\frac{A p_{t}}{\\sqrt{T_{t}}} \\sqrt{\\frac{\\gamma}{R}} M \\left(1 + 0.5 \\left(\\gamma - 1\\right) M^{2}\\right)^{\\frac{-\\left(\\gamma + 1\\right)}{2 \\left(\\gamma - 1\\right)}}",
-      "csv_disagreements": {},
       "topic": "Compressible flow"
     },
     {
@@ -288,10 +283,6 @@
       "n_numbers": 11,
       "n_constants": 0,
       "complexity": 39,
-      "original_n_variables": 8,
-      "original_n_numbers": 11,
-      "original_n_constants": 0,
-      "original_complexity": 39,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -565,7 +556,6 @@
         ]
       },
       "latex": "\\frac{\\left(1 + \\frac{M^{2} \\left(\\gamma - 1\\right)}{2}\\right)^{\\frac{\\gamma + 1}{2 \\left(\\gamma - 1\\right)}} \\left(\\frac{\\gamma + 1}{2}\\right)^{\\frac{-\\left(\\gamma + 1\\right)}{2 \\left(\\gamma - 1\\right)}}}{M}",
-      "csv_disagreements": {},
       "topic": "Compressible flow"
     },
     {
@@ -579,10 +569,6 @@
       "n_numbers": 4,
       "n_constants": 0,
       "complexity": 19,
-      "original_n_variables": 5,
-      "original_n_numbers": 4,
-      "original_n_constants": 0,
-      "original_complexity": 19,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -726,7 +712,6 @@
         ]
       },
       "latex": "\\frac{\\left(\\gamma - 1\\right) M_{\\text{up}}^{2} + 2}{2 \\gamma M_{\\text{up}}^{2} - \\left(\\gamma - 1\\right)}",
-      "csv_disagreements": {},
       "topic": "Compressible flow"
     },
     {
@@ -740,10 +725,6 @@
       "n_numbers": 3,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 4,
-      "original_n_numbers": 3,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -854,7 +835,6 @@
         ]
       },
       "latex": "\\frac{2 \\gamma M_{\\text{up}}^{2} - \\left(\\gamma - 1\\right)}{\\gamma + 1}",
-      "csv_disagreements": {},
       "topic": "Compressible flow"
     },
     {
@@ -868,10 +848,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 8,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 8,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -944,7 +920,6 @@
         ]
       },
       "latex": "4.9 \\sqrt{\\frac{\\nu x}{U_{\\text{inf}}}}",
-      "csv_disagreements": {},
       "topic": "Boundary layers"
     },
     {
@@ -958,10 +933,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 15,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 15,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1081,7 +1052,6 @@
         ]
       },
       "latex": "0.332 \\rho U_{\\text{inf}}^{2} \\left(\\frac{U_{\\text{inf}} x}{\\nu}\\right)^{-0.5}",
-      "csv_disagreements": {},
       "topic": "Boundary layers"
     },
     {
@@ -1095,10 +1065,6 @@
       "n_numbers": 4,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 1,
-      "original_n_numbers": 4,
-      "original_n_constants": 0,
-      "original_complexity": 11,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1189,7 +1155,6 @@
         ]
       },
       "latex": "\\frac{\\sqrt{1 + 8 Fr_{\\text{up}}^{2}} - 1}{2}",
-      "csv_disagreements": {},
       "topic": "Open-channel hydraulics"
     },
     {
@@ -1203,10 +1168,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 8,
-      "original_n_variables": 1,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 8,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1279,7 +1240,6 @@
         ]
       },
       "latex": "\\left(\\frac{q^{2}}{g}\\right)^{\\frac{1}{3}}",
-      "csv_disagreements": {},
       "topic": "Open-channel hydraulics"
     },
     {
@@ -1293,10 +1253,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1404,7 +1360,6 @@
         ]
       },
       "latex": "\\sqrt{\\frac{\\gamma r t \\cos\\left(\\theta\\right)}{2 \\eta}}",
-      "csv_disagreements": {},
       "topic": "Capillarity"
     },
     {
@@ -1418,10 +1373,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 16,
-      "original_n_variables": 6,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 16,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1547,7 +1498,6 @@
         ]
       },
       "latex": "\\frac{\\sigma}{\\rho R^{3}} n \\left(n - 1\\right) \\left(n + 2\\right)",
-      "csv_disagreements": {},
       "topic": "Capillarity"
     },
     {
@@ -1561,10 +1511,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 22,
-      "original_n_variables": 7,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 22,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1733,7 +1679,6 @@
         ]
       },
       "latex": "\\frac{\\delta g d^{2}}{C_{1} \\nu + \\sqrt{0.75 C_{2} \\delta g d^{3}}}",
-      "csv_disagreements": {},
       "topic": "Sediment transport"
     },
     {
@@ -1747,10 +1692,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 14,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1866,7 +1807,6 @@
         ]
       },
       "latex": "\\frac{2 \\pi T \\left(h_{\\text{outer}} - h_{\\text{inner}}\\right)}{\\log\\left(\\frac{r_{\\text{outer}}}{r_{\\text{inner}}}\\right)}",
-      "csv_disagreements": {},
       "topic": "Groundwater flow"
     },
     {
@@ -1880,10 +1820,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1950,7 +1886,6 @@
         ]
       },
       "latex": "\\tau_{y} + K shear_{\\text{rate}}^{n}",
-      "csv_disagreements": {},
       "topic": "Rheology"
     },
     {
@@ -1964,10 +1899,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 11,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2060,7 +1991,6 @@
         ]
       },
       "latex": "\\frac{U_{\\text{mean}}^{2} R^{2}}{48 D_{m}} + D_{m}",
-      "csv_disagreements": {},
       "topic": "Transport and mixing"
     },
     {
@@ -2074,10 +2004,6 @@
       "n_numbers": 3,
       "n_constants": 1,
       "complexity": 18,
-      "original_n_variables": 5,
-      "original_n_numbers": 3,
-      "original_n_constants": 1,
-      "original_complexity": 18,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2218,7 +2144,6 @@
         ]
       },
       "latex": "0.94 \\sqrt{\\frac{\\gamma}{\\rho g}} \\left(\\frac{\\mu U}{\\gamma}\\right)^{\\frac{2}{3}}",
-      "csv_disagreements": {},
       "topic": "Thin films"
     },
     {
@@ -2232,10 +2157,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 20,
-      "original_n_variables": 6,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 20,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2390,7 +2311,6 @@
         ]
       },
       "latex": "\\gamma \\frac{strain}{4 \\pi \\nu} e^{\\frac{-strain r^{2}}{4 \\nu}}",
-      "csv_disagreements": {},
       "topic": "Vortices"
     },
     {
@@ -2404,10 +2324,6 @@
       "n_numbers": 6,
       "n_constants": 1,
       "complexity": 23,
-      "original_n_variables": 4,
-      "original_n_numbers": 6,
-      "original_n_constants": 1,
-      "original_complexity": 23,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2580,7 +2496,6 @@
         ]
       },
       "latex": "\\frac{3 Q}{2 \\pi z^{2}} \\left(\\frac{1}{1 + \\left(\\frac{r}{z}\\right)^{2}}\\right)^{\\frac{5}{2}}",
-      "csv_disagreements": {},
       "topic": "Solid continuum"
     },
     {
@@ -2594,10 +2509,6 @@
       "n_numbers": 4,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 3,
-      "original_n_numbers": 4,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2702,7 +2613,6 @@
         ]
       },
       "latex": "\\left(\\frac{3}{2} \\frac{F R}{E_{\\text{prime}}}\\right)^{\\frac{1}{3}}",
-      "csv_disagreements": {},
       "topic": "Solid continuum"
     },
     {
@@ -2716,10 +2626,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 15,
-      "original_n_variables": 6,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 15,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2840,7 +2746,6 @@
         ]
       },
       "latex": "6.46 a \\mu U_{\\text{slip}} \\sqrt{\\frac{a^{2} G}{\\nu}}",
-      "csv_disagreements": {},
       "topic": "Particle transport"
     },
     {
@@ -2854,10 +2759,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 8,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 8,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2930,7 +2831,6 @@
         ]
       },
       "latex": "\\sqrt{\\frac{2 \\gamma}{\\rho H}}",
-      "csv_disagreements": {},
       "topic": "Thin films"
     },
     {
@@ -2944,10 +2844,6 @@
       "n_numbers": 4,
       "n_constants": 0,
       "complexity": 15,
-      "original_n_variables": 4,
-      "original_n_numbers": 4,
-      "original_n_constants": 0,
-      "original_complexity": 15,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -3066,7 +2962,6 @@
         ]
       },
       "latex": "C_{e} B^{\\frac{1}{3}} \\left(z_{0} + z\\right)^{\\frac{5}{3}}",
-      "csv_disagreements": {},
       "topic": "Transport and mixing"
     },
     {
@@ -3080,10 +2975,6 @@
       "n_numbers": 6,
       "n_constants": 0,
       "complexity": 17,
-      "original_n_variables": 2,
-      "original_n_numbers": 6,
-      "original_n_constants": 0,
-      "original_complexity": 17,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -3213,7 +3104,6 @@
         ]
       },
       "latex": "\\frac{0.3}{1 + 1.2 d_{\\text{star}}} + 0.055 \\left(1 - e^{-0.02 d_{\\text{star}}}\\right)",
-      "csv_disagreements": {},
       "topic": "Particle transport"
     },
     {
@@ -3227,10 +3117,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 11,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 11,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -3325,7 +3211,6 @@
         ]
       },
       "latex": "\\frac{g h^{3} \\sin\\left(\\theta\\right)}{3 \\nu}",
-      "csv_disagreements": {},
       "topic": "Thin films"
     },
     {
@@ -3339,10 +3224,6 @@
       "n_numbers": 4,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 3,
-      "original_n_numbers": 4,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -3446,7 +3327,6 @@
         ]
       },
       "latex": "\\frac{Ca \\left(19 visc_{\\text{ratio}} + 16\\right)}{16 visc_{\\text{ratio}} + 16}",
-      "csv_disagreements": {},
       "topic": "Interfacial flow"
     },
     {
@@ -3460,10 +3340,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 26,
-      "original_n_variables": 9,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 26,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -3657,7 +3533,6 @@
         ]
       },
       "latex": "U_{0} e^{-y \\sqrt{\\frac{\\omega}{2 \\nu}}} \\cos\\left(\\omega t - y \\sqrt{\\frac{\\omega}{2 \\nu}}\\right)",
-      "csv_disagreements": {},
       "topic": "Unsteady viscous flow"
     }
   ]

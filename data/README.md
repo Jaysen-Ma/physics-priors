@@ -1,6 +1,6 @@
 # Equation data
 
-This folder holds the equation catalogs used by the analysis and the formula ledger. Each corpus file records the formulas and their sources. The analysis selects records from these files according to its own inclusion rules.
+This folder holds the formula catalogue and the data used by the analyses. Each corpus file records the formulas and their sources. The analysis selects records from these files according to its own inclusion rules.
 
 ## Files
 
@@ -12,13 +12,15 @@ This folder holds the equation catalogs used by the analysis and the formula led
 | [catalog/fr.json](catalog/fr.json) | Published modified-gravity functions. The 16 Pérez-Romero–Nesseris variants of the same template share a family ID. |
 | [catalog/astrophysics.json](catalog/astrophysics.json) | Source-linked astrophysics and cosmology formulas. See the [catalogue guide](astrophysics/README.md). |
 | [fluid_branch.csv](fluid_branch.csv) | The 90-formula fluid and continuum mechanics analysis sample. It references 47 Feynman and 18 Wikipedia records by ID and gives formulas, sources, and assumptions for 25 additions. |
-| [catalog/fluid_additions.json](catalog/fluid_additions.json) | The 25 sourced formulas with trees and operator counts. Select **Fluid additions** in the ledger to browse them or **Fluid and continuum mechanics** to browse the branch across collections. |
+| [catalog/fluid_additions.json](catalog/fluid_additions.json) | The 25 sourced formulas with trees and operator counts. Select **Fluid additions** in the catalogue to browse them or **Fluid and continuum mechanics** to browse the branch across collections. |
 | [catalog/wiki.json](catalog/wiki.json) | The released Wikipedia equations and later additions, including a separate set of quantum-mechanics relations. |
 | [catalog/leemis.json](catalog/leemis.json) | Probability densities and mass functions from Leemis and McQueston. Some excluded entries have an empty formula and a note. |
-| [catalog/index.html](catalog/index.html) | The browser interface for the formula ledger. |
-| [catalog/expression-beta.json](catalog/expression-beta.json) | Derived decay-rate and complexity values for the ledger plots. |
+| [catalog/index.html](catalog/index.html) | The browser interface for the formula catalogue. |
+| [catalog/expression-beta.json](catalog/expression-beta.json) | Derived decay-rate and complexity values for the catalogue plots. |
 | [wiki_branches.json](wiki_branches.json) | Curated branch labels applied when rebuilding the Wikipedia catalogue. |
 | [catalog/feynman_branches.json](catalog/feynman_branches.json) | Primary and applicable branch labels for all 1,016 retained Feynman expressions. |
+| [catalog/prior_split.json](catalog/prior_split.json) | Training and test IDs, formula-specific reasons for training exclusions, and the SHA-256 fingerprint of the fitted study protocol. |
+| [priors/feynman_multilabel_labels.json](priors/feynman_multilabel_labels.json) | Frozen labels used in the earlier Feynman-only analyses. |
 | [priors/feynman_multilabel_folds.json](priors/feynman_multilabel_folds.json) | Formula groups and frozen outer and inner folds for the fixed 943-expression evaluation. |
 | [feynman_lectures_fixes.csv](feynman_lectures_fixes.csv) | Manual corrections applied when the three lecture catalogs are built. |
 
@@ -37,11 +39,19 @@ Each corpus JSON file contains collection metadata, `n_records`, and a `records`
 
 ## Expression-level branch labels
 
-The Feynman catalogue, ledger and branch analyses use `catalog/feynman_branches.json`, joined to the selected benchmark and lecture formulas by `id`. Chapter, section and equation references in the formula records document the source. Codex with `gpt-6.2-sol` assigned a primary branch from each expression, the quantity it describes and its source context. A second pass recorded additional branches where the expression and context supported them, with reasons stored in `secondary_reasons`. The `branches` array includes the primary branch and any additional branches. An empty array and an `outside` category identify expressions outside the seven analysis branches.
+The Feynman catalogue uses `catalog/feynman_branches.json`, joined to the selected benchmark and lecture formulas by `id`. Chapter, section and equation references in the formula records document the source. Codex with `gpt-6.2-sol` assigned a primary branch from each expression, the quantity it describes and its source context. A second pass recorded additional branches where the expression and context supported them, with reasons stored in `secondary_reasons`. The `branches` array includes the primary branch and any additional branches. An empty array and an `outside` category identify expressions outside these six subjects. The separate `benchmark_variants` list supplies labels for three alternative benchmark formulas displayed in the catalogue.
 
-The branch codes are the analysis identifiers for classical mechanics (`Classical`), special relativity (`SR`), electromagnetism (`EM`), waves and optics (`Waves+optics`), thermodynamics and kinetic theory (`Thermo`), quantum mechanics (`QM`), and fluid and continuum mechanics (`Fluid+continuum`).
+The branch codes are the analysis identifiers for mechanics (`Mechanics`), electromagnetism (`EM`), waves and optics (`Waves+optics`), thermodynamics and kinetic theory (`Thermo`), quantum mechanics (`QM`), and fluid and continuum mechanics (`Fluid+continuum`).
 
-The prior evaluation uses a fixed subset of 943 of the 967 branch-labelled formulas. The fold plan records the exact formula IDs and their groups. Its outer map assigns whole formula groups to folds. Each inner map covers the groups available for training after filtering out tree encodings present in the outer test set. The label and fold files include fingerprints for checking the exact study inputs. [Reproduction guide](../docs/reproduction.md)
+Astrophysics and cosmology is the seventh branch in the combined catalogue. Special relativity can appear as a framework in a formula’s details.
+
+## Training and test tags
+
+**Train** marks the 510 equations used by both priors. **Test** marks the 182 held-out equations. **Excluded** marks the 359 formulas with a documented dependency on a test law or an equivalent statement of it. **Withheld** marks the 39 formulas left out of training because the evidence was inconclusive. The details for each exclusion link to the relevant test equations and explain the decision. Formulas outside the 1,090 considered for the study carry no split tag.
+
+Search for `train` or `test` to find the corresponding formulas in the current view. Search for `excluded` to find both kinds of training exclusion, or `withheld` to see only unresolved cases. Each formula has the same assignment under all of its branch labels.
+
+The earlier Feynman-only prior evaluation used a fixed subset of 943 of the 967 branch-labelled formulas. The fold plan records the exact formula IDs and their groups. Its outer map assigns whole formula groups to folds. Each inner map covers the groups available for training after filtering out tree encodings present in the outer test set. The label and fold files include fingerprints for checking the exact study inputs. [Reproduction guide](../docs/reproduction.md)
 
 ## Lecture corrections
 

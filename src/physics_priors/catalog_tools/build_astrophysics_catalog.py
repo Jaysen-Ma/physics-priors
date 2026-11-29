@@ -72,8 +72,6 @@ def build_record(row, source):
         original_formula=f"{row['output']} {RELATIONS[row['relation']]} {formula}",
         output=row["output"],
         n_variables=0, n_numbers=0, n_constants=0, complexity=0,
-        original_n_variables=0, original_n_numbers=0,
-        original_n_constants=0, original_complexity=0,
         status="extension", family=f"astrophysics.{row['family']}", family_role=row["role"],
         representative=row["role"] == "primary", in_released=False, source_kind="pdf",
         source_url=f"{source['url']}#page={page}", source_locator=row["locator"],
@@ -82,8 +80,6 @@ def build_record(row, source):
         branch="Astronomy and astrophysics",
     )
     attach_counts(apply_constants(formula_record))
-    for field in ("n_variables", "n_numbers", "n_constants", "complexity"):
-        setattr(formula_record, f"original_{field}", getattr(formula_record, field))
     payload = formula_record.to_json()
     if not payload["tree"] or formula_record.complexity != metalaw.tree_size(payload["tree"]):
         raise ValueError(f"{slug}: tree and operator counts disagree.")

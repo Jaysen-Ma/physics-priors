@@ -1,4 +1,4 @@
-"""Build the formula ledger's fluid additions from the reviewed branch roster."""
+"""Build the formula catalogue's fluid additions from the reviewed branch roster."""
 
 import argparse
 import csv
@@ -34,7 +34,6 @@ def build_record(row):
         corpus=CORPUS, id=ident, original_id=ident, formula=formula, original_formula=formula,
         output=row['physical_output'], name=row['physical_output'],
         n_variables=0, n_numbers=0, n_constants=0, complexity=0,
-        original_n_variables=0, original_n_numbers=0, original_n_constants=0, original_complexity=0,
         status='extension', family=None, family_role=None, representative=True, in_released=False,
         source_kind='pdf' if source.path.endswith('.pdf') else 'html',
         source_url=row['source_url'], source_locator=row['source_locator'],
@@ -42,8 +41,6 @@ def build_record(row):
         variable_names=sorted(variables), branch='Fluid and continuum mechanics',
     )
     attach_counts(apply_constants(record))
-    for field in ('n_variables', 'n_numbers', 'n_constants', 'complexity'):
-        setattr(record, f'original_{field}', getattr(record, field))
     result = record.to_json()
     if not result['tree'] or metalaw.tree_size(result['tree']) != record.complexity:
         raise ValueError(f'{ident}: tree size and operator counts disagree.')

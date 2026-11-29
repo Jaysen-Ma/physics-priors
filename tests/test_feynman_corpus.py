@@ -22,11 +22,11 @@ class FeynmanCorpusTests(unittest.TestCase):
         self.assertEqual(len(self.rows), 1016)
         self.assertEqual(self.added, {"v1": 278, "v2": 442, "v3": 196})
         self.assertEqual({k: len(v) for k, v in self.groups.items()},
-                         {"SR": 87, "QM": 229, "EM": 446, "Waves+optics": 165, "Classical": 117,
+                         {"QM": 231, "EM": 450, "Waves+optics": 167, "Mechanics": 154,
                           "Thermo": 96, "Fluid+continuum": 54})
         by_formula = [tags for _, tags, _ in self.rows]
         self.assertEqual(sum(bool(row["branches"]) for row in by_formula), 967)
-        self.assertEqual(sum(len(row["branches"]) > 1 for row in by_formula), 221)
+        self.assertEqual(sum(len(row["branches"]) > 1 for row in by_formula), 179)
 
     def test_corpus_keeps_chapter_provenance_without_chapter_labels(self):
         for corpus in ("feynman", "feynman_lectures_v1", "feynman_lectures_v2", "feynman_lectures_v3"):
@@ -65,7 +65,7 @@ class FeynmanCorpusTests(unittest.TestCase):
 
     def test_branch_beta(self):
         counts = matrix_from_entries([record_as_entry(r) for r, _, _ in self.rows])
-        want = {"SR": 0.445, "QM": 0.333, "EM": 0.353, "Waves+optics": 0.348, "Classical": 0.373,
+        want = {"QM": 0.3279, "EM": 0.3537, "Waves+optics": 0.3479, "Mechanics": 0.3685,
                 "Thermo": 0.399, "Fluid+continuum": 0.406}
         for k, b in want.items():
             result = fit_from_type_counts(counts[self.groups[k]].sum(axis=0))

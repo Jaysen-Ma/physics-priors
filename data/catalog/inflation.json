@@ -27,10 +27,6 @@
       "n_numbers": 3,
       "n_constants": 1,
       "complexity": 16,
-      "original_n_variables": 2,
-      "original_n_numbers": 3,
-      "original_n_constants": 1,
-      "original_complexity": 16,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -45,6 +41,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -151,8 +150,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - e^{\\frac{-\\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}}\\right)^{2}",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 - e^{\\frac{-\\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}}\\right)^{2}"
     },
     {
       "corpus": "inflation",
@@ -165,10 +163,6 @@
       "n_numbers": 6,
       "n_constants": 4,
       "complexity": 31,
-      "original_n_variables": 3,
-      "original_n_numbers": 6,
-      "original_n_constants": 4,
-      "original_complexity": 31,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -177,13 +171,16 @@
       "source_kind": "pdf",
       "source_url": "https://arxiv.org/pdf/1303.3787",
       "source_locator": "RCHI (CSV #2)",
-      "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula is the CSV string. Status original. A is a constant, agreeing with the CSV.",
+      "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula preserves the released expression. A is a constant.",
       "name": "Radiatively Corrected Higgs Inflation",
       "constant_names": [
         "A",
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -388,8 +385,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - 2 e^{\\frac{-\\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}} + \\frac{A}{16 \\pi^{2} \\sqrt{6}} \\frac{x}{M_{\\mathrm{Pl}}}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 - 2 e^{\\frac{-\\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}} + \\frac{A}{16 \\pi^{2} \\sqrt{6}} \\frac{x}{M_{\\mathrm{Pl}}}\\right)"
     },
     {
       "corpus": "inflation",
@@ -402,10 +398,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 8,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 8,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -420,6 +412,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -472,8 +467,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{p}",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{p}"
     },
     {
       "corpus": "inflation",
@@ -486,10 +480,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 16,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 16,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -504,6 +494,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -609,8 +602,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2} \\left(1 + a \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2} \\left(1 + a \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2}\\right)"
     },
     {
       "corpus": "inflation",
@@ -623,10 +615,6 @@
       "n_numbers": 2,
       "n_constants": 3,
       "complexity": 23,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 3,
-      "original_complexity": 23,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -641,6 +629,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -792,8 +783,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2} \\left(1 - 2 a \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2} \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2} \\left(1 - 2 a \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2} \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)\\right)"
     },
     {
       "corpus": "inflation",
@@ -806,10 +796,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 16,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 16,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -824,6 +810,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -929,8 +918,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{4} \\left(1 - a \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{4} \\left(1 - a \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)\\right)"
     },
     {
       "corpus": "inflation",
@@ -943,10 +931,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 9,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -959,6 +943,9 @@
       "name": "Natural Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1018,8 +1005,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 + \\cos\\left(\\frac{x}{f}\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 + \\cos\\left(\\frac{x}{f}\\right)\\right)"
     },
     {
       "corpus": "inflation",
@@ -1032,10 +1018,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 12,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 12,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1050,6 +1032,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1129,8 +1114,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - e^{\\frac{-a x}{M_{\\mathrm{Pl}}}}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 - e^{\\frac{-a x}{M_{\\mathrm{Pl}}}}\\right)"
     },
     {
       "corpus": "inflation",
@@ -1143,10 +1127,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 10,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 10,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1161,6 +1141,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1227,8 +1210,7 @@
           }
         ]
       },
-      "latex": "M^{4} e^{\\frac{-a x}{M_{\\mathrm{Pl}}}}",
-      "csv_disagreements": {}
+      "latex": "M^{4} e^{\\frac{-a x}{M_{\\mathrm{Pl}}}}"
     },
     {
       "corpus": "inflation",
@@ -1241,10 +1223,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 16,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 16,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1259,6 +1237,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1364,8 +1345,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - \\frac{a x}{M_{\\mathrm{Pl}}} e^{\\frac{-x}{M_{\\mathrm{Pl}}}}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 - \\frac{a x}{M_{\\mathrm{Pl}}} e^{\\frac{-x}{M_{\\mathrm{Pl}}}}\\right)"
     },
     {
       "corpus": "inflation",
@@ -1378,10 +1358,6 @@
       "n_numbers": 5,
       "n_constants": 2,
       "complexity": 28,
-      "original_n_variables": 6,
-      "original_n_numbers": 5,
-      "original_n_constants": 2,
-      "original_complexity": 27,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1390,12 +1366,15 @@
       "source_kind": "pdf",
       "source_url": "https://arxiv.org/pdf/1303.3787",
       "source_locator": "HF1I (CSV #11)",
-      "notes": "Formula matches Martin Eq. (5.142). CSV complexity 27, tree 28 (hand-count off by one).",
+      "notes": "Martin et al., Eq. (5.142).",
       "name": "Horizon Flow Inflation at first order",
       "constant_names": [
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1579,13 +1558,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 + \\frac{A x}{M_{\\mathrm{Pl}}}\\right)^{2} \\left(1 - \\frac{2}{3} \\left(\\frac{A}{1 + \\frac{A x}{M_{\\mathrm{Pl}}}}\\right)^{2}\\right)",
-      "csv_disagreements": {
-        "complexity": {
-          "csv": 27,
-          "catalog": 28
-        }
-      }
+      "latex": "M^{4} \\left(1 + \\frac{A x}{M_{\\mathrm{Pl}}}\\right)^{2} \\left(1 - \\frac{2}{3} \\left(\\frac{A}{1 + \\frac{A x}{M_{\\mathrm{Pl}}}}\\right)^{2}\\right)"
     },
     {
       "corpus": "inflation",
@@ -1598,10 +1571,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 16,
-      "original_n_variables": 6,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 16,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1614,6 +1583,9 @@
       "name": "Coleman–Weinberg Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1719,8 +1691,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 + a \\left(\\frac{x}{Q}\\right)^{4} \\log\\left(\\frac{x}{Q}\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 + a \\left(\\frac{x}{Q}\\right)^{4} \\log\\left(\\frac{x}{Q}\\right)\\right)"
     },
     {
       "corpus": "inflation",
@@ -1733,10 +1704,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 11,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 11,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1751,6 +1718,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1823,8 +1793,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 + a \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 + a \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)\\right)"
     },
     {
       "corpus": "inflation",
@@ -1837,10 +1806,6 @@
       "n_numbers": 9,
       "n_constants": 2,
       "complexity": 38,
-      "original_n_variables": 5,
-      "original_n_numbers": 9,
-      "original_n_constants": 2,
-      "original_complexity": 38,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1855,6 +1820,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2105,8 +2073,7 @@
           }
         ]
       },
-      "latex": "M^{4} e^{\\frac{-2 \\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}} \\left|e^{\\frac{\\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}} - 1\\right|^{\\frac{2 p}{2 p - 1}}",
-      "csv_disagreements": {}
+      "latex": "M^{4} e^{\\frac{-2 \\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}} \\left|e^{\\frac{\\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}} - 1\\right|^{\\frac{2 p}{2 p - 1}}"
     },
     {
       "corpus": "inflation",
@@ -2119,10 +2086,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 10,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 10,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2135,6 +2098,9 @@
       "name": "Double-Well Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2201,8 +2167,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\left(\\frac{x}{x_{0}}\\right)^{2} - 1\\right)^{2}",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\left(\\frac{x}{x_{0}}\\right)^{2} - 1\\right)^{2}"
     },
     {
       "corpus": "inflation",
@@ -2215,10 +2180,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 9,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2231,6 +2192,9 @@
       "name": "Mutated Hilltop Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2290,8 +2254,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - \\operatorname{sech}\\left(\\frac{x}{u}\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 - \\operatorname{sech}\\left(\\frac{x}{u}\\right)\\right)"
     },
     {
       "corpus": "inflation",
@@ -2304,10 +2267,6 @@
       "n_numbers": 0,
       "n_constants": 2,
       "complexity": 14,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 2,
-      "original_complexity": 14,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2322,6 +2281,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2414,8 +2376,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\frac{\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2}}{a + \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2}}",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\frac{\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2}}{a + \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2}}"
     },
     {
       "corpus": "inflation",
@@ -2428,10 +2389,6 @@
       "n_numbers": 6,
       "n_constants": 0,
       "complexity": 27,
-      "original_n_variables": 7,
-      "original_n_numbers": 6,
-      "original_n_constants": 0,
-      "original_complexity": 27,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2444,6 +2401,9 @@
       "name": "MSSM Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2620,8 +2580,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\left(\\frac{x}{x_{0}}\\right)^{2} - \\frac{2}{3} \\left(\\frac{x}{x_{0}}\\right)^{6} + \\frac{1}{5} \\left(\\frac{x}{x_{0}}\\right)^{10}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\left(\\frac{x}{x_{0}}\\right)^{2} - \\frac{2}{3} \\left(\\frac{x}{x_{0}}\\right)^{6} + \\frac{1}{5} \\left(\\frac{x}{x_{0}}\\right)^{10}\\right)"
     },
     {
       "corpus": "inflation",
@@ -2634,10 +2593,6 @@
       "n_numbers": 4,
       "n_constants": 0,
       "complexity": 25,
-      "original_n_variables": 7,
-      "original_n_numbers": 4,
-      "original_n_constants": 0,
-      "original_complexity": 25,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2650,6 +2605,9 @@
       "name": "Renormalizable Inflection Point Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2814,8 +2772,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\left(\\frac{x}{x_{0}}\\right)^{2} - \\frac{4}{3} \\left(\\frac{x}{x_{0}}\\right)^{3} + \\frac{1}{2} \\left(\\frac{x}{x_{0}}\\right)^{4}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\left(\\frac{x}{x_{0}}\\right)^{2} - \\frac{4}{3} \\left(\\frac{x}{x_{0}}\\right)^{3} + \\frac{1}{2} \\left(\\frac{x}{x_{0}}\\right)^{4}\\right)"
     },
     {
       "corpus": "inflation",
@@ -2828,10 +2785,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 13,
-      "original_n_variables": 3,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 13,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2844,6 +2797,9 @@
       "name": "Arctan Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2929,8 +2885,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - \\frac{2}{\\pi} \\arctan\\left(\\frac{x}{u}\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 - \\frac{2}{\\pi} \\arctan\\left(\\frac{x}{u}\\right)\\right)"
     },
     {
       "corpus": "inflation",
@@ -2943,10 +2898,6 @@
       "n_numbers": 3,
       "n_constants": 1,
       "complexity": 20,
-      "original_n_variables": 4,
-      "original_n_numbers": 3,
-      "original_n_constants": 1,
-      "original_complexity": 19,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2955,12 +2906,15 @@
       "source_kind": "pdf",
       "source_url": "https://arxiv.org/pdf/1303.3787",
       "source_locator": "CNAI (CSV #21)",
-      "notes": "CSV has unbalanced brackets; catalog formula is metalaw.EI_BRACKET_REPAIRS. Inflation.csv is not edited. Formula matches Martin Eq. (5.291) after the bracket repair. CSV complexity 19, tree 20.",
+      "notes": "CSV has unbalanced brackets; catalog formula is metalaw.EI_BRACKET_REPAIRS. Inflation.csv is not edited. Martin et al., Eq. (5.291).",
       "name": "Constant n_s A Inflation",
       "constant_names": [
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3093,13 +3047,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(3 - \\left(3 + a^{2}\\right) \\tanh\\left(\\frac{a x}{M_{\\mathrm{Pl}} \\sqrt{2}}\\right)^{2}\\right)",
-      "csv_disagreements": {
-        "complexity": {
-          "csv": 19,
-          "catalog": 20
-        }
-      }
+      "latex": "M^{4} \\left(3 - \\left(3 + a^{2}\\right) \\tanh\\left(\\frac{a x}{M_{\\mathrm{Pl}} \\sqrt{2}}\\right)^{2}\\right)"
     },
     {
       "corpus": "inflation",
@@ -3112,10 +3060,6 @@
       "n_numbers": 3,
       "n_constants": 1,
       "complexity": 20,
-      "original_n_variables": 4,
-      "original_n_numbers": 3,
-      "original_n_constants": 1,
-      "original_complexity": 20,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3130,6 +3074,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3262,8 +3209,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(3 - a^{2}\\right) \\left(\\tan\\left(\\frac{a x}{M_{\\mathrm{Pl}} \\sqrt{2}}\\right)^{2} - 3\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(3 - a^{2}\\right) \\left(\\tan\\left(\\frac{a x}{M_{\\mathrm{Pl}} \\sqrt{2}}\\right)^{2} - 3\\right)"
     },
     {
       "corpus": "inflation",
@@ -3276,10 +3222,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3292,6 +3234,9 @@
       "name": "Open String Tachyonic Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3385,8 +3330,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\cdot \\left(-\\left(\\frac{x}{x_{0}}\\right)^{2} \\log\\left(\\left(\\frac{x}{x_{0}}\\right)^{2}\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\cdot \\left(-\\left(\\frac{x}{x_{0}}\\right)^{2} \\log\\left(\\left(\\frac{x}{x_{0}}\\right)^{2}\\right)\\right)"
     },
     {
       "corpus": "inflation",
@@ -3399,10 +3343,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 8,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 8,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3415,6 +3355,9 @@
       "name": "Witten–O’Raifeartaigh Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3468,8 +3411,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\log\\left(\\frac{x}{x_{0}}\\right)^{2}",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\log\\left(\\frac{x}{x_{0}}\\right)^{2}"
     },
     {
       "corpus": "inflation",
@@ -3482,10 +3424,6 @@
       "n_numbers": 19,
       "n_constants": 4,
       "complexity": 75,
-      "original_n_variables": 8,
-      "original_n_numbers": 20,
-      "original_n_constants": 4,
-      "original_complexity": 77,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3494,12 +3432,15 @@
       "source_kind": "pdf",
       "source_url": "https://arxiv.org/pdf/1303.3787",
       "source_locator": "CCSI (CSV #25)",
-      "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula is the CSV string. Status original.",
+      "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula preserves the released expression.",
       "name": "Cubicly Corrected Starobinsky Inflation",
       "constant_names": [
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3994,20 +3935,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\frac{\\left(1 - e^{\\frac{-\\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}}\\right)^{2} \\left(1 + \\sqrt{1 + 3 a_{0} \\left(e^{\\frac{\\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}} - 1\\right)} + 2 a_{0} \\left(e^{\\frac{\\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}} - 1\\right)\\right)}{\\left(1 + \\sqrt{1 + 3 a_{0} \\left(e^{\\frac{\\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}} - 1\\right)}\\right)^{3}}",
-      "csv_disagreements": {
-        "numbers": {
-          "csv": 20,
-          "catalog": 19
-        },
-        "complexity": {
-          "csv": 77,
-          "catalog": 75
-        }
-      },
-      "consideration": "",
-      "branch": "",
-      "public": true
+      "latex": "M^{4} \\frac{\\left(1 - e^{\\frac{-\\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}}\\right)^{2} \\left(1 + \\sqrt{1 + 3 a_{0} \\left(e^{\\frac{\\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}} - 1\\right)} + 2 a_{0} \\left(e^{\\frac{\\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}} - 1\\right)\\right)}{\\left(1 + \\sqrt{1 + 3 a_{0} \\left(e^{\\frac{\\sqrt{\\frac{2}{3}} x}{M_{\\mathrm{Pl}}}} - 1\\right)}\\right)^{3}}"
     },
     {
       "corpus": "inflation",
@@ -4020,10 +3948,6 @@
       "n_numbers": 1,
       "n_constants": 3,
       "complexity": 25,
-      "original_n_variables": 6,
-      "original_n_numbers": 1,
-      "original_n_constants": 3,
-      "original_complexity": 25,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4038,6 +3962,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4203,8 +4130,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2} e^{a \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2} + \\frac{a^{2} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{4}}{6}}",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2} e^{a \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2} + \\frac{a^{2} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{4}}{6}}"
     },
     {
       "corpus": "inflation",
@@ -4217,10 +4143,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 22,
-      "original_n_variables": 8,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 22,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4233,6 +4155,9 @@
       "name": "Axion Hilltop Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4377,8 +4302,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(v - 2 \\cos\\left(\\frac{x}{f}\\right) + \\left(\\pi - \\frac{x}{f}\\right) \\sin\\left(\\frac{x}{f}\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(v - 2 \\cos\\left(\\frac{x}{f}\\right) + \\left(\\pi - \\frac{x}{f}\\right) \\sin\\left(\\frac{x}{f}\\right)\\right)"
     },
     {
       "corpus": "inflation",
@@ -4391,10 +4315,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4407,6 +4327,9 @@
       "name": "Pure Arctan Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4453,8 +4376,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\arctan\\left(\\frac{x}{u}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\arctan\\left(\\frac{x}{u}\\right)"
     },
     {
       "corpus": "inflation",
@@ -4467,10 +4389,6 @@
       "n_numbers": 3,
       "n_constants": 1,
       "complexity": 18,
-      "original_n_variables": 3,
-      "original_n_numbers": 3,
-      "original_n_constants": 1,
-      "original_complexity": 18,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4485,6 +4403,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4604,8 +4525,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - e^{\\frac{-\\sqrt{\\frac{2}{3 a}} x}{M_{\\mathrm{Pl}}}}\\right)^{2}",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 - e^{\\frac{-\\sqrt{\\frac{2}{3 a}} x}{M_{\\mathrm{Pl}}}}\\right)^{2}"
     },
     {
       "corpus": "inflation",
@@ -4618,10 +4538,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 14,
-      "original_n_variables": 3,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 14,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4630,12 +4546,15 @@
       "source_kind": "pdf",
       "source_url": "https://arxiv.org/pdf/1303.3787",
       "source_locator": "TMI (CSV #29)",
-      "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula is the CSV string. Status original.",
+      "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula preserves the released expression.",
       "name": "T-Model Inflation",
       "constant_names": [
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4728,11 +4647,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\tanh\\left(\\frac{x}{M_{\\mathrm{Pl}} \\sqrt{6}}\\right)^{\\left(2 a_{0}\\right)}",
-      "csv_disagreements": {},
-      "consideration": "",
-      "branch": "",
-      "public": true
+      "latex": "M^{4} \\tanh\\left(\\frac{x}{M_{\\mathrm{Pl}} \\sqrt{6}}\\right)^{\\left(2 a_{0}\\right)}"
     },
     {
       "corpus": "inflation",
@@ -4745,10 +4660,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 10,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 10,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4757,10 +4668,13 @@
       "source_kind": "pdf",
       "source_url": "https://arxiv.org/pdf/1303.3787",
       "source_locator": "SFI (CSV #30)",
-      "notes": "CSV counted 3 variables. Martin Eq. (6.1) has two parameters μ, p besides M and φ; catalog has 4 (a0=μ, a1=p). Complexity still 10 — they dropped the exponent leaf.",
+      "notes": "In Eq. (6.1), a0 denotes μ and a1 denotes p.",
       "name": "Small Field Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4826,13 +4740,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - \\left(\\frac{x}{a_{0}}\\right)^{a_{1}}\\right)",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 3,
-          "catalog": 4
-        }
-      }
+      "latex": "M^{4} \\left(1 - \\left(\\frac{x}{a_{0}}\\right)^{a_{1}}\\right)"
     },
     {
       "corpus": "inflation",
@@ -4845,10 +4753,6 @@
       "n_numbers": 2,
       "n_constants": 2,
       "complexity": 30,
-      "original_n_variables": 8,
-      "original_n_numbers": 2,
-      "original_n_constants": 2,
-      "original_complexity": 30,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4857,12 +4761,15 @@
       "source_kind": "pdf",
       "source_url": "https://arxiv.org/pdf/1303.3787",
       "source_locator": "II (CSV #31)",
-      "notes": "Martin Eq. (6.23) is two M^4 terms. CSV counted 8 variable instances; the tree has 9 (the second M). Complexity still 30.",
+      "notes": "Martin et al., Eq. (6.23), contains two amplitude terms.",
       "name": "Intermediate Inflation",
       "constant_names": [
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -5060,13 +4967,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\frac{x - a_{0}}{M_{\\mathrm{Pl}}}\\right)^{-a_{1}} - M^{4} \\frac{a_{1}^{2}}{6} \\left(\\frac{x - a_{0}}{M_{\\mathrm{Pl}}}\\right)^{\\left(-a_{1} - 2\\right)}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 8,
-          "catalog": 9
-        }
-      }
+      "latex": "M^{4} \\left(\\frac{x - a_{0}}{M_{\\mathrm{Pl}}}\\right)^{-a_{1}} - M^{4} \\frac{a_{1}^{2}}{6} \\left(\\frac{x - a_{0}}{M_{\\mathrm{Pl}}}\\right)^{\\left(-a_{1} - 2\\right)}"
     },
     {
       "corpus": "inflation",
@@ -5079,10 +4980,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 18,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 18,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -5097,6 +4994,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5215,8 +5115,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - a_{0} \\frac{x}{M_{\\mathrm{Pl}}} e^{\\frac{-a_{1} x}{M_{\\mathrm{Pl}}}}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 - a_{0} \\frac{x}{M_{\\mathrm{Pl}}} e^{\\frac{-a_{1} x}{M_{\\mathrm{Pl}}}}\\right)"
     },
     {
       "corpus": "inflation",
@@ -5229,10 +5128,6 @@
       "n_numbers": 2,
       "n_constants": 2,
       "complexity": 22,
-      "original_n_variables": 6,
-      "original_n_numbers": 2,
-      "original_n_constants": 2,
-      "original_complexity": 22,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -5247,6 +5142,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5391,8 +5289,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{\\left(4 \\left(1 - a_{0}\\right)\\right)} e^{-a_{1} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{a_{0}}}",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{\\left(4 \\left(1 - a_{0}\\right)\\right)} e^{-a_{1} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{a_{0}}}"
     },
     {
       "corpus": "inflation",
@@ -5405,10 +5302,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 17,
-      "original_n_variables": 6,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 17,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -5421,6 +5314,9 @@
       "name": "Twisted Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5533,8 +5429,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - a_{0} \\left(\\frac{x}{a_{1}}\\right)^{2} e^{\\frac{-x}{a_{1}}}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 - a_{0} \\left(\\frac{x}{a_{1}}\\right)^{2} e^{\\frac{-x}{a_{1}}}\\right)"
     },
     {
       "corpus": "inflation",
@@ -5547,10 +5442,6 @@
       "n_numbers": 5,
       "n_constants": 0,
       "complexity": 29,
-      "original_n_variables": 9,
-      "original_n_numbers": 5,
-      "original_n_constants": 0,
-      "original_complexity": 29,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -5563,6 +5454,9 @@
       "name": "Generalized MSSM Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5752,8 +5646,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\left(\\frac{x}{x_{0}}\\right)^{2} - \\frac{2}{3} a \\left(\\frac{x}{x_{0}}\\right)^{6} + \\frac{a}{5} \\left(\\frac{x}{x_{0}}\\right)^{10}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\left(\\frac{x}{x_{0}}\\right)^{2} - \\frac{2}{3} a \\left(\\frac{x}{x_{0}}\\right)^{6} + \\frac{a}{5} \\left(\\frac{x}{x_{0}}\\right)^{10}\\right)"
     },
     {
       "corpus": "inflation",
@@ -5766,10 +5659,6 @@
       "n_numbers": 3,
       "n_constants": 0,
       "complexity": 27,
-      "original_n_variables": 9,
-      "original_n_numbers": 3,
-      "original_n_constants": 0,
-      "original_complexity": 27,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -5782,6 +5671,9 @@
       "name": "Generalized Renormalizable Point Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5959,8 +5851,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\left(\\frac{x}{x_{0}}\\right)^{2} - \\frac{4}{3} a \\left(\\frac{x}{x_{0}}\\right)^{3} + \\frac{a}{2} \\left(\\frac{x}{x_{0}}\\right)^{4}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\left(\\frac{x}{x_{0}}\\right)^{2} - \\frac{4}{3} a \\left(\\frac{x}{x_{0}}\\right)^{3} + \\frac{a}{2} \\left(\\frac{x}{x_{0}}\\right)^{4}\\right)"
     },
     {
       "corpus": "inflation",
@@ -5973,10 +5864,6 @@
       "n_numbers": 2,
       "n_constants": 2,
       "complexity": 20,
-      "original_n_variables": 4,
-      "original_n_numbers": 2,
-      "original_n_constants": 2,
-      "original_complexity": 20,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -5991,6 +5878,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6123,8 +6013,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(e^{\\frac{\\sqrt{6} x}{M_{\\mathrm{Pl}}}} + e^{\\frac{\\sqrt{6} a_{0} x}{M_{\\mathrm{Pl}}}}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(e^{\\frac{\\sqrt{6} x}{M_{\\mathrm{Pl}}}} + e^{\\frac{\\sqrt{6} a_{0} x}{M_{\\mathrm{Pl}}}}\\right)"
     },
     {
       "corpus": "inflation",
@@ -6137,10 +6026,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 17,
-      "original_n_variables": 6,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 17,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6153,6 +6038,9 @@
       "name": "Tip Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6265,8 +6153,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 + \\cos\\left(\\frac{x}{u}\\right) + a \\sin\\left(\\frac{x}{u}\\right)^{2}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 + \\cos\\left(\\frac{x}{u}\\right) + a \\sin\\left(\\frac{x}{u}\\right)^{2}\\right)"
     },
     {
       "corpus": "inflation",
@@ -6279,10 +6166,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 12,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 12,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6295,6 +6178,9 @@
       "name": "Pseudo Natural Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6374,8 +6260,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 + a \\log\\left(\\cos\\left(\\frac{x}{f}\\right)\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 + a \\log\\left(\\cos\\left(\\frac{x}{f}\\right)\\right)\\right)"
     },
     {
       "corpus": "inflation",
@@ -6388,10 +6273,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 18,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 18,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6406,6 +6287,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6524,8 +6408,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 + a \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right) + b \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 + a \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right) + b \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2}\\right)"
     },
     {
       "corpus": "inflation",
@@ -6538,10 +6421,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 11,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 11,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6556,6 +6435,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6628,8 +6510,7 @@
           }
         ]
       },
-      "latex": "\\frac{M^{4}}{\\left(1 - a \\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{M^{4}}{\\left(1 - a \\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2}}"
     },
     {
       "corpus": "inflation",
@@ -6642,10 +6523,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 15,
-      "original_n_variables": 6,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 15,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6658,6 +6535,9 @@
       "name": "Orientifold Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6757,8 +6637,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\frac{x}{a_{0}}\\right)^{4} \\left(\\log\\left(\\frac{x}{a_{0}}\\right)^{2} - a_{1}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\frac{x}{a_{0}}\\right)^{4} \\left(\\log\\left(\\frac{x}{a_{0}}\\right)^{2} - a_{1}\\right)"
     },
     {
       "corpus": "inflation",
@@ -6771,10 +6650,6 @@
       "n_numbers": 3,
       "n_constants": 1,
       "complexity": 20,
-      "original_n_variables": 4,
-      "original_n_numbers": 3,
-      "original_n_constants": 1,
-      "original_complexity": 20,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6789,6 +6664,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6921,8 +6799,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(3 + a_{0}^{2}\\right) \\left(\\coth\\left(\\frac{a_{0} x}{M_{\\mathrm{Pl}} \\sqrt{2}}\\right)^{2} - 3\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(3 + a_{0}^{2}\\right) \\left(\\coth\\left(\\frac{a_{0} x}{M_{\\mathrm{Pl}} \\sqrt{2}}\\right)^{2} - 3\\right)"
     },
     {
       "corpus": "inflation",
@@ -6935,10 +6812,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 19,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 19,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6953,6 +6826,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7078,8 +6954,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 + \\left(-a_{0} + a_{1} \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)\\right) \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{4}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 + \\left(-a_{0} + a_{1} \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)\\right) \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{4}\\right)"
     },
     {
       "corpus": "inflation",
@@ -7092,10 +6967,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 18,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 18,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -7110,6 +6981,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7228,8 +7102,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 + a_{0} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2} + a_{1} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{4}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 + a_{0} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2} + a_{1} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{4}\\right)"
     },
     {
       "corpus": "inflation",
@@ -7242,10 +7115,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 9,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -7260,6 +7129,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7319,8 +7191,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{-a_{0}}",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{-a_{0}}"
     },
     {
       "corpus": "inflation",
@@ -7333,10 +7204,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 11,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -7349,6 +7216,9 @@
       "name": "Brane Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7421,8 +7291,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - \\left(\\frac{x}{a_{0}}\\right)^{-a_{1}}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 - \\left(\\frac{x}{a_{0}}\\right)^{-a_{1}}\\right)"
     },
     {
       "corpus": "inflation",
@@ -7435,10 +7304,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 20,
-      "original_n_variables": 8,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 19,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -7447,10 +7312,13 @@
       "source_kind": "pdf",
       "source_url": "https://arxiv.org/pdf/1303.3787",
       "source_locator": "SAII (CSV #48)",
-      "notes": "Formula matches Martin Eq. (6.351). CSV complexity 19, tree 20.",
+      "notes": "Martin et al., Eq. (6.351).",
       "name": "String Axion Inflation I",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7582,13 +7450,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - \\cos\\left(\\frac{x}{a_{0}}\\right) + \\frac{a_{1} x}{a_{0}} \\sin\\left(\\frac{x}{a_{0}}\\right)\\right)",
-      "csv_disagreements": {
-        "complexity": {
-          "csv": 19,
-          "catalog": 20
-        }
-      }
+      "latex": "M^{4} \\left(1 - \\cos\\left(\\frac{x}{a_{0}}\\right) + \\frac{a_{1} x}{a_{0}} \\sin\\left(\\frac{x}{a_{0}}\\right)\\right)"
     },
     {
       "corpus": "inflation",
@@ -7601,10 +7463,6 @@
       "n_numbers": 17,
       "n_constants": 2,
       "complexity": 66,
-      "original_n_variables": 14,
-      "original_n_numbers": 19,
-      "original_n_constants": 2,
-      "original_complexity": 67,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -7613,12 +7471,15 @@
       "source_kind": "pdf",
       "source_url": "https://arxiv.org/pdf/1303.3787",
       "source_locator": "VFMI",
-      "notes": "CSV Filename and Number blank between SAII (#48) and FI (#50); this is Mukhanov Inflation (VFMI). Catalog formula follows Martin arXiv:1303.3787; original_formula is the CSV string. Status original. CSV 14/19/67 vs tree (see tally). Catalog follows the table: both (1+…) factors are 1 + (2-α)/(2 √3 β)·(φ/M_Pl), so x/M_Pl sits inside the sum (CSV had it multiplying the first (1+…) from the outside). original_formula is the CSV string.",
+      "notes": "CSV Filename and Number blank between SAII (#48) and FI (#50); this is Mukhanov Inflation (VFMI). Catalog formula follows Martin arXiv:1303.3787; original_formula preserves the released expression. The field ratio φ/M_Pl enters both bracketed factors in the source expression.",
       "name": "Mukhanov Inflation",
       "constant_names": [
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8050,21 +7911,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - b \\left(2 \\left(1 + \\frac{2 - a}{2 \\sqrt{3} b} \\frac{x}{M_{\\mathrm{Pl}}}\\right)\\right)^{-1}\\right) e^{\\frac{3 b}{1 - a} \\left(\\left(1 + \\frac{2 - a}{2 \\sqrt{3} b} \\frac{x}{M_{\\mathrm{Pl}}}\\right)^{\\frac{2 \\left(1 - a\\right)}{2 - a}} - 1\\right)}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 14,
-          "catalog": 12
-        },
-        "numbers": {
-          "csv": 19,
-          "catalog": 17
-        },
-        "complexity": {
-          "csv": 67,
-          "catalog": 66
-        }
-      }
+      "latex": "M^{4} \\left(1 - b \\left(2 \\left(1 + \\frac{2 - a}{2 \\sqrt{3} b} \\frac{x}{M_{\\mathrm{Pl}}}\\right)\\right)^{-1}\\right) e^{\\frac{3 b}{1 - a} \\left(\\left(1 + \\frac{2 - a}{2 \\sqrt{3} b} \\frac{x}{M_{\\mathrm{Pl}}}\\right)^{\\frac{2 \\left(1 - a\\right)}{2 - a}} - 1\\right)}"
     },
     {
       "corpus": "inflation",
@@ -8077,10 +7924,6 @@
       "n_numbers": 15,
       "n_constants": 3,
       "complexity": 66,
-      "original_n_variables": 11,
-      "original_n_numbers": 15,
-      "original_n_constants": 3,
-      "original_complexity": 64,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -8089,12 +7932,15 @@
       "source_kind": "pdf",
       "source_url": "https://arxiv.org/pdf/1303.3787",
       "source_locator": "FI (CSV #50)",
-      "notes": "CSV complexity 64, tree 66. Nullary split matches. Formula left as CSV.",
+      "notes": "",
       "name": "Fibre Inflation",
       "constant_names": [
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8528,13 +8374,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\left(1 + \\frac{2 a_{0}}{3}\\right) e^{\\frac{-4 x}{\\sqrt{3} M_{\\mathrm{Pl}}}} - 4 \\left(1 + \\frac{a_{0}}{6}\\right) e^{\\frac{-x}{M_{\\mathrm{Pl}} \\sqrt{3}}} + \\frac{a_{0}}{1 + a_{1}} e^{\\frac{2 x \\left(1 + a_{1}\\right)}{\\sqrt{3} M_{\\mathrm{Pl}}}} + 3 - \\frac{a_{0}}{1 + a_{1}}\\right)",
-      "csv_disagreements": {
-        "complexity": {
-          "csv": 64,
-          "catalog": 66
-        }
-      }
+      "latex": "M^{4} \\left(\\left(1 + \\frac{2 a_{0}}{3}\\right) e^{\\frac{-4 x}{\\sqrt{3} M_{\\mathrm{Pl}}}} - 4 \\left(1 + \\frac{a_{0}}{6}\\right) e^{\\frac{-x}{M_{\\mathrm{Pl}} \\sqrt{3}}} + \\frac{a_{0}}{1 + a_{1}} e^{\\frac{2 x \\left(1 + a_{1}\\right)}{\\sqrt{3} M_{\\mathrm{Pl}}}} + 3 - \\frac{a_{0}}{1 + a_{1}}\\right)"
     },
     {
       "corpus": "inflation",
@@ -8547,10 +8387,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 9,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -8563,6 +8399,9 @@
       "name": "Hyperbolic Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8622,8 +8461,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\sinh\\left(\\frac{x}{a_{0}}\\right)^{a_{1}}",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\sinh\\left(\\frac{x}{a_{0}}\\right)^{a_{1}}"
     },
     {
       "corpus": "inflation",
@@ -8636,10 +8474,6 @@
       "n_numbers": 4,
       "n_constants": 0,
       "complexity": 30,
-      "original_n_variables": 9,
-      "original_n_numbers": 4,
-      "original_n_constants": 0,
-      "original_complexity": 30,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -8652,6 +8486,9 @@
       "name": "Smeared Higgs Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8849,8 +8686,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\left(1 - \\left(\\frac{x}{a_{0}}\\right)^{2}\\right)^{2} + a_{1} \\left(\\frac{x}{a_{0}}\\right)^{4} \\left(\\log\\left(\\frac{x}{a_{0}}\\right) - \\frac{1}{4}\\right) + \\frac{a_{1}}{4}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\left(1 - \\left(\\frac{x}{a_{0}}\\right)^{2}\\right)^{2} + a_{1} \\left(\\frac{x}{a_{0}}\\right)^{4} \\left(\\log\\left(\\frac{x}{a_{0}}\\right) - \\frac{1}{4}\\right) + \\frac{a_{1}}{4}\\right)"
     },
     {
       "corpus": "inflation",
@@ -8863,10 +8699,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 19,
-      "original_n_variables": 8,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 18,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -8875,10 +8707,13 @@
       "source_kind": "pdf",
       "source_url": "https://arxiv.org/pdf/1303.3787",
       "source_locator": "DEI (CSV #53)",
-      "notes": "Formula matches Martin Eq. (6.419). CSV complexity 18, tree 19.",
+      "notes": "Martin et al., Eq. (6.419).",
       "name": "Double Exponential Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9004,13 +8839,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(e^{\\frac{a_{0} x}{a_{1}}} - a_{0}^{2} e^{\\frac{x}{a_{0} a_{1}}}\\right)",
-      "csv_disagreements": {
-        "complexity": {
-          "csv": 18,
-          "catalog": 19
-        }
-      }
+      "latex": "M^{4} \\left(e^{\\frac{a_{0} x}{a_{1}}} - a_{0}^{2} e^{\\frac{x}{a_{0} a_{1}}}\\right)"
     },
     {
       "corpus": "inflation",
@@ -9023,10 +8852,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9039,6 +8864,9 @@
       "name": "S-Dual Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -9085,8 +8913,7 @@
           }
         ]
       },
-      "latex": "\\frac{M^{4}}{\\cosh\\left(\\frac{x}{a_{0}}\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{M^{4}}{\\cosh\\left(\\frac{x}{a_{0}}\\right)}"
     },
     {
       "corpus": "inflation",
@@ -9099,10 +8926,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 4,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9115,6 +8938,9 @@
       "name": "Generalized Double Well Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9200,8 +9026,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\left(\\frac{x}{a_{0}}\\right)^{\\left(2 a_{1}\\right)} - 1\\right)^{2}",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\left(\\frac{x}{a_{0}}\\right)^{\\left(2 a_{1}\\right)} - 1\\right)^{2}"
     },
     {
       "corpus": "inflation",
@@ -9214,10 +9039,6 @@
       "n_numbers": 4,
       "n_constants": 0,
       "complexity": 21,
-      "original_n_variables": 5,
-      "original_n_numbers": 3,
-      "original_n_constants": 0,
-      "original_complexity": 21,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9226,10 +9047,13 @@
       "source_kind": "pdf",
       "source_url": "https://arxiv.org/pdf/1303.3787",
       "source_locator": "SABI (CSV #56)",
-      "notes": "CSV counted 3 numbers, tree 4 (the extra 2 in ( )**(2 a1) or in sqrt(2/(3 a0))). Complexity still 21. Formula left as CSV.",
+      "notes": "",
       "name": "Superconformal α-attractor B Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9368,13 +9192,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - e^{-\\sqrt{\\frac{2}{3 a_{0}}} \\frac{x}{u}}\\right)^{\\left(2 a_{1}\\right)}",
-      "csv_disagreements": {
-        "numbers": {
-          "csv": 3,
-          "catalog": 4
-        }
-      }
+      "latex": "M^{4} \\left(1 - e^{-\\sqrt{\\frac{2}{3 a_{0}}} \\frac{x}{u}}\\right)^{\\left(2 a_{1}\\right)}"
     },
     {
       "corpus": "inflation",
@@ -9387,10 +9205,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 16,
-      "original_n_variables": 4,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 16,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9405,6 +9219,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9510,8 +9327,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\tanh\\left(\\frac{x}{\\sqrt{6 a_{0}} M_{\\mathrm{Pl}}}\\right)^{\\left(2 a_{1}\\right)}",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\tanh\\left(\\frac{x}{\\sqrt{6 a_{0}} M_{\\mathrm{Pl}}}\\right)^{\\left(2 a_{1}\\right)}"
     },
     {
       "corpus": "inflation",
@@ -9524,10 +9340,6 @@
       "n_numbers": 4,
       "n_constants": 1,
       "complexity": 23,
-      "original_n_variables": 5,
-      "original_n_numbers": 4,
-      "original_n_constants": 1,
-      "original_complexity": 23,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9542,6 +9354,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9693,8 +9508,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - \\frac{a_{0}}{2} \\left(\\frac{-1}{2} + \\log\\left(\\frac{x}{a_{1}}\\right)\\right) \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 - \\frac{a_{0}}{2} \\left(\\frac{-1}{2} + \\log\\left(\\frac{x}{a_{1}}\\right)\\right) \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2}\\right)"
     },
     {
       "corpus": "inflation",
@@ -9707,10 +9521,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 10,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 10,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9719,10 +9529,13 @@
       "source_kind": "pdf",
       "source_url": "https://arxiv.org/pdf/1303.3787",
       "source_locator": "VHI (CSV #59)",
-      "notes": "Same missed-exponent slip as SFI. Martin Eq. (7.21) is M^4 [1+(φ/μ)^p]; catalog 4 variables, CSV 3. Complexity still 10.",
+      "notes": "Martin et al., Eq. (7.21).",
       "name": "Valley Hybrid Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9788,13 +9601,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 + \\left(\\frac{x}{a_{0}}\\right)^{a_{1}}\\right)",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 3,
-          "catalog": 4
-        }
-      }
+      "latex": "M^{4} \\left(1 + \\left(\\frac{x}{a_{0}}\\right)^{a_{1}}\\right)"
     },
     {
       "corpus": "inflation",
@@ -9807,10 +9614,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 11,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9819,10 +9622,13 @@
       "source_kind": "pdf",
       "source_url": "https://arxiv.org/pdf/1303.3787",
       "source_locator": "DSI (CSV #60)",
-      "notes": "Same missed-exponent slip as SFI. Martin Eq. (7.46) is M^4 [1+(φ/μ)^(-p)]; catalog 4 variables, CSV 3. Complexity still 11.",
+      "notes": "Martin et al., Eq. (7.46).",
       "name": "Dynamical Supersymmetric Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9895,13 +9701,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 + \\left(\\frac{x}{a_{0}}\\right)^{-a_{1}}\\right)",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 3,
-          "catalog": 4
-        }
-      }
+      "latex": "M^{4} \\left(1 + \\left(\\frac{x}{a_{0}}\\right)^{-a_{1}}\\right)"
     },
     {
       "corpus": "inflation",
@@ -9914,10 +9714,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 18,
-      "original_n_variables": 6,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 18,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9932,6 +9728,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10049,8 +9848,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{a_{0}} \\left(1 + a_{1} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{a_{2}}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{a_{0}} \\left(1 + a_{1} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{a_{2}}\\right)"
     },
     {
       "corpus": "inflation",
@@ -10063,10 +9861,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 15,
-      "original_n_variables": 7,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 15,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -10079,6 +9873,9 @@
       "name": "Logarithmic Potential Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10177,8 +9974,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\frac{x}{a_{0}}\\right)^{a_{1}} \\log\\left(\\frac{x}{a_{0}}\\right)^{a_{2}}",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\frac{x}{a_{0}}\\right)^{a_{1}} \\log\\left(\\frac{x}{a_{0}}\\right)^{a_{2}}"
     },
     {
       "corpus": "inflation",
@@ -10191,10 +9987,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 16,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 16,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -10209,6 +10001,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -10314,8 +10109,7 @@
           }
         ]
       },
-      "latex": "\\frac{M^{4}}{\\left(1 + a_{0} \\cos\\left(\\frac{a_{1} \\left(x - a_{2}\\right)}{M_{\\mathrm{Pl}}}\\right)\\right)^{2}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{M^{4}}{\\left(1 + a_{0} \\cos\\left(\\frac{a_{1} \\left(x - a_{2}\\right)}{M_{\\mathrm{Pl}}}\\right)\\right)^{2}}"
     },
     {
       "corpus": "inflation",
@@ -10328,10 +10122,6 @@
       "n_numbers": 3,
       "n_constants": 0,
       "complexity": 31,
-      "original_n_variables": 11,
-      "original_n_numbers": 3,
-      "original_n_constants": 0,
-      "original_complexity": 31,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -10344,6 +10134,9 @@
       "name": "String Axion Inflation II",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10547,8 +10340,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - \\cos\\left(\\frac{x}{a_{0}}\\right) + a_{1} \\left(\\frac{x}{a_{0}} \\sin\\left(\\frac{x}{a_{0}}\\right) + \\frac{1}{2} a_{2} \\left(\\frac{x}{a_{0}}\\right)^{2}\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 - \\cos\\left(\\frac{x}{a_{0}}\\right) + a_{1} \\left(\\frac{x}{a_{0}} \\sin\\left(\\frac{x}{a_{0}}\\right) + \\frac{1}{2} a_{2} \\left(\\frac{x}{a_{0}}\\right)^{2}\\right)\\right)"
     },
     {
       "corpus": "inflation",
@@ -10561,10 +10353,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 20,
-      "original_n_variables": 9,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 20,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -10577,6 +10365,9 @@
       "name": "Radiatively Corrected Large Field Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10708,8 +10499,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\left(\\frac{x}{a_{0}}\\right)^{a_{1}} + a_{1} \\left(\\frac{x}{a_{0}}\\right)^{4} \\log\\left(\\frac{x}{a_{0}}\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\left(\\frac{x}{a_{0}}\\right)^{a_{1}} + a_{1} \\left(\\frac{x}{a_{0}}\\right)^{4} \\log\\left(\\frac{x}{a_{0}}\\right)\\right)"
     },
     {
       "corpus": "inflation",
@@ -10722,10 +10512,6 @@
       "n_numbers": 3,
       "n_constants": 1,
       "complexity": 21,
-      "original_n_variables": 6,
-      "original_n_numbers": 3,
-      "original_n_constants": 1,
-      "original_complexity": 21,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -10740,6 +10526,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10877,8 +10666,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 + a_{0} \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right) + \\left(\\frac{x}{a_{1}}\\right)^{\\left(4 + 2 a_{2}\\right)}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(1 + a_{0} \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right) + \\left(\\frac{x}{a_{1}}\\right)^{\\left(4 + 2 a_{2}\\right)}\\right)"
     },
     {
       "corpus": "inflation",
@@ -10891,10 +10679,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 11,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -10903,10 +10687,13 @@
       "source_kind": "pdf",
       "source_url": "https://arxiv.org/pdf/1303.3787",
       "source_locator": "HNI (CSV #67)",
-      "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula is the CSV string. Status original.",
+      "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula preserves the released expression.",
       "name": "Hybrid Natural Inflation",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10979,20 +10766,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 + a_{0} \\cos\\left(\\frac{x}{f}\\right)\\right)",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 3,
-          "catalog": 4
-        },
-        "constants": {
-          "csv": 1,
-          "catalog": 0
-        }
-      },
-      "consideration": "",
-      "branch": "",
-      "public": true
+      "latex": "M^{4} \\left(1 + a_{0} \\cos\\left(\\frac{x}{f}\\right)\\right)"
     },
     {
       "corpus": "inflation",
@@ -11005,10 +10779,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 12,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 12,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -11023,6 +10793,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -11102,8 +10875,7 @@
           }
         ]
       },
-      "latex": "M^{4} e^{-a_{0} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{a_{1}}}",
-      "csv_disagreements": {}
+      "latex": "M^{4} e^{-a_{0} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{a_{1}}}"
     },
     {
       "corpus": "inflation",
@@ -11116,10 +10888,6 @@
       "n_numbers": 1,
       "n_constants": 3,
       "complexity": 25,
-      "original_n_variables": 7,
-      "original_n_numbers": 1,
-      "original_n_constants": 3,
-      "original_complexity": 25,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -11134,6 +10902,9 @@
         "M_Pl"
       ],
       "variable_names": [],
+      "consideration": "",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -11298,8 +11069,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{a_{0}} \\left(1 + a_{1} \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right) + a_{2} \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2}\\right)",
-      "csv_disagreements": {}
+      "latex": "M^{4} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{a_{0}} \\left(1 + a_{1} \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right) + a_{2} \\log\\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{2}\\right)"
     }
   ]
 }

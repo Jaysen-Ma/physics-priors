@@ -1,3 +1,3 @@
-"""Operator-frequency catalog behind the HTML ledger."""
+"""Operator-frequency catalog behind the HTML catalogue."""
 
 RANDOM_SEED = 8888

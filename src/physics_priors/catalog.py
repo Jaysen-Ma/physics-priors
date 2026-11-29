@@ -1,4 +1,4 @@
-"""Formula catalog for the HTML ledger.
+"""Formula catalog for the HTML catalogue.
 
 The Constantin release lives at
 `.scratch/physics-formulae-patterns/data/` and is never edited.
@@ -107,10 +107,6 @@ class FormulaRecord:
     n_numbers: int
     n_constants: int
     complexity: int
-    original_n_variables: int
-    original_n_numbers: int
-    original_n_constants: int
-    original_complexity: int
     status: str
     family: str | None
     family_role: str | None
@@ -137,7 +133,6 @@ class FormulaRecord:
         constants = {"pi", "e", *self.constant_names}
         d["tree"] = M.expression_tree(self.formula, constants=constants)
         d["latex"] = M.formula_latex(self.formula)
-        d["csv_disagreements"] = csv_disagreements(self)
         d.update(_unit_views(self))
         return d
 
@@ -251,7 +246,7 @@ def entry_from_formula(record: FormulaRecord, formula: str) -> M.EIEntry:
 
 
 def _unit_views(record: FormulaRecord) -> dict:
-    """Ledger-only c=1 / ħ=1 rewrites. Keys omitted when that name is absent."""
+    """Catalogue-only c=1 / ħ=1 rewrites. Keys omitted when that name is absent."""
     views = {}
     consts = set(record.constant_names)
     if "c" in consts:
@@ -268,7 +263,7 @@ def apply_constants(record: FormulaRecord) -> FormulaRecord:
     """Colour physics constants and recount n_variables / n_constants.
 
     Complexity is unchanged: a leaf that was a variable is still a leaf.
-    `original_n_*` keep the CSV split. `g_` is not `g`.
+    The Landé factor `g_` is a variable.
     """
     if not record.formula.strip():
         return record
@@ -287,18 +282,6 @@ def apply_constants(record: FormulaRecord) -> FormulaRecord:
     record.n_variables = n_var
     record.n_constants = n_const
     return record
-
-
-def csv_disagreements(record: FormulaRecord) -> dict[str, dict[str, int]]:
-    """Catalog tally vs the released CSV. Empty iff they agree."""
-    pairs = (
-        ("variables", record.n_variables, record.original_n_variables),
-        ("numbers", record.n_numbers, record.original_n_numbers),
-        ("constants", record.n_constants, record.original_n_constants),
-        ("complexity", record.complexity, record.original_complexity),
-    )
-    return {name: {"csv": orig, "catalog": cat}
-            for name, cat, orig in pairs if cat != orig}
 
 
 def attach_counts(record: FormulaRecord) -> FormulaRecord:
@@ -391,9 +374,7 @@ _FEYNMAN_PATCHES: dict[str, dict] = {
     },
     "I.10.7": {
         "constant_names": ["c"],
-        "notes": ("Relativistic mass factor. c is the speed of light, not a "
-                  "variable. CSV already has 1 constant / 2 variables "
-                  "(m_0, v); the tree now colours c as constant."),
+        "notes": "Relativistic mass factor. The symbol c denotes the speed of light.",
     },
     "I.12.2": {
         "constant_names": ["epsilon"],
@@ -406,7 +387,7 @@ _FEYNMAN_PATCHES: dict[str, dict] = {
                   "vector form is (12.3), F = q1 q2 r / (4 π ε0 r³). The "
                   "paper kept r/r³. Same choice as Newton: no vector, so "
                   "the family default is I.12.2b, q1 q2 / (4 π ε r²). "
-                  "ε is a constant; CSV already has 2 constants (π, ε)."),
+                  "ε is the permittivity."),
     },
     "I.12.4": {
         "constant_names": ["epsilon"],
@@ -420,14 +401,10 @@ _FEYNMAN_PATCHES: dict[str, dict] = {
                   "q1 / (4 π ε r²). ε is a constant."),
     },
     "I.13.12": {
-        "notes": ("Gravitational potential energy. G is Newton's constant; "
-                  "CSV already has 1 constant / 4 variables, the tree now "
-                  "colours G as constant."),
+        "notes": "Gravitational potential energy. G is Newton's constant.",
     },
     "I.14.3": {
-        "notes": ("Gravitational potential energy m g z. g is the "
-                  "gravitational acceleration, not a variable. CSV already "
-                  "has 1 constant / 2 variables (m, z)."),
+        "notes": "Gravitational potential energy near the surface, where g is the gravitational acceleration.",
     },
     "I.24.6": {
         "formula": "1/2*m*(omega**2+omega_0**2)*(1/2*x**2)",
@@ -441,8 +418,7 @@ _FEYNMAN_PATCHES: dict[str, dict] = {
         "notes": ("CSV uses Int / Int_0 for intensity. Catalog uses I / I_0."),
     },
     "I.29.4": {
-        "notes": ("Wave number k = ω/c. CSV counted c as a variable "
-                  "(2 variables, 0 constants); c is the speed of light."),
+        "notes": "Wave number k = ω/c, where c is the speed of light.",
     },
     "I.39.1": {
         "id": "I.39.10",
@@ -506,8 +482,6 @@ def seed_feynman(csv_path: Path | None = None) -> list[FormulaRecord]:
         formula = row[3]
         if not formula.strip():
             continue
-        n_var, n_num, n_const, k = (int(row[4]), int(row[5]),
-                                    int(row[6]), int(row[7]))
         rec = FormulaRecord(
             corpus="feynman",
             original_id=original_id,
@@ -515,10 +489,7 @@ def seed_feynman(csv_path: Path | None = None) -> list[FormulaRecord]:
             formula=formula,
             original_formula=formula,
             output=row[2].strip() or None,
-            n_variables=n_var, n_numbers=n_num, n_constants=n_const,
-            complexity=k,
-            original_n_variables=n_var, original_n_numbers=n_num,
-            original_n_constants=n_const, original_complexity=k,
+            n_variables=0, n_numbers=0, n_constants=0, complexity=0,
             status="original",
             family=None, family_role=None,
             representative=True, in_released=True,
@@ -559,8 +530,7 @@ _WIKI_PATCHES: dict[str, dict] = {
     # Wiki_31's R0 is Callendar resistance.
     "Wiki_7": {
         "constant_names": ["R"],
-        "notes": ("Arrhenius k = A exp(-E_a/(R T)). R is the gas constant; "
-                  "CSV already 3 variables / 1 constant."),
+        "notes": "Arrhenius rate law. R is the molar gas constant.",
     },
     "Wiki_8": {
         "constant_names": ["R"],
@@ -664,8 +634,6 @@ def seed_wiki(csv_path: Path | None = None) -> list[FormulaRecord]:
         formula = row[2]
         if not original_id or not formula.strip():
             continue
-        n_var, n_num, n_const, k = (int(row[3]), int(row[4]),
-                                    int(row[5]), int(row[6]))
         rec = FormulaRecord(
             corpus="wiki",
             original_id=original_id,
@@ -673,10 +641,7 @@ def seed_wiki(csv_path: Path | None = None) -> list[FormulaRecord]:
             formula=formula,
             original_formula=formula,
             output=None,
-            n_variables=n_var, n_numbers=n_num, n_constants=n_const,
-            complexity=k,
-            original_n_variables=n_var, original_n_numbers=n_num,
-            original_n_constants=n_const, original_complexity=k,
+            n_variables=0, n_numbers=0, n_constants=0, complexity=0,
             status="original",
             family=None, family_role=None,
             representative=True, in_released=True,
@@ -799,8 +764,6 @@ def _wiki_extension_records(start: int) -> list[FormulaRecord]:
             original_formula=formula,
             output=None,
             n_variables=0, n_numbers=0, n_constants=0, complexity=0,
-            original_n_variables=0, original_n_numbers=0,
-            original_n_constants=0, original_complexity=0,
             status="extension",
             family=None, family_role=None,
             representative=True, in_released=False,
@@ -813,10 +776,6 @@ def _wiki_extension_records(start: int) -> list[FormulaRecord]:
             variable_names=list(variables),
         )
         rec = attach_counts(apply_constants(rec))
-        rec.original_n_variables = rec.n_variables
-        rec.original_n_numbers = rec.n_numbers
-        rec.original_n_constants = rec.n_constants
-        rec.original_complexity = rec.complexity
         records.append(rec)
     return records
 
@@ -882,8 +841,6 @@ def _wiki_qm_records(start: int) -> list[FormulaRecord]:
             original_formula=formula,
             output=None,
             n_variables=0, n_numbers=0, n_constants=0, complexity=0,
-            original_n_variables=0, original_n_numbers=0,
-            original_n_constants=0, original_complexity=0,
             status="qm",
             family=None, family_role=None,
             representative=True, in_released=False,
@@ -896,10 +853,6 @@ def _wiki_qm_records(start: int) -> list[FormulaRecord]:
             variable_names=list(variables),
         )
         rec = attach_counts(apply_constants(rec))
-        rec.original_n_variables = rec.n_variables
-        rec.original_n_numbers = rec.n_numbers
-        rec.original_n_constants = rec.n_constants
-        rec.original_complexity = rec.complexity
         records.append(rec)
     return records
 
@@ -979,56 +932,17 @@ _EI_NAMES = {
     "RCIPI": "Radiatively Corrected Inflection Point Inflation",
 }
 
-# Catalog vs CSV tally, resolved against Martin, Ringeval & Vennin
-# arXiv:1303.3787v5. Constants are M_Pl, π, e, plus RCHI's A (CSV
-# agreement). Other model parameters (p, μ, …) stay variables. Notes
-# are appended in seed_inflation.
-_EI_COUNT_NOTES = {
-    "HF1I": (
-        "Formula matches Martin Eq. (5.142). CSV complexity 27, tree 28 "
-        "(hand-count off by one)."
-    ),
-    "CNAI": (
-        "Formula matches Martin Eq. (5.291) after the bracket repair. "
-        "CSV complexity 19, tree 20."
-    ),
-    "SFI": (
-        "CSV counted 3 variables. Martin Eq. (6.1) has two parameters "
-        "μ, p besides M and φ; catalog has 4 (a0=μ, a1=p). Complexity "
-        "still 10 — they dropped the exponent leaf."
-    ),
-    "II": (
-        "Martin Eq. (6.23) is two M^4 terms. CSV counted 8 variable "
-        "instances; the tree has 9 (the second M). Complexity still 30."
-    ),
-    "SAII": (
-        "Formula matches Martin Eq. (6.351). CSV complexity 19, tree 20."
-    ),
-    "VFMI": (
-        "CSV 14/19/67 vs tree (see tally). Catalog follows the table: "
-        "both (1+…) factors are 1 + (2-α)/(2 √3 β)·(φ/M_Pl), so x/M_Pl "
-        "sits inside the sum (CSV had it multiplying the first (1+…) "
-        "from the outside). original_formula is the CSV string."
-    ),
-    "FI": (
-        "CSV complexity 64, tree 66. Nullary split matches. Formula left "
-        "as CSV."
-    ),
-    "DEI": (
-        "Formula matches Martin Eq. (6.419). CSV complexity 18, tree 19."
-    ),
-    "SABI": (
-        "CSV counted 3 numbers, tree 4 (the extra 2 in ( )**(2 a1) or in "
-        "sqrt(2/(3 a0))). Complexity still 21. Formula left as CSV."
-    ),
-    "VHI": (
-        "Same missed-exponent slip as SFI. Martin Eq. (7.21) is "
-        "M^4 [1+(φ/μ)^p]; catalog 4 variables, CSV 3. Complexity still 10."
-    ),
-    "DSI": (
-        "Same missed-exponent slip as SFI. Martin Eq. (7.46) is "
-        "M^4 [1+(φ/μ)^(-p)]; catalog 4 variables, CSV 3. Complexity still 11."
-    ),
+# Source details for the expressions in Encyclopaedia Inflationaris.
+_EI_SOURCE_NOTES = {
+    "HF1I": "Martin et al., Eq. (5.142).",
+    "CNAI": "Martin et al., Eq. (5.291).",
+    "SFI": "In Eq. (6.1), a0 denotes μ and a1 denotes p.",
+    "II": "Martin et al., Eq. (6.23), contains two amplitude terms.",
+    "SAII": "Martin et al., Eq. (6.351).",
+    "VFMI": "The field ratio φ/M_Pl enters both bracketed factors in the source expression.",
+    "DEI": "Martin et al., Eq. (6.419).",
+    "VHI": "Martin et al., Eq. (7.21).",
+    "DSI": "Martin et al., Eq. (7.46).",
 }
 
 # CSV Filename blank, Number blank, between SAII (#48) and FI (#50).
@@ -1109,9 +1023,9 @@ def seed_inflation(csv_path: Path | None = None) -> list[FormulaRecord]:
             catalog_formula = rename_ei_c(_EI_FORMULA_PATCHES[rec_id])
             notes.append(
                 "Catalog formula follows Martin arXiv:1303.3787; "
-                "original_formula is the CSV string. Status original.")
+                "original_formula preserves the released expression.")
             if rec_id == "RCHI":
-                notes.append("A is a constant, agreeing with the CSV.")
+                notes.append("A is a constant.")
         else:
             catalog_formula = rename_ei_c(
                 M.EI_BRACKET_REPAIRS.get(rec_id, formula))
@@ -1119,8 +1033,6 @@ def seed_inflation(csv_path: Path | None = None) -> list[FormulaRecord]:
                 notes.append(
                     "CSV has unbalanced brackets; catalog formula is "
                     "metalaw.EI_BRACKET_REPAIRS. Inflation.csv is not edited.")
-        n_var, n_num, n_const, k = (int(row[3]), int(row[4]),
-                                    int(row[5]), int(row[6]))
         csv_number = row[1].strip()
         locator = rec_id if not csv_number else f"{rec_id} (CSV #{csv_number})"
         rec = FormulaRecord(
@@ -1130,10 +1042,7 @@ def seed_inflation(csv_path: Path | None = None) -> list[FormulaRecord]:
             formula=catalog_formula,
             original_formula=formula,
             output="V",
-            n_variables=n_var, n_numbers=n_num, n_constants=n_const,
-            complexity=k,
-            original_n_variables=n_var, original_n_numbers=n_num,
-            original_n_constants=n_const, original_complexity=k,
+            n_variables=0, n_numbers=0, n_constants=0, complexity=0,
             status="original",
             family=None, family_role=None,
             representative=True, in_released=True,
@@ -1146,7 +1055,7 @@ def seed_inflation(csv_path: Path | None = None) -> list[FormulaRecord]:
         for key, value in _EI_RECORD_PATCHES.get(rec_id, {}).items():
             setattr(rec, key, value)
         rec = attach_counts(apply_constants(rec))
-        extra = _EI_COUNT_NOTES.get(rec.id)
+        extra = _EI_SOURCE_NOTES.get(rec.id)
         if extra:
             rec.notes = f"{rec.notes} {extra}".strip() if rec.notes else extra
         records.append(rec)
@@ -1164,8 +1073,6 @@ def _extra_feynman() -> list[FormulaRecord]:
             original_formula="G*m1*m2/r**2",
             output="F",
             n_variables=3, n_numbers=0, n_constants=1, complexity=8,
-            original_n_variables=3, original_n_numbers=0,
-            original_n_constants=1, original_complexity=8,
             status="rewritten",
             family="I.9.18",
             family_role="convention",
@@ -1188,8 +1095,6 @@ def _extra_feynman() -> list[FormulaRecord]:
             original_formula="q1*q2/(4*pi*epsilon*r**2)",
             output="F",
             n_variables=3, n_numbers=1, n_constants=2, complexity=12,
-            original_n_variables=3, original_n_numbers=1,
-            original_n_constants=2, original_complexity=12,
             status="rewritten",
             family="I.12.2",
             family_role="convention",
@@ -1212,8 +1117,6 @@ def _extra_feynman() -> list[FormulaRecord]:
             original_formula="q1/(4*pi*epsilon*r**2)",
             output="Ef",
             n_variables=2, n_numbers=1, n_constants=2, complexity=10,
-            original_n_variables=2, original_n_numbers=1,
-            original_n_constants=2, original_complexity=10,
             status="rewritten",
             family="I.12.4",
             family_role="convention",
@@ -1265,7 +1168,6 @@ def load_catalog(path: Path) -> list[FormulaRecord]:
         raw.pop("c1", None)
         raw.pop("hbar1", None)
         raw.pop("c1_hbar1", None)
-        raw.pop("csv_disagreements", None)
         for extra in ("chapter", "chapter_name", "section", "book_page", "pdf_page",
                       "equation", "handbook_latex", "operator_counts"):
             raw.pop(extra, None)
@@ -1324,7 +1226,7 @@ SCATTER_CORPORA = (
 )
 
 
-# Feynman Lectures Vol. I-III catalogs. Shown on the Formulas page of the ledger
+# Feynman Lectures Vol. I-III catalogs. Shown on the Formulas page of the catalogue
 # (corpus button "Feynman Lectures"); not in the per-expression scatter, which keeps
 # the five corpora above. The branch test pools them with the
 # 100 benchmark expressions after deduplication.
@@ -1338,10 +1240,10 @@ def load_feynman_lectures(volume: int | None = None) -> list[FormulaRecord]:
 
 
 def scatter_records(corpus: str) -> list[FormulaRecord]:
-    """Expressions drawn on the ledger's β plots.
+    """Expressions drawn on the catalogue's β plots.
 
     Feynman and Inflationaris are the released slice. Wikipedia is the
-    released 41 plus the algebraic extension after Doppler. Leemis is the
+    released 41 plus the algebraic formulas from the expanded collection. Leemis is the
     laws under consideration. f(R) is the expressions held in that corpus.
     """
     if corpus in FEYNMAN_LECTURES:
@@ -1521,7 +1423,7 @@ def branch_scatters() -> list[dict]:
     Same points as the corpus plots: each dot is one expression's own
     log-least-squares β. The horizontal line is that branch's pooled fit.
     Expressions are the deduplicated benchmark plus the Lectures, in the
-    seven analysis branches.
+    six Feynman subject branches.
     """
     from .beta import expression_beta
     from .catalog_tools import feynman
@@ -1630,26 +1532,16 @@ def expression_scatter() -> dict:
             "The horizontal line is the same "
             "fit after every expression's operator counts in that corpus "
             "are added together and ranked once. Feynman and Inflationaris "
-            "are the released formulas. Wikipedia adds the algebraic "
-            "extension after Doppler. f(R) is the expressions held in that "
+            "are the released formulas. Wikipedia includes the algebraic "
+            "formulas from the expanded collection. f(R) is the expressions held in that "
             "corpus."
         ),
         "corpora": corpora,
     }
 
 
-_SCATTER_CACHE: dict | None = None
-
-
-def expression_scatter_cached() -> dict:
-    global _SCATTER_CACHE
-    if _SCATTER_CACHE is None:
-        _SCATTER_CACHE = expression_scatter()
-    return _SCATTER_CACHE
-
-
 def serve_catalog(host: str = "0.0.0.0", port: int = 8765) -> None:
-    """Serve the HTML ledger. Bound on all interfaces so a Windows browser
+    """Serve the HTML catalogue. Bound on all interfaces so a Windows browser
     can use the machine IP if Cursor's 8765 forward is down. Loopback still
     works: `ssh -L 8765:127.0.0.1:8765 USER@HOST` then
     http://127.0.0.1:8765/
@@ -1660,27 +1552,12 @@ def serve_catalog(host: str = "0.0.0.0", port: int = 8765) -> None:
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=str(CATALOG_DIR), **kwargs)
 
-        def do_GET(self):
-            path = self.path.split("?", 1)[0].split("#", 1)[0]
-            if path == "/expression-beta.json":
-                body = json.dumps(expression_scatter_cached()).encode()
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
-                return
-            if path in ("/formula-ledger.html", "/runs/formula-ledger.html"):
-                path = "/index.html"
-            self.path = path
-            return super().do_GET()
-
         def end_headers(self):
             self.send_header("Cache-Control", "no-store")
             super().end_headers()
 
     httpd = ThreadingHTTPServer((host, port), Handler)
-    print(f"catalog ledger  http://127.0.0.1:{port}/", flush=True)
+    print(f"Formula catalogue  http://127.0.0.1:{port}/", flush=True)
     print(f"                bound {host}:{port}", flush=True)
     print("Windows (if Cursor is not forwarding the port):", flush=True)
     print(f"  ssh -L {port}:127.0.0.1:{port} USER@HOST", flush=True)
@@ -1694,9 +1571,9 @@ def main() -> int:
     p.add_argument("--seed", action="store_true",
                    help="rebuild data/catalog/{feynman,wiki,inflation}.json from the released CSVs")
     p.add_argument("--refresh-expression-beta", action="store_true",
-                   help="rebuild the public ledger's cached per-expression statistics")
+                   help="rebuild the public catalogue's cached per-expression statistics")
     p.add_argument("--serve", action="store_true",
-                   help="serve data/catalog/ on 0.0.0.0:8765 for the HTML ledger")
+                   help="serve data/catalog/ on 0.0.0.0:8765 for the HTML catalogue")
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--host", default="0.0.0.0",
                    help="bind address for --serve (default 0.0.0.0)")

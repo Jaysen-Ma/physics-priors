@@ -2,7 +2,7 @@
 <h1>Branch-Informed Priors for Symbolic Regression in Physics</h1>
 
 <a href="writeup/main.pdf"><img src="https://img.shields.io/badge/Write--up-Draft%20PDF-red" alt="Write-up draft PDF"></a>
-<a href="https://jaysen-ma.github.io/physics-priors/data/catalog/index.html"><img src="https://img.shields.io/badge/Formula-ledger-blue" alt="Formula ledger"></a>
+<a href="https://jaysen-ma.github.io/physics-priors/data/catalog/index.html"><img src="https://img.shields.io/badge/Formula-catalogue-blue" alt="Formula catalogue"></a>
 
 <p><strong>Work in progress.</strong> The write-up is an unfinished draft.</p>
 </div>
@@ -15,17 +15,17 @@ In physics, ranked operator frequencies have been found to decline more slowly i
 
 We revisit the gap using direct log least squares, a computationally simpler approach than training a simulation-based estimator. The gap persists after changes to constant conventions. To analyse a larger collection of expressions, we expand the Feynman collection to 1,016 expressions. We also build a corpus of 37 expressions for proposed $f(R)$ modified-gravity models and include 76 formulas from Wikipedia’s list of scientific equations named after people and 70 potentials from *Encyclopaedia Inflationaris*.
 
-We created a public formula ledger for searching expressions, tracing their sources, inspecting expression trees and operator counts, and exploring plots of decay rate against complexity. [Formula ledger](https://jaysen-ma.github.io/physics-priors/data/catalog/index.html)
+We created a public formula catalogue for searching expressions, tracing their sources, inspecting expression trees and operator counts, and exploring plots of decay rate against complexity. [Formula catalogue](https://jaysen-ma.github.io/physics-priors/data/catalog/index.html)
 
 We estimate exponential decay rates and nominal 95% bootstrap intervals for the collections and branches. The $f(R)$ collection has a fitted rate close to that of the inflationary potentials, and the cause of the gap remains open. The Feynman estimates suggest that the decay rate varies across branches of physics.
 
-Variation in operator use motivates asking whether adapting a symbolic regression prior to a specific branch gives more probability to the functional forms of equations from that branch. We use Codex to assign labels from each Feynman expression and its source context. Of the 1,016 expressions, 967 have a label in one of the seven physics branches and 221 have multiple labels. [Branch labels](data/catalog/feynman_branches.json)
+Variation in operator use motivates asking whether adapting a symbolic regression prior to a specific branch gives more probability to the functional forms of equations from that branch. We use Codex to assign labels from each Feynman expression and its source context. Of the 1,016 expressions, 967 have a label in at least one of the six Feynman branches and 179 have multiple labels. [Branch labels](data/catalog/feynman_branches.json)
 
-We use grouped six-fold cross-validation on 943 Feynman formulas to compare a pooled prior with priors that use branch information. The branch-dependent prior trained with multiple labels assigns 1.34 times as much probability as the pooled prior on a geometric-average basis. These results measure how well the priors describe held-out expressions. [Saved results](results/prior_scoring/summary.json)
+An earlier Feynman-only analysis used grouped six-fold cross-validation on 943 formulas to compare a pooled prior with priors that use branch information. The branch-dependent prior trained with multiple labels assigns 1.34 times as much probability as the pooled prior on a geometric-average basis. These results measure how well the priors describe held-out expressions. [Saved results](results/prior_scoring/summary.json)
 
 ![Fitted exponential decay rates for seven Feynman branches and five comparison collections, with individual bootstrap intervals](writeup/figures/beta_by_branch.png)
 
-*The bars show nominal 95% bootstrap intervals for individual fits. The branch estimates use the Codex labels.*
+*The bars show nominal 95% bootstrap intervals for individual fits. The branch estimates use the labels from the earlier Feynman analysis.*
 
 ## Explore and reproduce
 
@@ -38,4 +38,4 @@ The reproduction guide covers rebuilding the catalogues, generating the decay-ra
 - **Wikipedia**, [List of scientific equations named after people](https://en.wikipedia.org/wiki/List_of_scientific_equations_named_after_people) (CC BY-SA 4.0); each expression links to its article.
 - **Encyclopaedia Inflationaris**: J. Martin, C. Ringeval and V. Vennin, Phys. Dark Univ. 5–6, 75 (2014), [arXiv:1303.3787](https://arxiv.org/abs/1303.3787).
 - **Leemis**: L. M. Leemis and J. T. McQueston, *Univariate distribution relationships*, The American Statistician 62, 45 (2008); [chart](https://www.math.wm.edu/~leemis/chart/UDR/UDR.html).
-- **f(R)**: T. P. Sotiriou and V. Faraoni, *f(R) theories of gravity*, Rev. Mod. Phys. 82, 451 (2010), [arXiv:0805.1726](https://arxiv.org/abs/0805.1726), and papers cited per expression in the ledger.
+- **f(R)**: T. P. Sotiriou and V. Faraoni, *f(R) theories of gravity*, Rev. Mod. Phys. 82, 451 (2010), [arXiv:0805.1726](https://arxiv.org/abs/0805.1726), and papers cited per expression in the catalogue.

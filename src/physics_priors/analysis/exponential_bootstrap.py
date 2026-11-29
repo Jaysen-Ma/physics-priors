@@ -64,8 +64,8 @@ OUT = ROOT / "results" / "exponential_fit"
 FIG = ROOT / "writeup" / "figures"
 GEN = ROOT / "writeup" / "generated"
 FLUID_ROSTER = ROOT / "data" / "fluid_branch.csv"
-ORDER = list(FY.ORDER)
-LONG = dict(FY.LONG)
+ORDER = list(FY.STUDY_BRANCHES)
+LONG = FY.STUDY_BRANCHES
 COLORS = {
     "SR": "#d62728", "QM": "#9467bd", "EM": "#1f77b4", "Waves+optics": "#17becf",
     "Classical": "#7f7f7f", "Thermo": "#ff7f0e", "Fluid+continuum": "#2ca02c",
@@ -496,10 +496,10 @@ def main() -> int:
         OUT = OUT / "diagnostics" / f"boot_{args.boot}"
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
-    rows, dedupe, added = FY.feynman_corpus()
+    rows, dedupe, added = FY.feynman_corpus(FY.STUDY_LABELS, branches=ORDER)
     records = [record for record, _branch, _meta in rows]
     full_matrix = matrix_from_entries([record_as_entry(record) for record in records])
-    groups = FY.groups_of(rows)
+    groups = FY.groups_of(rows, branches=ORDER)
     labelled = np.unique(np.concatenate(list(groups.values())))
     n_boot = args.boot
     seed_seq = np.random.SeedSequence(RANDOM_SEED)
@@ -625,9 +625,9 @@ def main() -> int:
     }
 
     scenarios = {
-        "primary_label_only": FY.groups_of(rows, primary_only=True),
-        "notation_dropped": FY.groups_of(rows, drop=lambda meta: meta["notation"]),
-        "volume_iii_dropped": FY.groups_of(rows, drop=lambda meta: meta["volume"] == "III"),
+        "primary_label_only": FY.groups_of(rows, branches=ORDER, primary_only=True),
+        "notation_dropped": FY.groups_of(rows, branches=ORDER, drop=lambda meta: meta["notation"]),
+        "volume_iii_dropped": FY.groups_of(rows, branches=ORDER, drop=lambda meta: meta["volume"] == "III"),
     }
     ablations = {}
     for name, grouped in scenarios.items():
@@ -721,7 +721,7 @@ def main() -> int:
     ]
     data_files = [
         "data/catalog/feynman.json",
-        "data/catalog/feynman_branches.json",
+        str(FY.STUDY_LABELS.relative_to(ROOT)),
         "data/catalog/feynman_lectures_v1.json",
         "data/catalog/feynman_lectures_v2.json",
         "data/catalog/feynman_lectures_v3.json",

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Formula ledger</title>
+  <title>Formula catalogue</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <style>
@@ -62,8 +62,6 @@
       margin: 0 0 2px;
       letter-spacing: 0.02em;
     }
-    .sub { margin: 0 0 10px; color: var(--mute); font-size: 13px; }
-    .sub a { font-variant-numeric: tabular-nums; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     label { color: var(--mute); font-size: 12px; }
     label.flag { display: inline-flex; align-items: center; gap: 6px; user-select: none; }
@@ -199,15 +197,14 @@
       border-radius: 999px;
       color: var(--mute);
     }
-    .chip.original { color: var(--unary); border-color: color-mix(in srgb, var(--unary) 40%, var(--rule)); }
-    .chip.extension { color: var(--ink); border-color: var(--rule); }
-    .chip.rewritten { color: var(--binary); border-color: color-mix(in srgb, var(--binary) 40%, var(--rule)); }
-    .chip.chosen { color: var(--ink); border-color: var(--ink); }
+    .chip.train { color: var(--unary); border-color: currentColor; }
+    .chip.test { color: var(--binary); border-color: currentColor; }
+    .chip.excluded, .chip.withheld { color: var(--ink); border-color: var(--margin); }
+    .training-links { padding-left: 1.2em; margin: .4em 0; }
+    .training-links li + li { margin-top: .5em; }
     .chip.ones { color: var(--ink); border-color: var(--ink); }
-    .chip.mismatch { color: var(--margin); border-color: color-mix(in srgb, var(--margin) 45%, var(--rule)); }
     .chip.out { color: var(--margin); border-color: color-mix(in srgb, var(--margin) 45%, var(--rule)); }
     .meta .chip { margin-right: 4px; vertical-align: middle; }
-    .row.mismatch { box-shadow: inset 3px 0 0 var(--margin); }
     .stage {
       overflow: auto;
       padding: 18px 22px 40px;
@@ -256,8 +253,6 @@
     }
     .tally .n { font-weight: 600; }
     .tally div { white-space: nowrap; }
-    .tally .disagree .n { color: var(--margin); }
-    .tally .csv { color: var(--margin); font-size: 11px; font-weight: 400; }
     .tree-wrap { overflow-x: auto; padding: 12px 4px 28px; }
     .tnode {
       display: inline-flex;
@@ -338,13 +333,12 @@
 <body>
   <div class="app">
     <header>
-      <h1>Formula ledger</h1>
+      <h1>Formula catalogue</h1>
       <nav class="seg pages">
         <button type="button" class="on" data-page="formulas">Formulas</button>
         <button type="button" data-page="beta">β of each expression</button>
       </nav>
       <div class="formula-tools">
-      <p class="sub">The original tag is for expressions from Constantin (<a id="released" href="https://github.com/andrei-const/physics-formulae-patterns" target="_blank" rel="noreferrer">GitHub</a>). Extension is a tag for expressions that are not in the original set.</p>
       <div class="controls">
         <nav class="seg" id="corpora">
           <button type="button" class="on" data-corpus="feynman">Feynman</button>
@@ -358,19 +352,18 @@
         </nav>
         <nav class="seg" id="branches">
           <button type="button" class="on" data-branch="">All formulas</button>
-          <button type="button" data-branch="Classical mechanics">Classical mechanics</button>
-          <button type="button" data-branch="Special relativity">Special relativity</button>
+          <button type="button" data-branch="Mechanics">Mechanics</button>
           <button type="button" data-branch="Electromagnetism">Electromagnetism</button>
           <button type="button" data-branch="Waves and optics">Waves and optics</button>
           <button type="button" data-branch="Thermodynamics and kinetic theory">Thermodynamics</button>
           <button type="button" data-branch="Quantum mechanics">Quantum mechanics</button>
           <button type="button" data-branch="Fluid and continuum mechanics">Fluid and continuum mechanics</button>
-          <button type="button" data-branch="Astronomy and astrophysics">Astronomy</button>
+          <button type="button" data-branch="Astronomy and astrophysics">Astrophysics and cosmology</button>
           <button type="button" data-branch="other">Other</button>
         </nav>
         <a id="corpus-board" class="board" href="https://www.feynmanlectures.caltech.edu/" target="_blank" rel="noreferrer">Feynman Lectures</a>
         <label>Search
-          <input id="q" type="search" placeholder="id or formula">
+          <input id="q" type="search" placeholder="ID, formula or split" title="Search by ID, formula, Train, Test, Excluded or Withheld">
         </label>
         <label class="flag" id="flag-c1" title="Drop c (speed of light) from the tree.">
           <input type="checkbox" id="c1">
@@ -392,7 +385,7 @@
     </header>
     <section class="plots" id="plots" hidden>
       <h2>β of each expression</h2>
-      <p class="cap" id="plot-cap">Each dot is one expression; the x-axis is its complexity. β is the decay rate of the exponential law <span id="beta-p"></span>: rank the operator types by how often they occur, and each step down the ranking multiplies the expected frequency by e<sup>−β</sup>. β is the log-least-squares estimate: each rank contributes one residual, and β minimises <span id="beta-loss"></span>, where <span id="beta-f"></span> is the observed frequency at rank <span id="beta-r"></span>. A rare rank pulls as hard as a common one. A dot uses one expression's own ranks; the horizontal line uses every expression of the corpus, counts added together and ranked once. The ± after the corpus β is a bootstrap 1σ: the expressions are resampled with replacement 2,000 times, re-ranked and refitted. Feynman is the released 100. Wikipedia adds the algebraic extension after Doppler. f(R) is included.</p>
+      <p class="cap" id="plot-cap">Each dot is one expression; the x-axis is its complexity. β is the decay rate of the exponential law <span id="beta-p"></span>: rank the operator types by how often they occur, and each step down the ranking multiplies the expected frequency by e<sup>−β</sup>. β is the log-least-squares estimate: each rank contributes one residual, and β minimises <span id="beta-loss"></span>, where <span id="beta-f"></span> is the observed frequency at rank <span id="beta-r"></span>. A rare rank pulls as hard as a common one. A dot uses one expression's own ranks; the horizontal line uses every expression of the corpus, counts added together and ranked once. The ± after the corpus β is a bootstrap 1σ: the expressions are resampled with replacement 2,000 times, re-ranked and refitted. Feynman is the released 100. The Wikipedia plot includes 76 algebraic expressions. f(R) is included.</p>
       <div id="plot-branches" hidden>
         <h2>β by branch</h2>
         <p class="cap">Each dot is one Feynman expression in that branch. The x-axis is its complexity and the y-axis is its own β. The line is the branch fit after the expressions' counts are added together. Benchmark dots open the benchmark; lecture dots open the Lectures. The random-model card uses one Motzkin tree per expression, of the same complexity, with operator labels drawn uniformly. It is not clickable.</p>
@@ -441,10 +434,8 @@
     };
     let records = [];
     let selected = null;
-    let releasedCommit = "";
     let corpus = "feynman";
     const expanded = new Set();
-    const RELEASED_REPO = "https://github.com/andrei-const/physics-formulae-patterns";
     const CORPUS_BOARD = {
       feynman: {
         href: "https://www.feynmanlectures.caltech.edu/",
@@ -498,24 +489,10 @@
     }
     function displayId(r) { return r.id; }
     function displayFormula(r) { return recView(r).formula; }
-    function csvDisagreements(r) {
-      const d = r && r.csv_disagreements;
-      return d && Object.keys(d).length ? d : null;
-    }
     function syncUnits() {
       const inf = corpusName() === "inflation";
       document.getElementById("flag-c1").hidden = inf;
       document.getElementById("flag-hbar1").hidden = inf;
-    }
-    function syncReleased(meta) {
-      const sha = meta && meta.released_commit;
-      if (!sha) return;
-      const a = document.getElementById("released");
-      const repo = meta.released_repo || RELEASED_REPO;
-      releasedCommit = sha;
-      a.href = repo.replace(/\/+$/, "") + "/commit/" + sha;
-      a.textContent = "GitHub " + sha.slice(0, 7);
-      a.title = sha;
     }
     function syncBoard(meta) {
       const a = document.getElementById("corpus-board");
@@ -529,8 +506,10 @@
       const q = document.getElementById("q").value.trim().toLowerCase();
       return records.filter(r => {
         if (!q) return true;
+        if (q === "excluded") return r.split === "excluded" || r.split === "withheld";
+        if (["train", "test", "withheld"].includes(q)) return r.split === q;
         const blob = [r.id, r.original_id, r.name, r.formula, r.family, displayBranches(r).join(" "),
-                      r.outside, r.topic, r.notes, r.source_locator, r.source_citation,
+                      r.frameworks?.join(" "), r.outside, r.topic, r.notes, r.source_locator, r.source_citation,
                       r.c1 && r.c1.formula, r.hbar1 && r.hbar1.formula,
                       r.c1_hbar1 && r.c1_hbar1.formula]
           .join(" ").toLowerCase();
@@ -538,26 +517,14 @@
       });
     }
 
-    function isChosen(r) {
-      return !!(r.representative && r.family &&
-        records.filter(x => x.family === r.family).length > 1);
-    }
-
     function statusChips(r) {
-      const github = releasedCommit
-        ? "Constantin / GitHub " + releasedCommit.slice(0, 7)
-        : "Constantin / GitHub";
-      const tip = r.status === "original"
-        ? " title='" + github + "'"
-        : r.status === "rewritten" ? " title='restated for consistency with the other expressions'"
-        : r.status === "extension" ? " title='not in the original set'" : "";
       let html = "";
-      if (r.status !== "rewritten") {
-        html += "<span class='chip " + esc(r.status) + "'" + tip + ">" + esc(r.status) + "</span>";
-      }
+      if (r.split === "train") html += "<span class='chip train' title='Used to train the priors in the fixed holdout study'>Train</span>";
+      if (r.split === "test") html += "<span class='chip test' title='Held out for evaluation in the fixed holdout study'>Test</span>";
+      if (r.split === "excluded") html += "<span class='chip excluded' title='Excluded from training after dependency review'>Excluded</span>";
+      if (r.split === "withheld") html += "<span class='chip withheld' title='Excluded from training pending resolution of a possible dependency'>Withheld</span>";
       if (c1on() && (r.c1 || r.c1_hbar1)) html += "<span class='chip ones'>c = 1</span>";
       if (hbar1on() && (r.hbar1 || r.c1_hbar1)) html += "<span class='chip ones'>ħ = 1</span>";
-      if (csvDisagreements(r)) html += "<span class='chip mismatch' title='catalog tally ≠ released CSV'>≠ csv</span>";
       if (r.consideration === "out") {
         html += "<span class='chip out' title='sum, series, piecewise, or no closed form in the appendix'>not under consideration</span>";
       }
@@ -597,7 +564,7 @@
           const open = expanded.has(g.key);
           const head = document.createElement("div");
           const def = defaultMember(g.members);
-          const inFamily = selected && g.members.some(m => m.original_id === selected.original_id);
+          const inFamily = selected && g.members.some(m => m.id === selected.id);
           head.className = "row family-head" + (inFamily && !open ? " sel" : "");
           head.innerHTML =
             "<span class='twist'>" + (open ? "▾" : "▸") + "</span>" +
@@ -626,8 +593,7 @@
     function rowEl(r, variant) {
       const el = document.createElement("div");
       el.className = "row" + (variant ? " variant" : "") +
-        (selected && selected.original_id === r.original_id ? " sel" : "") +
-        (csvDisagreements(r) ? " mismatch" : "");
+        (selected && selected.id === r.id ? " sel" : "");
       const chip = "<span class='chips'>" + statusChips(r) + "</span>";
       const from = branchFilter
         ? "<span class='chip'>" + esc(r.corpus) + "</span>"
@@ -655,6 +621,22 @@
       renderStage(r);
     }
 
+    function splitDetail(r) {
+      if (r.split === "train") return "Used to train the pooled and branch-dependent priors.";
+      if (r.split === "test") return "Held out from both priors under every branch label.";
+      if (!r.exclusion) return "Outside the 1,090 formulas considered for this comparison.";
+      const summary = r.split === "withheld"
+        ? "Withheld from both priors because the dependency review was inconclusive."
+        : "Excluded from both priors because of a documented relationship to a test law.";
+      const links = r.exclusion.links.map(link => {
+        const href = "?corpus=" + encodeURIComponent(link.collection) + "#" + encodeURIComponent(link.target);
+        const alternative = link.other_reading ? "<br><em>Alternative interpretation.</em> " + esc(link.other_reading) : "";
+        return "<li><a href='" + esc(href) + "'>Test equation " + esc(link.target) + "</a> · " +
+          esc(link.reason) + alternative + "</li>";
+      });
+      return summary + "<ul class='training-links'>" + links.join("") + "</ul>";
+    }
+
     function renderStage(r) {
       const el = document.getElementById("stage");
       if (!r) {
@@ -677,15 +659,9 @@
       const formula = displayFormula(r);
       const relation = {equals: "=", approx: "≈", proportional: "∝", rhs: "="}[r.relation];
       const written = relation ? [r.output, relation, formula].join(" ") : formula;
-      const showCsv = !c1on() && !hbar1on();
-      function tallyCell(label, value, csv) {
-        const shown = value;
-        const disagree = showCsv && csv !== undefined && Number(csv) !== Number(value);
-        return "<div" + (disagree ? " class='disagree'" : "") + ">" +
-          "<span class='lbl'>" + label + "</span> " +
-          "<span class='n'>" + esc(shown) + "</span>" +
-          (disagree ? " <span class='csv' title='released CSV'>csv " + esc(csv) + "</span>" : "") +
-          "</div>";
+      function tallyCell(label, value) {
+        return "<div><span class='lbl'>" + label + "</span> " +
+          "<span class='n'>" + esc(value) + "</span></div>";
       }
       el.replaceChildren();
       const named = r.name
@@ -697,17 +673,19 @@
         "<pre class='formula'>" + esc(written) + "</pre>" +
         "<div class='tex' id='tex'></div>" +
         "<div class='tally'>" +
-          tallyCell("variables", v.n_variables, r.original_n_variables) +
-          tallyCell("numbers", v.n_numbers, r.original_n_numbers) +
-          tallyCell("constants", v.n_constants, r.original_n_constants) +
-          tallyCell("complexity", v.complexity, r.original_complexity) +
+          tallyCell("variables", v.n_variables) +
+          tallyCell("numbers", v.n_numbers) +
+          tallyCell("constants", v.n_constants) +
+          tallyCell("complexity", v.complexity) +
         "</div>" +
         "<div class='counts' id='counts'></div>" +
         "<div class='tree-wrap' id='tree'></div>" +
         "<dl>" +
+          kv("Prior study", splitDetail(r)) +
           kv("Output", esc(r.output || "—")) +
           kv("Family", family) +
           kv("Physics branches", esc(displayBranches(r).join(", ") || r.outside || "—")) +
+          (r.frameworks?.length ? kv("Framework", esc(r.frameworks.join(", "))) : "") +
           (r.topic ? kv("Topic", esc(r.topic)) : "") +
           kv("Source", source + (r.source_citation ? " · " + esc(r.source_citation) : "")) +
           kv("Notes", esc(r.notes || "—")) +
@@ -803,20 +781,44 @@
     }
 
     const FEYNMAN_BRANCH_NAMES = {
-      Classical: "Classical mechanics", SR: "Special relativity", EM: "Electromagnetism",
+      Mechanics: "Mechanics", EM: "Electromagnetism",
       "Waves+optics": "Waves and optics", Thermo: "Thermodynamics and kinetic theory",
       QM: "Quantum mechanics", "Fluid+continuum": "Fluid and continuum mechanics",
     };
     const FLUID_BRANCHES = [FEYNMAN_BRANCH_NAMES["Fluid+continuum"], "Fluid mechanics", "Continuum mechanics"];
     const BRANCH_NAMES = new Set([...Object.values(FEYNMAN_BRANCH_NAMES), ...FLUID_BRANCHES,
       "Astronomy and astrophysics"]);
+    let priorSplit;
+    function loadPriorSplit() {
+      priorSplit ??= fetch("./prior_split.json").then(response => {
+        if (!response.ok) throw new Error("Prior split HTTP " + response.status);
+        return response.json();
+      }).then(({train, test, excluded}) => {
+        const split = new Map(train.map(id => [id, {role: "train"}]));
+        for (const id of test) split.set(id, {role: "test"});
+        for (const [id, exclusion] of Object.entries(excluded)) {
+          const role = exclusion.status === "documented" ? "excluded" : "withheld";
+          split.set(id, {role, exclusion});
+        }
+        if (split.size !== train.length + test.length + Object.keys(excluded).length) throw new Error("Duplicate formula ID in the prior split");
+        return split;
+      }).catch(error => {
+        priorSplit = undefined;
+        throw error;
+      });
+      return priorSplit;
+    }
+
     let feynmanBranches;
 
     function loadFeynmanBranches() {
       feynmanBranches ??= fetch("./feynman_branches.json?t=" + Date.now()).then(response => {
         if (!response.ok) throw new Error("Feynman branch labels HTTP " + response.status);
         return response.json();
-      }).then(data => new Map(data.records.map(row => [row.id, row])));
+      }).then(data => new Map([...data.records, ...data.benchmark_variants].map(row => [row.id, row]))).catch(error => {
+        feynmanBranches = undefined;
+        throw error;
+      });
       return feynmanBranches;
     }
 
@@ -845,13 +847,17 @@
         if (!r.ok) throw new Error("catalog HTTP " + r.status);
         return r.json();
       });
-      if (name !== "feynman" && !LECTURE_VOLUMES.includes(name)) return payload;
-      return Promise.all([payload, loadFeynmanBranches()]).then(([data, labels]) => {
+      const isFeynman = name === "feynman" || LECTURE_VOLUMES.includes(name);
+      return Promise.all([payload, loadPriorSplit(), isFeynman ? loadFeynmanBranches() : null]).then(([data, split, labels]) => {
         for (const record of data.records) {
-          const annotation = labels.get(record.id);
+          const assignment = split.get(record.id);
+          record.split = assignment?.role;
+          record.exclusion = assignment?.exclusion;
+          const annotation = labels?.get(record.id);
           if (annotation) {
             record.branches = annotation.branches.map(code => FEYNMAN_BRANCH_NAMES[code]);
             record.outside = annotation.outside;
+            record.frameworks = annotation.frameworks;
           }
         }
         return data;
@@ -879,6 +885,14 @@
       document.getElementById("corpus-board").hidden = !!branchFilter;
     }
 
+    let viewRequest = 0;
+
+    function loadError(err) {
+      document.getElementById("count").textContent = "";
+      document.getElementById("stage").innerHTML = "<p>Could not load the catalogue.</p>" +
+        "<p class='muted'>" + esc(err.message) + "</p>";
+    }
+
     function showBranch(name) {
       branchFilter = name || "";
       markBranch();
@@ -891,15 +905,23 @@
         return;
       }
       document.getElementById("count").textContent = "loading…";
-      loadPool().then(rows => {
+      const request = ++viewRequest;
+      records = [];
+      selected = null;
+      document.getElementById("rail").replaceChildren();
+      return loadPool().then(rows => {
+        if (request !== viewRequest) return;
         records = rows.filter(r => matchesBranch(r, branchFilter));
         selected = null;
         expanded.clear();
         select(records.length ? pickInitial() : null);
+      }).catch(err => {
+        if (request === viewRequest) loadError(err);
       });
     }
 
     function boot(name) {
+      const request = ++viewRequest;
       syncUnits();
       syncBoard();
       records = [];
@@ -907,16 +929,14 @@
       document.getElementById("rail").replaceChildren();
       document.getElementById("count").textContent = "loading…";
       return loadCatalog(name).then(data => {
+        if (request !== viewRequest) return;
         records = (data.records || []).filter(r => r.status !== "qm");
-        syncReleased(data);
         syncBoard(data);
         expanded.clear();
         if (name === "feynman") expanded.add("I.6.20");
         select(pickInitial());
       }).catch(err => {
-        document.getElementById("stage").innerHTML =
-          "<p>Could not load " + esc(name) + ".json. Serve this folder with python catalog.py --serve.</p>" +
-          "<p class='muted'>" + esc(err.message) + "</p>";
+        if (request === viewRequest) loadError(err);
       });
     }
 
@@ -1164,13 +1184,17 @@
       document.getElementById(id).addEventListener("input", () => {
         syncUnits();
         const rows = visible();
-        if (!selected || !rows.some(r => r.original_id === selected.original_id)) {
+        if (!selected || !rows.some(r => r.id === selected.id)) {
           select(rows[0] || null);
         } else {
           select(selected);
         }
       });
     }
+    document.getElementById("stage").addEventListener("click", event => {
+      if (event.target.closest(".training-links a") && !event.ctrlKey && !event.metaKey &&
+          !event.shiftKey && !event.altKey) document.getElementById("q").value = "";
+    });
     window.addEventListener("hashchange", () => select(pickInitial()));
   </script>
 </body>

@@ -67,10 +67,6 @@ def law_to_record(law: LeemisLaw) -> FormulaRecord:
         n_numbers=0,
         n_constants=0,
         complexity=0,
-        original_n_variables=0,
-        original_n_numbers=0,
-        original_n_constants=0,
-        original_complexity=0,
         status="extension",
         family=None,
         family_role=None,
@@ -97,10 +93,6 @@ def law_to_record(law: LeemisLaw) -> FormulaRecord:
     if formula:
         rec = apply_constants(rec)
         rec = attach_counts(rec)
-        rec.original_n_variables = rec.n_variables
-        rec.original_n_numbers = rec.n_numbers
-        rec.original_n_constants = rec.n_constants
-        rec.original_complexity = rec.complexity
     return rec
 
 
@@ -110,7 +102,6 @@ def record_to_json(rec: FormulaRecord) -> dict:
         d.pop("operator_counts", None)
         d["tree"] = None
         d["latex"] = ""
-        d["csv_disagreements"] = {}
         return d
     return rec.to_json()
 

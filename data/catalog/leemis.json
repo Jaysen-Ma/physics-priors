@@ -1,6 +1,6 @@
 {
   "corpus": "leemis",
-  "citation": "Leemis, L. M., & McQueston, J. T. (2008). Univariate distribution relationships. The American Statistician, 62(1), 39–44.",
+  "citation": "Leemis, L. M., & McQueston, J. T. (2008). Univariate distribution relationships. The American Statistician, 62(1), 39\u201344.",
   "source_kind": "pdf",
   "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
   "chart_url": "https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
@@ -23,10 +23,6 @@
       "n_numbers": 3,
       "n_constants": 0,
       "complexity": 9,
-      "original_n_variables": 1,
-      "original_n_numbers": 3,
-      "original_n_constants": 0,
-      "original_complexity": 9,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -35,13 +31,15 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: x = 1, …, 9",
+      "notes": "support: x = 1, \u2026, 9",
       "name": "Benford",
       "constant_names": [],
       "variable_names": [
         "x"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -101,8 +99,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\log\\left(1 + \\frac{1}{x}\\right)}{\\log\\left(10\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\log\\left(1 + \\frac{1}{x}\\right)}{\\log\\left(10\\right)}"
     },
     {
       "corpus": "leemis",
@@ -115,10 +112,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 4,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 11,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -135,6 +128,8 @@
         "p"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -206,8 +201,7 @@
           }
         ]
       },
-      "latex": "p^{x} \\left(1 - p\\right)^{\\left(1 - x\\right)}",
-      "csv_disagreements": {}
+      "latex": "p^{x} \\left(1 - p\\right)^{\\left(1 - x\\right)}"
     },
     {
       "corpus": "leemis",
@@ -220,10 +214,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 17,
-      "original_n_variables": 9,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 17,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -232,7 +222,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "Equivalent to appendix rising-factorial form; support: x = 0, …, n",
+      "notes": "Equivalent to appendix rising-factorial form; support: x = 0, \u2026, n",
       "name": "Beta-binomial",
       "constant_names": [],
       "variable_names": [
@@ -242,6 +232,8 @@
         "n"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -352,8 +344,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\operatorname{binom}\\left(n, x\\right) \\operatorname{beta}\\left(x + a, n - x + b\\right)}{\\operatorname{beta}\\left(a, b\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\operatorname{binom}\\left(n, x\\right) \\operatorname{beta}\\left(x + a, n - x + b\\right)}{\\operatorname{beta}\\left(a, b\\right)}"
     },
     {
       "corpus": "leemis",
@@ -366,10 +357,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 19,
-      "original_n_variables": 9,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 19,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -378,7 +365,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: x = 0, 1, …; aliases: Beta-Pascal (factorial)",
+      "notes": "support: x = 0, 1, \u2026; aliases: Beta-Pascal (factorial)",
       "name": "Beta-Pascal",
       "constant_names": [],
       "variable_names": [
@@ -388,6 +375,8 @@
         "n"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -511,8 +500,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\operatorname{binom}\\left(n - 1 + x, x\\right) \\operatorname{beta}\\left(n + a, b + x\\right)}{\\operatorname{beta}\\left(a, b\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\operatorname{binom}\\left(n - 1 + x, x\\right) \\operatorname{beta}\\left(n + a, b + x\\right)}{\\operatorname{beta}\\left(a, b\\right)}"
     },
     {
       "corpus": "leemis",
@@ -525,10 +513,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 15,
-      "original_n_variables": 7,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 15,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -537,7 +521,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: x = 0, …, n",
+      "notes": "support: x = 0, \u2026, n",
       "name": "Binomial",
       "constant_names": [],
       "variable_names": [
@@ -546,6 +530,8 @@
         "p"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -643,8 +629,7 @@
           }
         ]
       },
-      "latex": "\\operatorname{binom}\\left(n, x\\right) p^{x} \\left(1 - p\\right)^{\\left(n - x\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\operatorname{binom}\\left(n, x\\right) p^{x} \\left(1 - p\\right)^{\\left(n - x\\right)}"
     },
     {
       "corpus": "leemis",
@@ -657,10 +642,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 2,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -669,7 +650,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: x = a, …, b",
+      "notes": "support: x = a, \u2026, b",
       "name": "Discrete uniform",
       "constant_names": [],
       "variable_names": [
@@ -678,6 +659,8 @@
         "b"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -723,8 +706,7 @@
           }
         ]
       },
-      "latex": "\\frac{1}{b - a + 1}",
-      "csv_disagreements": {}
+      "latex": "\\frac{1}{b - a + 1}"
     },
     {
       "corpus": "leemis",
@@ -737,10 +719,6 @@
       "n_numbers": 3,
       "n_constants": 0,
       "complexity": 17,
-      "original_n_variables": 6,
-      "original_n_numbers": 3,
-      "original_n_constants": 0,
-      "original_complexity": 17,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -749,7 +727,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: x = 0, 1, …",
+      "notes": "support: x = 0, 1, \u2026",
       "name": "Discrete Weibull",
       "constant_names": [],
       "variable_names": [
@@ -758,6 +736,8 @@
         "p"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -868,8 +848,7 @@
           }
         ]
       },
-      "latex": "\\left(1 - p\\right)^{x^{\\beta}} - \\left(1 - p\\right)^{\\left(x + 1\\right)^{\\beta}}",
-      "csv_disagreements": {}
+      "latex": "\\left(1 - p\\right)^{x^{\\beta}} - \\left(1 - p\\right)^{\\left(x + 1\\right)^{\\beta}}"
     },
     {
       "corpus": "leemis",
@@ -882,10 +861,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 22,
-      "original_n_variables": 9,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 22,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -894,7 +869,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "Appendix Γ(x+β) α^x / (Γ(β) (1+α)^{β+x} x!); support: x = 0, 1, …",
+      "notes": "Appendix \u0393(x+\u03b2) \u03b1^x / (\u0393(\u03b2) (1+\u03b1)^{\u03b2+x} x!); support: x = 0, 1, \u2026",
       "name": "Gamma-Poisson",
       "constant_names": [],
       "variable_names": [
@@ -903,6 +878,8 @@
         "beta"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -1047,8 +1024,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\operatorname{gamma}\\left(x + \\beta\\right) \\alpha^{x}}{\\operatorname{gamma}\\left(\\beta\\right) \\operatorname{factorial}\\left(x\\right) \\left(1 + \\alpha\\right)^{\\left(\\beta + x\\right)}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\operatorname{gamma}\\left(x + \\beta\\right) \\alpha^{x}}{\\operatorname{gamma}\\left(\\beta\\right) \\operatorname{factorial}\\left(x\\right) \\left(1 + \\alpha\\right)^{\\left(\\beta + x\\right)}}"
     },
     {
       "corpus": "leemis",
@@ -1061,10 +1037,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1073,7 +1045,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: x = 0, 1, …",
+      "notes": "support: x = 0, 1, \u2026",
       "name": "Geometric",
       "constant_names": [],
       "variable_names": [
@@ -1081,6 +1053,8 @@
         "p"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1126,8 +1100,7 @@
           }
         ]
       },
-      "latex": "p \\left(1 - p\\right)^{x}",
-      "csv_disagreements": {}
+      "latex": "p \\left(1 - p\\right)^{x}"
     },
     {
       "corpus": "leemis",
@@ -1140,10 +1113,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 15,
-      "original_n_variables": 8,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 15,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1152,7 +1121,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: x = max(0, n1+n2-n3), …, min(n1, n2)",
+      "notes": "support: x = max(0, n1+n2-n3), \u2026, min(n1, n2)",
       "name": "Hypergeometric",
       "constant_names": [],
       "variable_names": [
@@ -1162,6 +1131,8 @@
         "n3"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -1259,8 +1230,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\operatorname{binom}\\left(n_{1}, x\\right) \\operatorname{binom}\\left(n_{3} - n_{1}, n_{2} - x\\right)}{\\operatorname{binom}\\left(n_{3}, n_{2}\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\operatorname{binom}\\left(n_{1}, x\\right) \\operatorname{binom}\\left(n_{3} - n_{1}, n_{2} - x\\right)}{\\operatorname{binom}\\left(n_{3}, n_{2}\\right)}"
     },
     {
       "corpus": "leemis",
@@ -1273,10 +1243,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 11,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1285,7 +1251,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "0 < c < 1; support: x = 1, 2, …; aliases: Logarithmic series",
+      "notes": "0 < c < 1; support: x = 1, 2, \u2026; aliases: Logarithmic series",
       "name": "Logarithm",
       "constant_names": [],
       "variable_names": [
@@ -1293,6 +1259,8 @@
         "c"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -1365,8 +1333,7 @@
           }
         ]
       },
-      "latex": "\\frac{-\\left(1 - c\\right)^{x}}{x \\log\\left(c\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{-\\left(1 - c\\right)^{x}}{x \\log\\left(c\\right)}"
     },
     {
       "corpus": "leemis",
@@ -1379,10 +1346,6 @@
       "n_numbers": 3,
       "n_constants": 0,
       "complexity": 29,
-      "original_n_variables": 12,
-      "original_n_numbers": 3,
-      "original_n_constants": 0,
-      "original_complexity": 29,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1391,7 +1354,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: x = max(0, n1+n2-n3), …, n2",
+      "notes": "support: x = max(0, n1+n2-n3), \u2026, n2",
       "name": "Negative hypergeometric",
       "constant_names": [],
       "variable_names": [
@@ -1401,6 +1364,8 @@
         "n3"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -1589,8 +1554,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\operatorname{binom}\\left(n_{1} + x - 1, x\\right) \\operatorname{binom}\\left(n_{3} - n_{1} + n_{2} - x - 1, n_{2} - x\\right)}{\\operatorname{binom}\\left(n_{3} + n_{2} - 1, n_{2}\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\operatorname{binom}\\left(n_{1} + x - 1, x\\right) \\operatorname{binom}\\left(n_{3} - n_{1} + n_{2} - x - 1, n_{2} - x\\right)}{\\operatorname{binom}\\left(n_{3} + n_{2} - 1, n_{2}\\right)}"
     },
     {
       "corpus": "leemis",
@@ -1603,10 +1567,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 17,
-      "original_n_variables": 7,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 17,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1615,7 +1575,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: x = 0, 1, …; aliases: Negative binomial",
+      "notes": "support: x = 0, 1, \u2026; aliases: Negative binomial",
       "name": "Pascal",
       "constant_names": [],
       "variable_names": [
@@ -1624,6 +1584,8 @@
         "p"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1734,8 +1696,7 @@
           }
         ]
       },
-      "latex": "\\operatorname{binom}\\left(n - 1 + x, x\\right) p^{n} \\left(1 - p\\right)^{x}",
-      "csv_disagreements": {}
+      "latex": "\\operatorname{binom}\\left(n - 1 + x, x\\right) p^{n} \\left(1 - p\\right)^{x}"
     },
     {
       "corpus": "leemis",
@@ -1748,10 +1709,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 10,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 10,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1760,7 +1717,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "μ > 0 in paper; support: x = 0, 1, …",
+      "notes": "\u03bc > 0 in paper; support: x = 0, 1, \u2026",
       "name": "Poisson",
       "constant_names": [],
       "variable_names": [
@@ -1768,6 +1725,8 @@
         "mu"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -1834,8 +1793,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\mu^{x} e^{-\\mu}}{\\operatorname{factorial}\\left(x\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\mu^{x} e^{-\\mu}}{\\operatorname{factorial}\\left(x\\right)}"
     },
     {
       "corpus": "leemis",
@@ -1848,10 +1806,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 0,
-      "original_n_variables": 0,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 0,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1860,16 +1814,17 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "Not under consideration: indexed product, not a finite expression tree; support: x = 0, …, n",
+      "notes": "Not under consideration: indexed product, not a finite expression tree; support: x = 0, \u2026, n",
       "name": "Polya",
       "constant_names": [],
       "variable_names": [
         "x"
       ],
       "consideration": "out",
+      "branch": "",
+      "public": true,
       "tree": null,
-      "latex": "",
-      "csv_disagreements": {}
+      "latex": ""
     },
     {
       "corpus": "leemis",
@@ -1882,10 +1837,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 0,
-      "original_n_variables": 0,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 0,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1894,16 +1845,17 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "Not under consideration: normalizing sum A(c) = Σ a_x c^x; support: x = 0, 1, …",
+      "notes": "Not under consideration: normalizing sum A(c) = \u03a3 a_x c^x; support: x = 0, 1, \u2026",
       "name": "Power series",
       "constant_names": [],
       "variable_names": [
         "x"
       ],
       "consideration": "out",
+      "branch": "",
+      "public": true,
       "tree": null,
-      "latex": "",
-      "csv_disagreements": {}
+      "latex": ""
     },
     {
       "corpus": "leemis",
@@ -1916,10 +1868,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 5,
-      "original_n_variables": 1,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 5,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1928,7 +1876,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: x = 0, …, n; aliases: Discrete uniform (n)",
+      "notes": "support: x = 0, \u2026, n; aliases: Discrete uniform (n)",
       "name": "Rectangular",
       "constant_names": [],
       "variable_names": [
@@ -1936,6 +1884,8 @@
         "n"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -1968,8 +1918,7 @@
           }
         ]
       },
-      "latex": "\\frac{1}{n + 1}",
-      "csv_disagreements": {}
+      "latex": "\\frac{1}{n + 1}"
     },
     {
       "corpus": "leemis",
@@ -1982,10 +1931,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1994,7 +1939,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: x = 1, 2, …",
+      "notes": "support: x = 1, 2, \u2026",
       "name": "Zeta",
       "constant_names": [],
       "variable_names": [
@@ -2002,6 +1947,8 @@
         "alpha"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -2048,8 +1995,7 @@
           }
         ]
       },
-      "latex": "\\frac{x^{-\\alpha}}{\\zeta\\left(\\alpha\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{x^{-\\alpha}}{\\zeta\\left(\\alpha\\right)}"
     },
     {
       "corpus": "leemis",
@@ -2062,10 +2008,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 0,
-      "original_n_variables": 0,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 0,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2074,16 +2016,17 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (discrete); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "Not under consideration: partial sum Σ_{i=1}^{n} i^{-α} in the denominator; support: x = 1, …, n",
+      "notes": "Not under consideration: partial sum \u03a3_{i=1}^{n} i^{-\u03b1} in the denominator; support: x = 1, \u2026, n",
       "name": "Zipf",
       "constant_names": [],
       "variable_names": [
         "x"
       ],
       "consideration": "out",
+      "branch": "",
+      "public": true,
       "tree": null,
-      "latex": "",
-      "csv_disagreements": {}
+      "latex": ""
     },
     {
       "corpus": "leemis",
@@ -2096,10 +2039,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 10,
-      "original_n_variables": 2,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 10,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2115,6 +2054,8 @@
         "x"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -2180,8 +2121,7 @@
           }
         ]
       },
-      "latex": "\\frac{1}{\\pi \\sqrt{x \\left(1 - x\\right)}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{1}{\\pi \\sqrt{x \\left(1 - x\\right)}}"
     },
     {
       "corpus": "leemis",
@@ -2194,10 +2134,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 20,
-      "original_n_variables": 6,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 20,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2206,7 +2142,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "φ location; paper gives survival-style support x≥0; support: x ≥ 0",
+      "notes": "\u03c6 location; paper gives survival-style support x\u22650; support: x \u2265 0",
       "name": "Arctangent",
       "constant_names": [],
       "variable_names": [
@@ -2215,6 +2151,8 @@
         "phi"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -2346,8 +2284,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\frac{\\lambda}{\\arctan\\left(\\lambda \\phi\\right) + \\frac{\\pi}{2}}}{1 + \\lambda^{2} \\left(x - \\phi\\right)^{2}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\frac{\\lambda}{\\arctan\\left(\\lambda \\phi\\right) + \\frac{\\pi}{2}}}{1 + \\lambda^{2} \\left(x - \\phi\\right)^{2}}"
     },
     {
       "corpus": "leemis",
@@ -2360,10 +2297,6 @@
       "n_numbers": 3,
       "n_constants": 0,
       "complexity": 24,
-      "original_n_variables": 8,
-      "original_n_numbers": 3,
-      "original_n_constants": 0,
-      "original_complexity": 24,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2381,6 +2314,8 @@
         "gamma"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2538,8 +2473,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\frac{\\operatorname{gamma}\\left(\\beta + \\gamma\\right)}{\\operatorname{gamma}\\left(\\beta\\right)}}{\\operatorname{gamma}\\left(\\gamma\\right)} x^{\\left(\\beta - 1\\right)} \\left(1 - x\\right)^{\\left(\\gamma - 1\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\frac{\\operatorname{gamma}\\left(\\beta + \\gamma\\right)}{\\operatorname{gamma}\\left(\\beta\\right)}}{\\operatorname{gamma}\\left(\\gamma\\right)} x^{\\left(\\beta - 1\\right)} \\left(1 - x\\right)^{\\left(\\gamma - 1\\right)}"
     },
     {
       "corpus": "leemis",
@@ -2552,10 +2486,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 14,
-      "original_n_variables": 4,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 14,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2564,7 +2494,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: −∞ < x < ∞; aliases: Lorentz, Breit-Wigner",
+      "notes": "support: \u2212\u221e < x < \u221e; aliases: Lorentz, Breit-Wigner",
       "name": "Cauchy",
       "constant_names": [],
       "variable_names": [
@@ -2573,6 +2503,8 @@
         "alpha"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -2664,8 +2596,7 @@
           }
         ]
       },
-      "latex": "\\frac{1}{\\alpha \\pi \\left(1 + \\left(\\frac{x - a}{\\alpha}\\right)^{2}\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{1}{\\alpha \\pi \\left(1 + \\left(\\frac{x - a}{\\alpha}\\right)^{2}\\right)}"
     },
     {
       "corpus": "leemis",
@@ -2678,10 +2609,6 @@
       "n_numbers": 6,
       "n_constants": 0,
       "complexity": 25,
-      "original_n_variables": 5,
-      "original_n_numbers": 6,
-      "original_n_constants": 0,
-      "original_complexity": 25,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2698,6 +2625,8 @@
         "n"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -2862,8 +2791,7 @@
           }
         ]
       },
-      "latex": "\\frac{x^{\\left(n - 1\\right)} e^{\\frac{-x^{2}}{2}}}{2^{\\left(\\frac{n}{2} - 1\\right)} \\operatorname{gamma}\\left(\\frac{n}{2}\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{x^{\\left(n - 1\\right)} e^{\\frac{-x^{2}}{2}}}{2^{\\left(\\frac{n}{2} - 1\\right)} \\operatorname{gamma}\\left(\\frac{n}{2}\\right)}"
     },
     {
       "corpus": "leemis",
@@ -2876,10 +2804,6 @@
       "n_numbers": 6,
       "n_constants": 0,
       "complexity": 24,
-      "original_n_variables": 5,
-      "original_n_numbers": 6,
-      "original_n_constants": 0,
-      "original_complexity": 24,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2896,6 +2820,8 @@
         "n"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -3053,8 +2979,7 @@
           }
         ]
       },
-      "latex": "\\frac{x^{\\left(\\frac{n}{2} - 1\\right)} e^{\\frac{-x}{2}}}{2^{\\frac{n}{2}} \\operatorname{gamma}\\left(\\frac{n}{2}\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{x^{\\left(\\frac{n}{2} - 1\\right)} e^{\\frac{-x}{2}}}{2^{\\frac{n}{2}} \\operatorname{gamma}\\left(\\frac{n}{2}\\right)}"
     },
     {
       "corpus": "leemis",
@@ -3067,10 +2992,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 0,
-      "original_n_variables": 0,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 0,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -3086,9 +3007,10 @@
         "x"
       ],
       "consideration": "out",
+      "branch": "",
+      "public": true,
       "tree": null,
-      "latex": "",
-      "csv_disagreements": {}
+      "latex": ""
     },
     {
       "corpus": "leemis",
@@ -3101,10 +3023,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 0,
-      "original_n_variables": 0,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 0,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -3113,16 +3031,17 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "Not under consideration: no closed form in the appendix; support: −∞ < x < ∞",
+      "notes": "Not under consideration: no closed form in the appendix; support: \u2212\u221e < x < \u221e",
       "name": "Doubly noncentral t",
       "constant_names": [],
       "variable_names": [
         "x"
       ],
       "consideration": "out",
+      "branch": "",
+      "public": true,
       "tree": null,
-      "latex": "",
-      "csv_disagreements": {}
+      "latex": ""
     },
     {
       "corpus": "leemis",
@@ -3135,10 +3054,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 20,
-      "original_n_variables": 7,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 20,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -3156,6 +3071,8 @@
         "n"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -3287,8 +3204,7 @@
           }
         ]
       },
-      "latex": "\\frac{x^{\\left(n - 1\\right)} e^{\\frac{-x}{\\alpha}}}{\\alpha^{n} \\operatorname{factorial}\\left(n - 1\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{x^{\\left(n - 1\\right)} e^{\\frac{-x}{\\alpha}}}{\\alpha^{n} \\operatorname{factorial}\\left(n - 1\\right)}"
     },
     {
       "corpus": "leemis",
@@ -3301,10 +3217,6 @@
       "n_numbers": 7,
       "n_constants": 0,
       "complexity": 31,
-      "original_n_variables": 7,
-      "original_n_numbers": 7,
-      "original_n_constants": 0,
-      "original_complexity": 31,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -3313,7 +3225,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: −∞ < x < ∞; aliases: Exponential power (general error)",
+      "notes": "support: \u2212\u221e < x < \u221e; aliases: Exponential power (general error)",
       "name": "Error",
       "constant_names": [],
       "variable_names": [
@@ -3323,6 +3235,8 @@
         "c"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -3526,8 +3440,7 @@
           }
         ]
       },
-      "latex": "\\frac{e^{\\frac{-\\left(\\frac{\\left|x - a\\right|}{b}\\right)^{\\frac{2}{c}}}{2}}}{b 2^{\\left(\\frac{c}{2} + 1\\right)} \\operatorname{gamma}\\left(1 + \\frac{c}{2}\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{e^{\\frac{-\\left(\\frac{\\left|x - a\\right|}{b}\\right)^{\\frac{2}{c}}}{2}}}{b 2^{\\left(\\frac{c}{2} + 1\\right)} \\operatorname{gamma}\\left(1 + \\frac{c}{2}\\right)}"
     },
     {
       "corpus": "leemis",
@@ -3540,10 +3453,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -3560,6 +3469,8 @@
         "alpha"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -3606,8 +3517,7 @@
           }
         ]
       },
-      "latex": "\\frac{e^{\\frac{-x}{\\alpha}}}{\\alpha}",
-      "csv_disagreements": {}
+      "latex": "\\frac{e^{\\frac{-x}{\\alpha}}}{\\alpha}"
     },
     {
       "corpus": "leemis",
@@ -3620,10 +3530,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 26,
-      "original_n_variables": 10,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 26,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -3641,6 +3547,8 @@
         "lambda"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3811,8 +3719,7 @@
           }
         ]
       },
-      "latex": "e^{1 - e^{\\lambda x^{\\kappa}}} e^{\\lambda x^{\\kappa}} \\lambda \\kappa x^{\\left(\\kappa - 1\\right)}",
-      "csv_disagreements": {}
+      "latex": "e^{1 - e^{\\lambda x^{\\kappa}}} e^{\\lambda x^{\\kappa}} \\lambda \\kappa x^{\\left(\\kappa - 1\\right)}"
     },
     {
       "corpus": "leemis",
@@ -3825,10 +3732,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 15,
-      "original_n_variables": 7,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 15,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -3837,7 +3740,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: −∞ < x < ∞; aliases: Gumbel",
+      "notes": "support: \u2212\u221e < x < \u221e; aliases: Gumbel",
       "name": "Extreme value",
       "constant_names": [],
       "variable_names": [
@@ -3846,6 +3749,8 @@
         "beta"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3944,10 +3849,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\beta}{\\alpha} e^{x \\beta - \\frac{e^{x \\beta}}{\\alpha}}",
-      "csv_disagreements": {},
-      "branch": "",
-      "public": true
+      "latex": "\\frac{\\beta}{\\alpha} e^{x \\beta - \\frac{e^{x \\beta}}{\\alpha}}"
     },
     {
       "corpus": "leemis",
@@ -3960,10 +3862,6 @@
       "n_numbers": 8,
       "n_constants": 0,
       "complexity": 46,
-      "original_n_variables": 14,
-      "original_n_numbers": 8,
-      "original_n_constants": 0,
-      "original_complexity": 46,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -3981,6 +3879,8 @@
         "n2"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -4281,8 +4181,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\operatorname{gamma}\\left(\\frac{n_{1} + n_{2}}{2}\\right) \\left(\\frac{n_{1}}{n_{2}}\\right)^{\\frac{n_{1}}{2}} x^{\\left(\\frac{n_{1}}{2} - 1\\right)}}{\\operatorname{gamma}\\left(\\frac{n_{1}}{2}\\right) \\operatorname{gamma}\\left(\\frac{n_{2}}{2}\\right) \\left(\\frac{n_{1}}{n_{2}} x + 1\\right)^{\\frac{n_{1} + n_{2}}{2}}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\operatorname{gamma}\\left(\\frac{n_{1} + n_{2}}{2}\\right) \\left(\\frac{n_{1}}{n_{2}}\\right)^{\\frac{n_{1}}{2}} x^{\\left(\\frac{n_{1}}{2} - 1\\right)}}{\\operatorname{gamma}\\left(\\frac{n_{1}}{2}\\right) \\operatorname{gamma}\\left(\\frac{n_{2}}{2}\\right) \\left(\\frac{n_{1}}{n_{2}} x + 1\\right)^{\\frac{n_{1} + n_{2}}{2}}}"
     },
     {
       "corpus": "leemis",
@@ -4295,10 +4194,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 18,
-      "original_n_variables": 7,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 18,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -4316,6 +4211,8 @@
         "beta"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -4434,8 +4331,7 @@
           }
         ]
       },
-      "latex": "\\frac{x^{\\left(\\beta - 1\\right)} e^{\\frac{-x}{\\alpha}}}{\\alpha^{\\beta} \\operatorname{gamma}\\left(\\beta\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{x^{\\left(\\beta - 1\\right)} e^{\\frac{-x}{\\alpha}}}{\\alpha^{\\beta} \\operatorname{gamma}\\left(\\beta\\right)}"
     },
     {
       "corpus": "leemis",
@@ -4448,10 +4344,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 0,
-      "original_n_variables": 0,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 0,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -4460,16 +4352,17 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "Not under consideration: no closed form in the appendix; support: —",
+      "notes": "Not under consideration: no closed form in the appendix; support: \u2014",
       "name": "Gamma-normal",
       "constant_names": [],
       "variable_names": [
         "x"
       ],
       "consideration": "out",
+      "branch": "",
+      "public": true,
       "tree": null,
-      "latex": "",
-      "csv_disagreements": {}
+      "latex": ""
     },
     {
       "corpus": "leemis",
@@ -4482,10 +4375,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 27,
-      "original_n_variables": 11,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 27,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -4504,6 +4393,8 @@
         "gamma"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -4681,8 +4572,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\gamma \\alpha^{\\left(-\\gamma \\beta\\right)} x^{\\left(\\gamma \\beta - 1\\right)} e^{-\\left(\\frac{x}{\\alpha}\\right)^{\\gamma}}}{\\operatorname{gamma}\\left(\\beta\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\gamma \\alpha^{\\left(-\\gamma \\beta\\right)} x^{\\left(\\gamma \\beta - 1\\right)} e^{-\\left(\\frac{x}{\\alpha}\\right)^{\\gamma}}}{\\operatorname{gamma}\\left(\\beta\\right)}"
     },
     {
       "corpus": "leemis",
@@ -4695,10 +4585,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 22,
-      "original_n_variables": 9,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 22,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -4717,6 +4603,8 @@
         "kappa"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4861,8 +4749,7 @@
           }
         ]
       },
-      "latex": "\\left(\\gamma + \\frac{\\kappa}{x + \\delta}\\right) \\left(1 + \\frac{x}{\\delta}\\right)^{-\\kappa} e^{-\\gamma x}",
-      "csv_disagreements": {}
+      "latex": "\\left(\\gamma + \\frac{\\kappa}{x + \\delta}\\right) \\left(1 + \\frac{x}{\\delta}\\right)^{-\\kappa} e^{-\\gamma x}"
     },
     {
       "corpus": "leemis",
@@ -4875,10 +4762,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 18,
-      "original_n_variables": 7,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 18,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -4887,7 +4770,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "κ > 1; support: x > 0",
+      "notes": "\u03ba > 1; support: x > 0",
       "name": "Gompertz",
       "constant_names": [],
       "variable_names": [
@@ -4896,6 +4779,8 @@
         "kappa"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5014,8 +4899,7 @@
           }
         ]
       },
-      "latex": "\\delta \\kappa^{x} e^{\\frac{-\\delta \\left(\\kappa^{x} - 1\\right)}{\\log\\left(\\kappa\\right)}}",
-      "csv_disagreements": {}
+      "latex": "\\delta \\kappa^{x} e^{\\frac{-\\delta \\left(\\kappa^{x} - 1\\right)}{\\log\\left(\\kappa\\right)}}"
     },
     {
       "corpus": "leemis",
@@ -5028,10 +4912,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 4,
-      "original_n_variables": 1,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 4,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5040,13 +4920,15 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: −∞ < x < ∞",
+      "notes": "support: \u2212\u221e < x < \u221e",
       "name": "Hyperbolic-secant",
       "constant_names": [],
       "variable_names": [
         "x"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "sech",
         "arity": "unary",
@@ -5073,8 +4955,7 @@
           }
         ]
       },
-      "latex": "\\operatorname{sech}\\left(\\pi x\\right)",
-      "csv_disagreements": {}
+      "latex": "\\operatorname{sech}\\left(\\pi x\\right)"
     },
     {
       "corpus": "leemis",
@@ -5087,10 +4968,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 0,
-      "original_n_variables": 0,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 0,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5106,9 +4983,10 @@
         "x"
       ],
       "consideration": "out",
+      "branch": "",
+      "public": true,
       "tree": null,
-      "latex": "",
-      "csv_disagreements": {}
+      "latex": ""
     },
     {
       "corpus": "leemis",
@@ -5121,10 +4999,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 0,
-      "original_n_variables": 0,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 0,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5140,9 +5014,10 @@
         "x"
       ],
       "consideration": "out",
+      "branch": "",
+      "public": true,
       "tree": null,
-      "latex": "",
-      "csv_disagreements": {}
+      "latex": ""
     },
     {
       "corpus": "leemis",
@@ -5155,10 +5030,6 @@
       "n_numbers": 4,
       "n_constants": 0,
       "complexity": 32,
-      "original_n_variables": 11,
-      "original_n_numbers": 4,
-      "original_n_constants": 0,
-      "original_complexity": 32,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5167,7 +5038,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "γ ≥ 0; support: x > 0",
+      "notes": "\u03b3 \u2265 0; support: x > 0",
       "name": "IDB",
       "constant_names": [],
       "variable_names": [
@@ -5177,6 +5048,8 @@
         "kappa"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5386,8 +5259,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\left(1 + \\kappa x\\right)^{\\left(\\delta x + \\gamma\\right)}}{\\left(1 + \\kappa x\\right)^{\\left(\\frac{\\gamma}{\\kappa} + 1\\right)}} e^{\\frac{-\\delta x^{2}}{2}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\left(1 + \\kappa x\\right)^{\\left(\\delta x + \\gamma\\right)}}{\\left(1 + \\kappa x\\right)^{\\left(\\frac{\\gamma}{\\kappa} + 1\\right)}} e^{\\frac{-\\delta x^{2}}{2}}"
     },
     {
       "corpus": "leemis",
@@ -5400,10 +5272,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 25,
-      "original_n_variables": 7,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 25,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5412,7 +5280,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "μ > 0; support: x > 0; aliases: Wald",
+      "notes": "\u03bc > 0; support: x > 0; aliases: Wald",
       "name": "Inverse Gaussian",
       "constant_names": [],
       "variable_names": [
@@ -5421,6 +5289,8 @@
         "mu"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5586,8 +5456,7 @@
           }
         ]
       },
-      "latex": "\\sqrt{\\frac{\\lambda}{2 \\pi x^{3}}} e^{\\frac{-\\lambda \\left(x - \\mu\\right)^{2}}{2 \\mu^{2} x}}",
-      "csv_disagreements": {}
+      "latex": "\\sqrt{\\frac{\\lambda}{2 \\pi x^{3}}} e^{\\frac{-\\lambda \\left(x - \\mu\\right)^{2}}{2 \\mu^{2} x}}"
     },
     {
       "corpus": "leemis",
@@ -5600,10 +5469,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 18,
-      "original_n_variables": 7,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 18,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5612,7 +5477,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "β>1, γ>1; support: x > 0",
+      "notes": "\u03b2>1, \u03b3>1; support: x > 0",
       "name": "Inverted beta",
       "constant_names": [],
       "variable_names": [
@@ -5621,6 +5486,8 @@
         "gamma"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -5738,8 +5605,7 @@
           }
         ]
       },
-      "latex": "\\frac{x^{\\left(\\beta - 1\\right)} \\left(1 + x\\right)^{\\left(-\\beta - \\gamma\\right)}}{\\operatorname{beta}\\left(\\beta, \\gamma\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{x^{\\left(\\beta - 1\\right)} \\left(1 + x\\right)^{\\left(-\\beta - \\gamma\\right)}}{\\operatorname{beta}\\left(\\beta, \\gamma\\right)}"
     },
     {
       "corpus": "leemis",
@@ -5752,10 +5618,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 21,
-      "original_n_variables": 7,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 21,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5773,6 +5635,8 @@
         "beta"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -5911,8 +5775,7 @@
           }
         ]
       },
-      "latex": "\\frac{x^{\\left(-\\alpha - 1\\right)} e^{\\frac{-1}{\\beta x}}}{\\operatorname{gamma}\\left(\\alpha\\right) \\beta^{\\alpha}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{x^{\\left(-\\alpha - 1\\right)} e^{\\frac{-1}{\\beta x}}}{\\operatorname{gamma}\\left(\\alpha\\right) \\beta^{\\alpha}}"
     },
     {
       "corpus": "leemis",
@@ -5925,10 +5788,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 0,
-      "original_n_variables": 0,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 0,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5937,16 +5796,17 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "Not under consideration: no closed form in the appendix; support: —",
+      "notes": "Not under consideration: no closed form in the appendix; support: \u2014",
       "name": "Kolmogorov-Smirnov",
       "constant_names": [],
       "variable_names": [
         "x"
       ],
       "consideration": "out",
+      "branch": "",
+      "public": true,
       "tree": null,
-      "latex": "",
-      "csv_disagreements": {}
+      "latex": ""
     },
     {
       "corpus": "leemis",
@@ -5959,10 +5819,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 0,
-      "original_n_variables": 0,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 0,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5971,16 +5827,17 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "Not under consideration: piecewise in the two scale parameters; support: −∞ < x < ∞; aliases: Double exponential",
+      "notes": "Not under consideration: piecewise in the two scale parameters; support: \u2212\u221e < x < \u221e; aliases: Double exponential",
       "name": "Laplace",
       "constant_names": [],
       "variable_names": [
         "x"
       ],
       "consideration": "out",
+      "branch": "",
+      "public": true,
       "tree": null,
-      "latex": "",
-      "csv_disagreements": {}
+      "latex": ""
     },
     {
       "corpus": "leemis",
@@ -5993,10 +5850,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 16,
-      "original_n_variables": 7,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 16,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -6005,7 +5858,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "Appendix [1/(α^β Γ(β))] exp(βx) exp(−e^x/α); support: −∞ < x < ∞",
+      "notes": "Appendix [1/(\u03b1^\u03b2 \u0393(\u03b2))] exp(\u03b2x) exp(\u2212e^x/\u03b1); support: \u2212\u221e < x < \u221e",
       "name": "Log gamma",
       "constant_names": [],
       "variable_names": [
@@ -6014,6 +5867,8 @@
         "beta"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6119,8 +5974,7 @@
           }
         ]
       },
-      "latex": "\\frac{e^{\\beta x - \\frac{e^{x}}{\\alpha}}}{\\alpha^{\\beta} \\operatorname{gamma}\\left(\\beta\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{e^{\\beta x - \\frac{e^{x}}{\\alpha}}}{\\alpha^{\\beta} \\operatorname{gamma}\\left(\\beta\\right)}"
     },
     {
       "corpus": "leemis",
@@ -6133,10 +5987,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 20,
-      "original_n_variables": 8,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 20,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -6154,6 +6004,8 @@
         "lambda"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6284,8 +6136,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\lambda \\kappa \\left(\\lambda x\\right)^{\\left(\\kappa - 1\\right)}}{\\left(1 + \\left(\\lambda x\\right)^{\\kappa}\\right)^{2}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\lambda \\kappa \\left(\\lambda x\\right)^{\\left(\\kappa - 1\\right)}}{\\left(1 + \\left(\\lambda x\\right)^{\\kappa}\\right)^{2}}"
     },
     {
       "corpus": "leemis",
@@ -6298,10 +6149,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 20,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 20,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -6319,6 +6166,8 @@
         "beta"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6451,8 +6300,7 @@
           }
         ]
       },
-      "latex": "\\frac{e^{\\frac{-\\left(\\frac{\\log\\left(\\frac{x}{\\alpha}\\right)}{\\beta}\\right)^{2}}{2}}}{\\sqrt{2 \\pi} \\beta x}",
-      "csv_disagreements": {}
+      "latex": "\\frac{e^{\\frac{-\\left(\\frac{\\log\\left(\\frac{x}{\\alpha}\\right)}{\\beta}\\right)^{2}}{2}}}{\\sqrt{2 \\pi} \\beta x}"
     },
     {
       "corpus": "leemis",
@@ -6465,10 +6313,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 20,
-      "original_n_variables": 8,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 20,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -6477,7 +6321,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: −∞ < x < ∞",
+      "notes": "support: \u2212\u221e < x < \u221e",
       "name": "Logistic",
       "constant_names": [],
       "variable_names": [
@@ -6486,6 +6330,8 @@
         "lambda"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6617,10 +6463,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\lambda^{\\kappa} \\kappa e^{\\kappa x}}{\\left(1 + \\left(\\lambda e^{x}\\right)^{\\kappa}\\right)^{2}}",
-      "csv_disagreements": {},
-      "branch": "",
-      "public": true
+      "latex": "\\frac{\\lambda^{\\kappa} \\kappa e^{\\kappa x}}{\\left(1 + \\left(\\lambda e^{x}\\right)^{\\kappa}\\right)^{2}}"
     },
     {
       "corpus": "leemis",
@@ -6633,10 +6476,6 @@
       "n_numbers": 4,
       "n_constants": 0,
       "complexity": 31,
-      "original_n_variables": 10,
-      "original_n_numbers": 4,
-      "original_n_constants": 0,
-      "original_complexity": 31,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -6654,6 +6493,8 @@
         "beta"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6857,8 +6698,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\alpha \\beta \\left(e^{\\alpha x} - 1\\right)^{\\left(\\beta - 1\\right)} e^{\\alpha x}}{\\left(1 + \\left(e^{\\alpha x} - 1\\right)^{\\beta}\\right)^{2}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\alpha \\beta \\left(e^{\\alpha x} - 1\\right)^{\\left(\\beta - 1\\right)} e^{\\alpha x}}{\\left(1 + \\left(e^{\\alpha x} - 1\\right)^{\\beta}\\right)^{2}}"
     },
     {
       "corpus": "leemis",
@@ -6871,10 +6711,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -6892,6 +6728,8 @@
         "lambda"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6976,8 +6814,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\lambda \\kappa}{\\left(1 + \\lambda x\\right)^{\\left(\\kappa + 1\\right)}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\lambda \\kappa}{\\left(1 + \\lambda x\\right)^{\\left(\\kappa + 1\\right)}}"
     },
     {
       "corpus": "leemis",
@@ -6990,10 +6827,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 24,
-      "original_n_variables": 10,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 24,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7002,7 +6835,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "κ > 1; support: x > 0",
+      "notes": "\u03ba > 1; support: x > 0",
       "name": "Makeham",
       "constant_names": [],
       "variable_names": [
@@ -7012,6 +6845,8 @@
         "kappa"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7169,8 +7004,7 @@
           }
         ]
       },
-      "latex": "\\left(\\gamma + \\delta \\kappa^{x}\\right) e^{-\\gamma x - \\frac{\\delta \\left(\\kappa^{x} - 1\\right)}{\\log\\left(\\kappa\\right)}}",
-      "csv_disagreements": {}
+      "latex": "\\left(\\gamma + \\delta \\kappa^{x}\\right) e^{-\\gamma x - \\frac{\\delta \\left(\\kappa^{x} - 1\\right)}{\\log\\left(\\kappa\\right)}}"
     },
     {
       "corpus": "leemis",
@@ -7183,10 +7017,6 @@
       "n_numbers": 3,
       "n_constants": 0,
       "complexity": 19,
-      "original_n_variables": 7,
-      "original_n_numbers": 3,
-      "original_n_constants": 0,
-      "original_complexity": 19,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7204,6 +7034,8 @@
         "gamma"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7327,8 +7159,7 @@
           }
         ]
       },
-      "latex": "\\beta \\gamma x^{\\left(\\beta - 1\\right)} \\left(1 - x^{\\beta}\\right)^{\\left(\\gamma - 1\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\beta \\gamma x^{\\left(\\beta - 1\\right)} \\left(1 - x^{\\beta}\\right)^{\\left(\\gamma - 1\\right)}"
     },
     {
       "corpus": "leemis",
@@ -7341,10 +7172,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 23,
-      "original_n_variables": 9,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 23,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7361,6 +7188,8 @@
         "kappa"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7512,8 +7341,7 @@
           }
         ]
       },
-      "latex": "\\left(e^{\\kappa x} - \\kappa\\right) e^{\\frac{-e^{\\kappa x}}{\\kappa} + \\kappa x + \\frac{1}{\\kappa}}",
-      "csv_disagreements": {}
+      "latex": "\\left(e^{\\kappa x} - \\kappa\\right) e^{\\frac{-e^{\\kappa x}}{\\kappa} + \\kappa x + \\frac{1}{\\kappa}}"
     },
     {
       "corpus": "leemis",
@@ -7526,10 +7354,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 0,
-      "original_n_variables": 0,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 0,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7545,9 +7369,10 @@
         "x"
       ],
       "consideration": "out",
+      "branch": "",
+      "public": true,
       "tree": null,
-      "latex": "",
-      "csv_disagreements": {}
+      "latex": ""
     },
     {
       "corpus": "leemis",
@@ -7560,10 +7385,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 0,
-      "original_n_variables": 0,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 0,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7579,9 +7400,10 @@
         "x"
       ],
       "consideration": "out",
+      "branch": "",
+      "public": true,
       "tree": null,
-      "latex": "",
-      "csv_disagreements": {}
+      "latex": ""
     },
     {
       "corpus": "leemis",
@@ -7594,10 +7416,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 0,
-      "original_n_variables": 0,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 0,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7613,9 +7431,10 @@
         "x"
       ],
       "consideration": "out",
+      "branch": "",
+      "public": true,
       "tree": null,
-      "latex": "",
-      "csv_disagreements": {}
+      "latex": ""
     },
     {
       "corpus": "leemis",
@@ -7628,10 +7447,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 0,
-      "original_n_variables": 0,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 0,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7640,16 +7455,17 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "Not under consideration: infinite series; support: −∞ < x < ∞",
+      "notes": "Not under consideration: infinite series; support: \u2212\u221e < x < \u221e",
       "name": "Noncentral t",
       "constant_names": [],
       "variable_names": [
         "x"
       ],
       "consideration": "out",
+      "branch": "",
+      "public": true,
       "tree": null,
-      "latex": "",
-      "csv_disagreements": {}
+      "latex": ""
     },
     {
       "corpus": "leemis",
@@ -7662,10 +7478,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 17,
-      "original_n_variables": 4,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 17,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7674,7 +7486,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: −∞ < x < ∞; aliases: Gaussian",
+      "notes": "support: \u2212\u221e < x < \u221e; aliases: Gaussian",
       "name": "Normal",
       "constant_names": [],
       "variable_names": [
@@ -7683,6 +7495,8 @@
         "sigma"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -7795,8 +7609,7 @@
           }
         ]
       },
-      "latex": "\\frac{e^{\\frac{-\\left(\\frac{x - \\mu}{\\sigma}\\right)^{2}}{2}}}{\\sqrt{2 \\pi} \\sigma}",
-      "csv_disagreements": {}
+      "latex": "\\frac{e^{\\frac{-\\left(\\frac{x - \\mu}{\\sigma}\\right)^{2}}{2}}}{\\sqrt{2 \\pi} \\sigma}"
     },
     {
       "corpus": "leemis",
@@ -7809,10 +7622,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 11,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7821,7 +7630,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: x > λ",
+      "notes": "support: x > \u03bb",
       "name": "Pareto",
       "constant_names": [],
       "variable_names": [
@@ -7830,6 +7639,8 @@
         "lambda"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -7901,8 +7712,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\kappa \\lambda^{\\kappa}}{x^{\\left(\\kappa + 1\\right)}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\kappa \\lambda^{\\kappa}}{x^{\\left(\\kappa + 1\\right)}}"
     },
     {
       "corpus": "leemis",
@@ -7915,10 +7725,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 11,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -7927,7 +7733,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: 0 < x < α",
+      "notes": "support: 0 < x < \u03b1",
       "name": "Power",
       "constant_names": [],
       "variable_names": [
@@ -7936,6 +7742,8 @@
         "beta"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8007,8 +7815,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\beta x^{\\left(\\beta - 1\\right)}}{\\alpha^{\\beta}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\beta x^{\\left(\\beta - 1\\right)}}{\\alpha^{\\beta}}"
     },
     {
       "corpus": "leemis",
@@ -8021,10 +7828,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 12,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 12,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8041,6 +7844,8 @@
         "alpha"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8120,8 +7925,7 @@
           }
         ]
       },
-      "latex": "\\frac{2 x}{\\alpha} e^{\\frac{-x^{2}}{\\alpha}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{2 x}{\\alpha} e^{\\frac{-x^{2}}{\\alpha}}"
     },
     {
       "corpus": "leemis",
@@ -8134,10 +7938,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 8,
-      "original_n_variables": 1,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 8,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8146,13 +7946,15 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: −∞ < x < ∞",
+      "notes": "support: \u2212\u221e < x < \u221e",
       "name": "Standard Cauchy",
       "constant_names": [],
       "variable_names": [
         "x"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8205,8 +8007,7 @@
           }
         ]
       },
-      "latex": "\\frac{1}{\\pi \\left(1 + x^{2}\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{1}{\\pi \\left(1 + x^{2}\\right)}"
     },
     {
       "corpus": "leemis",
@@ -8219,10 +8020,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 11,
-      "original_n_variables": 1,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 11,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8231,13 +8028,15 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: −∞ < x < ∞",
+      "notes": "support: \u2212\u221e < x < \u221e",
       "name": "Standard normal",
       "constant_names": [],
       "variable_names": [
         "x"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8311,8 +8110,7 @@
           }
         ]
       },
-      "latex": "\\frac{e^{\\frac{-x^{2}}{2}}}{\\sqrt{2 \\pi}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{e^{\\frac{-x^{2}}{2}}}{\\sqrt{2 \\pi}}"
     },
     {
       "corpus": "leemis",
@@ -8325,10 +8123,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8345,6 +8139,8 @@
         "beta"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8390,8 +8186,7 @@
           }
         ]
       },
-      "latex": "\\beta x^{\\left(\\beta - 1\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\beta x^{\\left(\\beta - 1\\right)}"
     },
     {
       "corpus": "leemis",
@@ -8404,10 +8199,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 0,
-      "original_n_variables": 0,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 0,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8416,16 +8207,17 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "Not under consideration: piecewise (x+1 on (−1,0), 1−x on [0,1)); support: −1 < x < 1",
+      "notes": "Not under consideration: piecewise (x+1 on (\u22121,0), 1\u2212x on [0,1)); support: \u22121 < x < 1",
       "name": "Standard triangular",
       "constant_names": [],
       "variable_names": [
         "x"
       ],
       "consideration": "out",
+      "branch": "",
+      "public": true,
       "tree": null,
-      "latex": "",
-      "csv_disagreements": {}
+      "latex": ""
     },
     {
       "corpus": "leemis",
@@ -8438,10 +8230,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 1,
-      "original_n_variables": 0,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 1,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8457,14 +8245,15 @@
         "x"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "1",
         "arity": "nullary",
         "kind": "number",
         "children": []
       },
-      "latex": "1",
-      "csv_disagreements": {}
+      "latex": "1"
     },
     {
       "corpus": "leemis",
@@ -8477,10 +8266,6 @@
       "n_numbers": 6,
       "n_constants": 1,
       "complexity": 29,
-      "original_n_variables": 6,
-      "original_n_numbers": 6,
-      "original_n_constants": 1,
-      "original_complexity": 29,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8489,7 +8274,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: −∞ < x < ∞; aliases: Student's t",
+      "notes": "support: \u2212\u221e < x < \u221e; aliases: Student's t",
       "name": "t",
       "constant_names": [],
       "variable_names": [
@@ -8497,6 +8282,8 @@
         "n"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8687,8 +8474,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\operatorname{gamma}\\left(\\frac{n + 1}{2}\\right)}{\\sqrt{n \\pi} \\operatorname{gamma}\\left(\\frac{n}{2}\\right) \\left(1 + \\frac{x^{2}}{n}\\right)^{\\frac{n + 1}{2}}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\operatorname{gamma}\\left(\\frac{n + 1}{2}\\right)}{\\sqrt{n \\pi} \\operatorname{gamma}\\left(\\frac{n}{2}\\right) \\left(1 + \\frac{x^{2}}{n}\\right)^{\\frac{n + 1}{2}}}"
     },
     {
       "corpus": "leemis",
@@ -8701,10 +8487,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 6,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8713,7 +8495,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "Upper branch m≤x<b omitted; Leemis piecewise on (a,b); support: a < x < m",
+      "notes": "Upper branch m\u2264x<b omitted; Leemis piecewise on (a,b); support: a < x < m",
       "name": "Triangular",
       "constant_names": [],
       "variable_names": [
@@ -8723,6 +8505,8 @@
         "m"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8807,8 +8591,7 @@
           }
         ]
       },
-      "latex": "\\frac{2 \\left(x - a\\right)}{\\left(b - a\\right) \\left(m - a\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{2 \\left(x - a\\right)}{\\left(b - a\\right) \\left(m - a\\right)}"
     },
     {
       "corpus": "leemis",
@@ -8821,10 +8604,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 17,
-      "original_n_variables": 8,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 17,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8833,7 +8612,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "Lower branch only; upper uses (b-x)/(b-m); support: a < x ≤ m; aliases: Two-sided power",
+      "notes": "Lower branch only; upper uses (b-x)/(b-m); support: a < x \u2264 m; aliases: Two-sided power",
       "name": "TSP",
       "constant_names": [],
       "variable_names": [
@@ -8844,6 +8623,8 @@
         "n"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8954,8 +8735,7 @@
           }
         ]
       },
-      "latex": "\\frac{n}{b - a} \\left(\\frac{x - a}{m - a}\\right)^{\\left(n - 1\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{n}{b - a} \\left(\\frac{x - a}{m - a}\\right)^{\\left(n - 1\\right)}"
     },
     {
       "corpus": "leemis",
@@ -8968,10 +8748,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 5,
-      "original_n_variables": 2,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 5,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -8989,6 +8765,8 @@
         "b"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -9021,8 +8799,7 @@
           }
         ]
       },
-      "latex": "\\frac{1}{b - a}",
-      "csv_disagreements": {}
+      "latex": "\\frac{1}{b - a}"
     },
     {
       "corpus": "leemis",
@@ -9035,10 +8812,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 14,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 14,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -9047,7 +8820,7 @@
       "source_kind": "pdf",
       "source_url": "https://www.stat.rice.edu/~dobelman/courses/texts/leemis.distributions.2008amstat.pdf",
       "source_locator": "Appendix A (continuous); chart https://www.math.wm.edu/~leemis/chart/UDR/UDR.html",
-      "notes": "support: 0 < x < 2π",
+      "notes": "support: 0 < x < 2\u03c0",
       "name": "von Mises",
       "constant_names": [],
       "variable_names": [
@@ -9056,6 +8829,8 @@
         "mu"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -9148,8 +8923,7 @@
           }
         ]
       },
-      "latex": "\\frac{e^{\\kappa \\cos\\left(x - \\mu\\right)}}{2 \\pi \\operatorname{bessel_i0}\\left(\\kappa\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{e^{\\kappa \\cos\\left(x - \\mu\\right)}}{2 \\pi \\operatorname{bessel_i0}\\left(\\kappa\\right)}"
     },
     {
       "corpus": "leemis",
@@ -9162,10 +8936,6 @@
       "n_numbers": 3,
       "n_constants": 1,
       "complexity": 22,
-      "original_n_variables": 5,
-      "original_n_numbers": 3,
-      "original_n_constants": 1,
-      "original_complexity": 22,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -9182,6 +8952,8 @@
         "lambda"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9327,8 +9099,7 @@
           }
         ]
       },
-      "latex": "\\sqrt{\\frac{\\lambda}{2 \\pi x^{3}}} e^{\\frac{-\\lambda \\left(x - 1\\right)^{2}}{2 x}}",
-      "csv_disagreements": {}
+      "latex": "\\sqrt{\\frac{\\lambda}{2 \\pi x^{3}}} e^{\\frac{-\\lambda \\left(x - 1\\right)^{2}}{2 x}}"
     },
     {
       "corpus": "leemis",
@@ -9341,10 +9112,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 17,
-      "original_n_variables": 7,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 17,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -9362,6 +9129,8 @@
         "beta"
       ],
       "consideration": "in",
+      "branch": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9473,8 +9242,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\beta}{\\alpha} x^{\\left(\\beta - 1\\right)} e^{-\\left(\\frac{x}{\\alpha}\\right)^{\\beta}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\beta}{\\alpha} x^{\\left(\\beta - 1\\right)} e^{-\\left(\\frac{x}{\\alpha}\\right)^{\\beta}}"
     }
   ]
 }

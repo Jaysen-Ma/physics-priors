@@ -25,13 +25,13 @@ KATZ_WARNINGS = {
     'invalid value encountered in scalar divide',
 }
 FOLDS = ROOT / 'data' / 'priors' / 'feynman_multilabel_folds.json'
-DOMAINS = sorted(feynman.ORDER)
+DOMAINS = sorted(feynman.STUDY_BRANCHES)
 SCHEMES = ('multilabel', 'primary_only')
 
 
-def load_design(labels_path=feynman.LABELS, fold_path=FOLDS):
+def load_design(labels_path=feynman.STUDY_LABELS, fold_path=FOLDS):
     catalogue, _, _ = feynman.corpus_records()
-    labels, labels_hash = feynman.load_labels(catalogue, labels_path)
+    labels, labels_hash = feynman.load_labels(catalogue, labels_path, branches=DOMAINS)
     fold_bytes = fold_path.read_bytes()
     plan = json.loads(fold_bytes)
     if labels_hash != plan['labels_sha256'] or plan['geometric_share'] != model.GEOMETRIC_SHARE:
@@ -161,7 +161,7 @@ def summarize(scores):
     }
 
 
-def compare_multilabel(labels_path=feynman.LABELS, fold_path=FOLDS):
+def compare_multilabel(labels_path=feynman.STUDY_LABELS, fold_path=FOLDS):
     rows, plan, summary = load_design(labels_path, fold_path)
     splits = validated_folds(rows, plan)
     contexts = model.Contexts(rows, keys=grammar_context_keys())

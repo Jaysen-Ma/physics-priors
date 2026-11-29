@@ -16,10 +16,21 @@ from physics_priors.catalog_tools import build_feynman_lectures_catalog as lectu
 
 LABELS = CATALOG_DIR / "feynman_branches.json"
 
-ORDER = ["SR", "QM", "EM", "Waves+optics", "Classical", "Thermo", "Fluid+continuum"]
-LONG = {"SR": "Special relativity", "QM": "Quantum mechanics", "EM": "Electromagnetism",
-        "Waves+optics": "Waves and optics", "Classical": "Classical mechanics",
-        "Thermo": "Thermodynamics and kinetic theory", "Fluid+continuum": "Fluid and continuum mechanics"}
+LONG = {
+    "QM": "Quantum mechanics", "EM": "Electromagnetism", "Waves+optics": "Waves and optics",
+    "Mechanics": "Mechanics", "Thermo": "Thermodynamics and kinetic theory",
+    "Fluid+continuum": "Fluid and continuum mechanics",
+}
+ORDER = list(LONG)
+
+# Exact inputs for the published Feynman-only analyses.
+STUDY_LABELS = CATALOG_DIR.parent / "priors" / "feynman_multilabel_labels.json"
+STUDY_BRANCHES = {
+    "SR": "Special relativity", "QM": LONG["QM"], "EM": LONG["EM"],
+    "Waves+optics": LONG["Waves+optics"], "Classical": "Classical mechanics",
+    "Thermo": LONG["Thermo"], "Fluid+continuum": LONG["Fluid+continuum"],
+}
+
 
 def chapter_from_url(url):
     m = re.search(r"/(I{1,3})_(\d+)\.html", url or "")
@@ -71,7 +82,7 @@ def corpus_records():
     return rows, dict(dedupe), dict(added)
 
 
-def load_labels(rows, labels_path=LABELS):
+def load_labels(rows, labels_path=LABELS, *, branches=ORDER):
     """Validate the Codex annotations against the selected formulas."""
     labels_bytes = labels_path.read_bytes()
     payload = json.loads(labels_bytes)
@@ -87,23 +98,23 @@ def load_labels(rows, labels_path=LABELS):
 
     for row in labels:
         tags, primary = row["branches"], row["primary"]
-        if (len(tags) != len(set(tags)) or set(tags) - set(ORDER)
+        if (len(tags) != len(set(tags)) or set(tags) - set(branches)
                 or (tags and primary not in tags)
                 or (not tags and (primary is not None or not row.get("outside")))):
             raise ValueError(f"Invalid Codex branch labels for {row['id']}.")
     return {row["id"]: row for row in labels}, hashlib.sha256(labels_bytes).hexdigest()
 
 
-def feynman_corpus():
+def feynman_corpus(labels_path=LABELS, *, branches=ORDER):
     """Return (record, Codex annotation, source metadata) rows and selection counts."""
     rows, dedupe, added = corpus_records()
-    labels, _ = load_labels(rows)
+    labels, _ = load_labels(rows, labels_path, branches=branches)
     return [(record, labels[record.id], meta) for record, meta in rows], dedupe, added
 
 
-def groups_of(rows, *, primary_only=False, drop=None):
+def groups_of(rows, *, branches=ORDER, primary_only=False, drop=None):
     """Map each analysis branch to its expression indices."""
-    out = {key: [] for key in ORDER}
+    out = {key: [] for key in branches}
     for i, (_record, labels, meta) in enumerate(rows):
         if drop and drop(meta):
             continue
