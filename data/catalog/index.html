@@ -363,7 +363,7 @@
         </nav>
         <a id="corpus-board" class="board" href="https://www.feynmanlectures.caltech.edu/" target="_blank" rel="noreferrer">Feynman Lectures</a>
         <label>Search
-          <input id="q" type="search" placeholder="ID, formula or split" title="Search by ID, formula, Train, Test, Excluded or Withheld">
+          <input id="q" type="search" placeholder="ID, formula or study role" title="Search by ID, formula or retrospective discovery study role (Train, Test, Excluded or Withheld)">
         </label>
         <label class="flag" id="flag-c1" title="Drop c (speed of light) from the tree.">
           <input type="checkbox" id="c1">
@@ -517,12 +517,8 @@
       });
     }
 
-    function statusChips(r) {
+    function formulaChips(r) {
       let html = "";
-      if (r.split === "train") html += "<span class='chip train' title='Used to train the priors in the fixed holdout study'>Train</span>";
-      if (r.split === "test") html += "<span class='chip test' title='Held out for evaluation in the fixed holdout study'>Test</span>";
-      if (r.split === "excluded") html += "<span class='chip excluded' title='Excluded from training after dependency review'>Excluded</span>";
-      if (r.split === "withheld") html += "<span class='chip withheld' title='Excluded from training pending resolution of a possible dependency'>Withheld</span>";
       if (c1on() && (r.c1 || r.c1_hbar1)) html += "<span class='chip ones'>c = 1</span>";
       if (hbar1on() && (r.hbar1 || r.c1_hbar1)) html += "<span class='chip ones'>ħ = 1</span>";
       if (r.consideration === "out") {
@@ -594,7 +590,7 @@
       const el = document.createElement("div");
       el.className = "row" + (variant ? " variant" : "") +
         (selected && selected.id === r.id ? " sel" : "");
-      const chip = "<span class='chips'>" + statusChips(r) + "</span>";
+      const chip = "<span class='chips'>" + formulaChips(r) + "</span>";
       const from = branchFilter
         ? "<span class='chip'>" + esc(r.corpus) + "</span>"
         : "";
@@ -622,9 +618,11 @@
     }
 
     function splitDetail(r) {
-      if (r.split === "train") return "Used to train the pooled and branch-dependent priors.";
-      if (r.split === "test") return "Held out from both priors under every branch label.";
-      if (!r.exclusion) return "Outside the 1,090 formulas considered for this comparison.";
+      if (!r.split) return "Outside the 1,090 formulas considered for this study.";
+      const role = {train: "Train", test: "Test", excluded: "Excluded", withheld: "Withheld"}[r.split];
+      const tag = "<span class='chip " + esc(r.split) + "'>" + role + "</span> ";
+      if (r.split === "train") return tag + "Used to train the pooled and branch-dependent priors.";
+      if (r.split === "test") return tag + "Held out from both priors under every branch label.";
       const summary = r.split === "withheld"
         ? "Withheld from both priors because the dependency review was inconclusive."
         : "Excluded from both priors because of a documented relationship to a test law.";
@@ -634,7 +632,7 @@
         return "<li><a href='" + esc(href) + "'>Test equation " + esc(link.target) + "</a> · " +
           esc(link.reason) + alternative + "</li>";
       });
-      return summary + "<ul class='training-links'>" + links.join("") + "</ul>";
+      return tag + summary + "<ul class='training-links'>" + links.join("") + "</ul>";
     }
 
     function renderStage(r) {
@@ -645,7 +643,7 @@
       }
       const v = recView(r);
       const orig = (r.original_id && r.original_id !== r.id && r.family !== "I.6.20")
-        ? " · released as " + esc(r.original_id) : "";
+        ? "released as " + esc(r.original_id) : "";
       const family = r.family
         ? esc(r.family) + (r.family_role ? " · " + esc(r.family_role) : "")
         : "—";
@@ -665,11 +663,11 @@
       }
       el.replaceChildren();
       const named = r.name
-        ? "<span class='eqn'>" + esc(r.name) + "</span> · "
+        ? "<span class='eqn'>" + esc(r.name) + "</span>"
         : "";
       el.insertAdjacentHTML("beforeend",
         "<h2>" + esc(title) + "</h2>" +
-        "<p class='meta'>" + named + statusChips(r) + orig + "</p>" +
+        "<p class='meta'>" + [named, formulaChips(r), orig].filter(Boolean).join(" · ") + "</p>" +
         "<pre class='formula'>" + esc(written) + "</pre>" +
         "<div class='tex' id='tex'></div>" +
         "<div class='tally'>" +
@@ -681,7 +679,7 @@
         "<div class='counts' id='counts'></div>" +
         "<div class='tree-wrap' id='tree'></div>" +
         "<dl>" +
-          kv("Prior study", splitDetail(r)) +
+          kv("Retrospective discovery study", splitDetail(r)) +
           kv("Output", esc(r.output || "—")) +
           kv("Family", family) +
           kv("Physics branches", esc(displayBranches(r).join(", ") || r.outside || "—")) +
