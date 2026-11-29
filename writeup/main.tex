@@ -25,7 +25,7 @@
 \end{center}
 
 \begin{abstract}
-Bayesian symbolic regression uses a prior to express which equation forms are plausible before considering the data. Such a prior can be learned from a collection of scientific equations. Earlier work found that ranked operator frequencies decline more slowly in inflationary potentials than in broader physics collections. To investigate proposed explanations for this gap, we built a public formula catalogue. We expanded the AI Feynman benchmark to 1,016 expressions using equations from all three volumes of \textit{The Feynman Lectures on Physics}, expanded the Wikipedia collection of named equations, and consolidated the inflationary potentials from \textit{Encyclopaedia Inflationaris}. We also curated collections in modified gravity, astrophysics and continuum mechanics. The catalogue lets readers trace formulas to their sources and inspect their expression trees, operator counts and associated data. The fitted decay rates suggest differences in the statistical patterns of operator use across physics branches. This motivates adapting a prior to the known branch of a symbolic regression task to give the underlying equation form more prior probability. From 1,090 formulas across seven branches, we hold out 182 and use a review of physical dependencies to select 510 training formulas. Both priors learn from the same training formulas, with the branch-dependent prior giving greater weight to those carrying the target branch label. We compare the probabilities assigned to each held-out equation form and give each equation equal weight in the overall geometric mean. At the setting chosen in earlier exploratory work, the branch-dependent prior assigns 45.3\% more probability on this scale, with gains in six of seven branches. Across fourteen Katz context lengths and 90 combinations of training weight and mixture share, the overall ratio exceeds one in 1,195 of 1,260 comparisons (94.8\%). Fine-tuning the Katz back-off prior with branch information thus gives higher probability, on average, to held-out equation forms in this collection.
+Bayesian symbolic regression uses a prior to express which equation forms are plausible before considering the data. Such a prior can be learned from a collection of scientific equations. Earlier work found that ranked operator frequencies decline more slowly in inflationary potentials than in broader physics collections. To investigate proposed explanations for this gap, we built a public formula catalogue. We expanded the AI Feynman benchmark to 1,016 expressions using equations from all three volumes of \textit{The Feynman Lectures on Physics}, expanded the Wikipedia collection of named equations, and consolidated the inflationary potentials from \textit{Encyclopaedia Inflationaris}. We also curated collections in modified gravity, astrophysics and continuum mechanics. The catalogue lets readers trace formulas to their sources and inspect their expression trees, operator counts and associated data. The fitted decay rates suggest differences in the statistical patterns of operator use across physics branches. This motivates adapting a prior to the known branch of a symbolic regression task to give the underlying equation form more prior probability. We evaluate two priors on 1,090 formulas across seven branches. In each fit they learn from the same equations, with the branch-dependent prior giving greater weight to those carrying the target branch label. We first use random six-fold cross-validation. We then evaluate 182 targets in a retrospective discovery holdout, using 510 training formulas retained after a review of their physical dependencies. At the setting chosen in earlier exploratory work, the branch-dependent prior assigns 1.59 times as much probability as the pooled prior to held-out equation forms in cross-validation and 1.45 times as much in the discovery holdout, on a geometric-average basis across equations. The ratio exceeds one in seven of seven branches in cross-validation and six of seven in the discovery holdout. Both evaluations support fine-tuning Katz back-off priors with branch information.
 \end{abstract}
 
 \section{Introduction}
@@ -45,9 +45,9 @@ Setting $c=\hbar=1$ where applicable and removing the common amplitude prefactor
 
 The suggestion that $\beta$ might vary with energy scale raises a broader question about pooling equations across physics. A single rate fitted to a mixed collection can obscure differences among its branches. Across the seven branches in our catalogue comparison, the fitted rates range from $0.292$ for astrophysics and cosmology to $0.399$ for thermodynamics and kinetic theory. We treat this spread as descriptive evidence and leave open whether the branches share a common underlying decay rate. The decay rate summarises how often operators occur but does not record their relative positions in an expression tree, so operator arrangements could differ substantially even between branches with similar rates.
 
-To test whether knowing the branch helps predict these arrangements, we compare two Katz priors on a fixed set of 182 equations. We reserve approximately one sixth of the formulas in each branch and review the remaining equations for dependencies on the held-out laws. For example, if a derivation starts by assuming a held-out law, its result could reveal that law to a prior trained on it. After review, both priors learn from the same 510 formulas. The pooled prior counts each formula once. For the branch-dependent prior, we give greater training weight to formulas labelled with the relevant branch, then mix the resulting model's probability for each complete tree with the pooled probability.
+To test whether knowing the branch helps predict these arrangements, we compare a pooled Katz prior with a branch-dependent prior. The pooled prior counts every training formula once. For the branch-dependent prior, we give greater training weight to formulas labelled with the relevant branch, then mix the resulting probability for each complete tree with the pooled probability. We first divide the catalogue at random into six folds, balancing the representation of each branch, and predict each equation using the other five folds. We also use a retrospective discovery holdout to ask how the comparison changes when we withhold training formulas whose derivations rely on the laws we seek to predict. This second design uses 510 training formulas and 182 test equations.
 
-We compare the probabilities assigned to the recorded form of each held-out equation. Each equation counts once in the overall geometric mean, including those with more than one branch label. At the previously chosen setting, the branch-dependent prior assigns 1.453 times as much probability as the pooled prior on this scale. The ratio exceeds one in six of the seven branches and in 1,195 of 1,260 settings overall. These results suggest that adapting the prior to a known branch helps describe the forms of held-out physics equations.
+We compare the probabilities assigned to the recorded form of each held-out equation. Each equation counts once in the overall geometric mean, including those with more than one branch label. At the previously chosen setting, the overall ratio of branch-dependent to pooled probability is 1.59 in cross-validation, with all seven branches improving. It is 1.45 in the discovery holdout, with six branches improving. These results suggest that adapting the prior to a known branch helps describe the forms of held-out physics equations.
 
 Section~\ref{sec:data} describes the formula catalogue and how we assigned branch labels. Section~\ref{sec:decay} revisits the inflationary gap and compares decay rates across branches. Section~\ref{sec:priors} describes the two priors and evaluates them on held-out equations. Section~\ref{sec:discussion} discusses the scope of the results, reuse of the catalogue and implications for symbolic regression in physics. Section~\ref{sec:conclusion} summarises the whole study.
 
@@ -211,9 +211,9 @@ We treat the branch comparisons as descriptive. The bootstrap intervals summaris
 
 \section{Branch-dependent priors for expression structure}\label{sec:priors}
 
-In this section, we explore whether knowing which branch of physics a symbolic regression task belongs to can help us construct a prior that favours the true underlying functional form. We compare a pooled prior, which learns from formulas across all seven branches, with a branch-dependent prior, which gives greater training weight to formulas carrying the relevant branch label. Both priors use the same 510 training expressions.
+In this section, we explore whether knowing which branch of physics a symbolic regression task belongs to can help us construct a prior that favours the true underlying functional form. We compare a pooled prior, which learns from formulas across all seven branches, with a branch-dependent prior, which gives greater training weight to formulas carrying the relevant branch label. Within each fit, both priors use exactly the same training expressions.
 
-We compare the probabilities the priors assign to the expression trees of 182 held-out equations. We retain this test set across all context lengths, training weights and mixture shares.
+We use two evaluation designs. Random six-fold cross-validation tests whether branch labels help describe another equation drawn from the catalogue. The retrospective discovery holdout tests whether they help when training equations have also been screened for physical dependence on the target laws. For each design we report the overall probability ratio across held-out equations and the number of physics branches whose ratio exceeds one.
 
 \subsection{Expression trees and the pooled prior}
 Following Bartlett et al.~\citep{bartlett2023}, we represent each formula as an ordered expression tree and reuse their Katz back-off implementation. We assign separate leaf tokens to symbols and numbers, treating numerical literals and $\pi$ as numbers. For two sibling symbols, the encoding distinguishes a repeated symbol, as in $x+x$, from distinct symbols, as in $x+y$. We fit separate conditional models for right children of binary operators and for the remaining nodes.
@@ -235,8 +235,10 @@ P_{h,b}(g)=(1-\alpha)P_{h,0}(g)+\alpha P^{(w)}_{h,b}(g)
 \end{equation}
 We evaluate training weights $w=2,\ldots,10$ and mixture shares $\alpha=0.1,0.2,\ldots,1$ at every context length. Each pair uses the same training and test assignments. Appendix~\ref{app:prior-ablation} reports the full grid.
 
-\subsection{A fixed train and test split}\label{sec:prior-evaluation}
-We start with 1,090 distinct formulas across seven branches, comprising 933 Feynman formulas, 103 from the astrophysics and cosmology collection, 29 from Wikipedia and 25 additional formulas in fluid and continuum mechanics. We assign a random priority to each formula and select a single test set with approximately one sixth of the formulas from each branch. A formula with two branch labels fills a place in both branch quotas and enters the test set once. Before scoring, we adjusted the initial draw to retain at most one test representative of each identified set of equivalent physical relations while preserving the quotas. This gives 182 distinct targets, of which 30 carry two labels.
+\subsection{Random cross-validation and the retrospective discovery holdout}\label{sec:prior-evaluation}
+We start with 1,090 distinct formulas across seven branches, comprising 933 Feynman formulas, 103 from the astrophysics and cosmology collection, 29 from Wikipedia and 25 additional formulas in fluid and continuum mechanics. For random six-fold cross-validation, we shuffle equations within each combination of branch labels and distribute them among six folds so that each branch's counts differ by at most one across folds. Each equation belongs to a single fold under all its labels. We hold out each fold in turn and train on every equation in the other five. Related physical laws and formulas with matching expression trees can occur in different folds. This gives one prediction per applicable branch label for each of the 1,090 equations.
+
+For the retrospective discovery holdout, we assign a random priority to each formula and select a single test set with approximately one sixth of the formulas from each branch. A formula with two branch labels fills a place in both branch quotas and enters the test set once. Before scoring, we adjusted the initial draw to retain at most one test representative of each identified set of equivalent physical relations while preserving the quotas. This gives 182 distinct targets, of which 30 carry two labels.
 
 Our training rule is motivated by the information that would be available when seeking a law. We exclude formulas that restate a held-out relation or whose documented derivation uses it. For example, Feynman obtains the potential of a moving charge by transforming the Coulomb potential of a stationary charge~\citep[Vol.~II, Sec.~25--5]{feynman}. Because the stationary-charge potential is a test equation, we exclude the resulting moving-charge formula from training. A formula for a different physical quantity can remain eligible when its source establishes an independent basis, even if the two expressions have the same tree. Discovery dates do not enter the selection.
 
@@ -248,7 +250,7 @@ For a fixed context length $h$, training weight $w$ and mixture share $\alpha$, 
 r_{i,h,b}=\frac{P_{h,b}(g_i)}{P_{h,0}(g_i)}
 \label{eq:formula-ratio}
 \end{equation}
-For an equation with two labels, we take the geometric mean of its two ratios. A singly labelled equation contributes its ratio directly. With $N=182$ distinct test equations, the equation-level ratio $r_{i,h}$ and overall ratio $R_h$ are
+For an equation with two labels, we take the geometric mean of its two ratios. A singly labelled equation contributes its ratio directly. Let $N$ be the number of distinct test equations, 1,090 when combining the six held-out folds or 182 for the discovery holdout. The equation-level ratio $r_{i,h}$ and overall ratio $R_h$ are
 \begin{equation}
 r_{i,h}=\left(\prod_{b\in B_i} r_{i,h,b}\right)^{1/|B_i|},
 \qquad
@@ -260,30 +262,23 @@ This gives every held-out equation equal weight. To describe each branch separat
 R_{h,b}=\left(\prod_{i:\, b\in B_i} r_{i,h,b}\right)^{1/n_b}
 \label{eq:variant-branch-ratio}
 \end{equation}
-A ratio above one means that the branch-dependent prior assigns higher probability to the recorded equation forms on average. We also report how many individual equations have $r_{i,h}>1$.
+A ratio above one means that the branch-dependent prior assigns higher probability to the recorded equation forms on average. For each design, we count the branches whose unrounded ratio exceeds one.
 
 \subsection{Results}
-For the primary comparison, we retain the setting chosen in earlier exploratory work. It uses one context slot, tenfold training weight on formulas from the target branch, and a 60\% share of the branch-weighted probability. The overall ratio is 1.453. The branch-dependent prior therefore assigns 45.3\% more probability to the held-out equation forms on a geometric-average basis. Of the 182 equations, 104 receive higher probability, and the median equation-level ratio is 1.131.
+For both evaluations, we use the primary setting chosen in earlier exploratory work. It has one context slot, tenfold training weight on formulas from the target branch, and a 60\% share of the branch-weighted probability. The branch-dependent prior gives the held-out forms about 59\% more probability in cross-validation and 45\% more in the retrospective discovery holdout, on a geometric-average basis across equations. All seven branches improve in cross-validation. Six improve in the discovery holdout, with waves and optics the exception.
 
 \begin{table}[!htbp]\centering\small
-\begin{tabular}{@{}lrrr@{}}\toprule
-Branch & Test equations & Ratio & Equations gaining \\
+\begin{tabular}{@{}lrr@{}}\toprule
+Evaluation & Overall probability ratio & Branches above one \\
 \midrule
-Quantum mechanics & 38 & 1.169 & 20 \\
-Electromagnetism & 73 & 1.125 & 37 \\
-Waves and optics & 28 & 0.829 & 11 \\
-Mechanics & 24 & 1.560 & 14 \\
-Thermodynamics and kinetic theory & 16 & 2.345 & 13 \\
-Fluid and continuum mechanics & 15 & 4.165 & 9 \\
-Astrophysics and cosmology & 18 & 2.930 & 14 \\
-\midrule
-All distinct equations & 182 & 1.453 & 104 \\
+Random six-fold cross-validation & 1.59 & 7/7 \\
+Retrospective discovery holdout & 1.45 & 6/7 \\
 \bottomrule\end{tabular}
-\caption{Held-out probability ratios at the primary setting. An equation with two labels appears in both branch rows and contributes once to the overall result.}
-\label{tab:fixed-prior-results}
+\caption{Branch-dependent versus pooled prior at the common primary setting. The overall ratio gives each held-out equation equal weight.}
+\label{tab:prior-design-results}
 \end{table}
 
-The branch ratio exceeds one in six of the seven branches (Table~\ref{tab:fixed-prior-results}). Waves and optics has a ratio of 0.829. Fluid and continuum mechanics has the largest ratio, 4.165, although only nine of its fifteen targets receive higher probability. Across the full grid, the overall ratio exceeds one in 1,195 of 1,260 settings (94.8\%), and all seven branch ratios exceed one together in 734 settings (58.3\%). The same equations are evaluated at every setting. Appendix~\ref{app:prior-ablation} gives the results for each combination.
+Across the 1,260 combinations of context length, training weight and mixture share, the overall ratio exceeds one in all 1,260 under cross-validation and in 1,195 under the discovery holdout. All seven branches improve together in 1,247 and 734 settings, respectively. These settings reuse the same equations within each design. The discovery holdout changes both the set of targets and the size and composition of the training set, so the difference between the two ratios cannot be attributed solely to the dependency exclusions. Appendix~\ref{app:prior-ablation} reports both designs at every setting.
 
 \section{Discussion}\label{sec:discussion}
 
@@ -291,13 +286,13 @@ The branch ratio exceeds one in six of the seven branches (Table~\ref{tab:fixed-
 \item \textbf{Motivation from operator use.} Explain how the differences between fitted decay rates motivated the branch-dependent prior. Whether all branches could share a common decay rate remains open because we did not formally test that hypothesis.
 \item \textbf{Reuse of the public catalogue.} Describe how researchers can trace expressions to their sources, assemble collections for their own analyses and train priors for new symbolic regression tasks. Discuss how adding equations from other fields of science could extend these uses beyond physics.
 \item \textbf{Extending the catalogue.} Explain the current focus on a single quantity expressed in terms of others. Outline the ongoing work needed to represent equations with general expressions on both sides, derivatives and integrals, tensor and matrix equations, and quantum bra--ket notation.
-\item \textbf{Application to dark matter haloes.} Discuss how a prior tailored to astrophysics, cosmology or particle physics could help researchers rank candidate halo density profiles in exhaustive symbolic regression (ESR). If the roughly 45\% gain in prior probability observed on held-out forms transfers, highly ranked profiles could suggest physical mechanisms from which to derive them.
+\item \textbf{Application to dark matter haloes.} Discuss how a prior tailored to astrophysics, cosmology or particle physics could help researchers rank candidate halo density profiles in exhaustive symbolic regression (ESR). If the gain in prior probability observed in the discovery holdout transfers, highly ranked profiles could suggest physical mechanisms from which to derive them.
 \item \textbf{An empirical test on a solved problem.} Choose a task with an established equation, such as the dependence of a pendulum's small-amplitude period on its length. Hold that relation and its variants out of prior training. Fit the ESR candidates to the same measurements once, then compare the rank of the established form under the pooled and branch-dependent priors. This comparison remains future work.
 \end{enumerate}
 
 \section{Conclusion}\label{sec:conclusion}
 
-Using log least squares, we recover the lower decay rate of inflationary potentials and find that the gap persists under the tested changes to constant conventions. The $f(R)$ comparison leaves the cause of the gap open, and the fitted decay rates suggest variation across seven physics branches. On the fixed set of 182 held-out equations, the branch-dependent prior assigned 45.3\% more probability to the recorded functional form on a geometric-average basis, giving each equation equal weight. At that setting, six of seven branches improved. The overall ratio exceeded one in 94.8\% of the settings across all fourteen Katz context lengths. These results support using branch labels to inform priors over equation structure.
+Using log least squares, we recover the lower decay rate of inflationary potentials and find that the gap persists under the tested changes to constant conventions. The $f(R)$ comparison leaves the cause of the gap open, and the fitted decay rates suggest variation across seven physics branches. At the common primary setting, the branch-dependent prior assigned 1.59 times as much probability as the pooled prior to the recorded equation forms in random six-fold cross-validation and 1.45 times as much in the retrospective discovery holdout, on a geometric-average basis. The branch ratios exceeded one in all seven branches in cross-validation and in six branches in the discovery holdout. These results support using branch labels to inform priors over equation structure.
 
 \bibliographystyle{unsrtnat}
 \begingroup
@@ -512,9 +507,9 @@ The history contains the nearest ancestor operators and, for a right child, the 
 
 \section{Training weight and mixture share}\label{app:prior-ablation}
 
-For each context length, we fit the pooled prior and refit the branch-weighted prior for each integer training weight $w$ from 2 to 10. We use mixture shares $\alpha=0.1,0.2,\ldots,1$ to combine their probabilities for the complete expression tree. All settings use the same 510 training and 182 test equations.
+For each context length, we fit the pooled prior and refit the branch-weighted prior for each integer training weight $w$ from 2 to 10. We use mixture shares $\alpha=0.1,0.2,\ldots,1$ to combine their probabilities for the complete expression tree. We retain the same six folds throughout cross-validation and the same 510 training and 182 test equations throughout the discovery evaluation.
 
-Tables~\ref{tab:katz-grid-h1}--\ref{tab:katz-grid-h14} give the 90 combinations for each context length. Each cell contains the overall geometric-mean ratio with equal weight per test equation, followed in parentheses by the number of branches with a ratio greater than one. We compute the counts before rounding the ratios.
+Tables~\ref{tab:katz-grid-h1}--\ref{tab:katz-grid-h14} give the 90 combinations for each context length. Each weight and share has two entries. CV uses all 1,090 out-of-fold predictions, and Holdout uses the 182 retrospective discovery targets. Each entry gives the overall geometric-mean probability ratio, with equal weight per test equation, and the number of branches with a ratio above one in parentheses. We round ratios to two decimal places after counting the improving branches.
 
 % Keep the grid tables together at the top of float pages.
 \makeatletter
