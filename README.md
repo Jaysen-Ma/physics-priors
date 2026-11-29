@@ -21,7 +21,7 @@ We estimate exponential decay rates and nominal 95% bootstrap intervals for the 
 
 Variation in operator use motivates asking whether adapting a symbolic regression prior to a specific branch gives more probability to the functional forms of equations from that branch. We use Codex to assign labels from each Feynman expression and its source context. Of the 1,016 expressions, 967 have a label in at least one of the six Feynman branches and 179 have multiple labels. [Branch labels](data/catalog/feynman_branches.json)
 
-An earlier Feynman-only analysis used grouped six-fold cross-validation on 943 formulas to compare a pooled prior with priors that use branch information. The branch-dependent prior trained with multiple labels assigns 1.34 times as much probability as the pooled prior on a geometric-average basis. These results measure how well the priors describe held-out expressions. [Saved results](results/prior_scoring/summary.json)
+We compare a pooled Katz prior with a branch-dependent prior trained on the same equations. At the common primary setting, the branch-dependent prior assigns **1.59 times** as much probability to held-out equation forms in random six-fold cross-validation, on a geometric-average basis, with gains in **7 of 7** branches. On a retrospective holdout of 182 equations, with training formulas screened for physical dependencies on the targets, the ratio is **1.45**, with gains in **6 of 7** branches. [Full comparison across context lengths, training weights and mixture shares](results/prior_scoring/design_comparison/comparison_grid.csv)
 
 ![Fitted exponential decay rates for seven Feynman branches and five comparison collections, with individual bootstrap intervals](writeup/figures/beta_by_branch.png)
 

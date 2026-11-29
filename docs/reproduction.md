@@ -94,17 +94,27 @@ The command uses 100 Feynman benchmark expressions, the 41 released Wikipedia ex
 
 Each run writes a summary and a posterior density grid for each collection to `results/sbi/run/`. Use `--collection` to select one or more collections and `--output` to choose a new directory. Changing `--beta-min` or `--beta-max` changes the prior and regenerates the training simulations. The resulting posterior intervals describe uncertainty under the simulator and the chosen prior.
 
-## Reproduce the fixed-holdout prior comparison
+## Compare the random six folds with the retrospective discovery holdout
 
-The [study split](../data/catalog/prior_split.json) identifies the 510 training and 182 test equations, the 359 documented exclusions and the 39 cases withheld while their physical dependencies remain unresolved. Each exclusion links to its affected test equations. The [formula roster](../data/priors/seven_branch_folds.json) supplies the expression trees and branch labels through its `rows` field. The fixed-holdout study takes its assignments from the study split.
+Both evaluations use the same roster of 1,090 equations, the same branch labels and the same Katz scorer. In random six-fold cross-validation, each equation appears in one test fold across all its labels. Each fit uses every equation in the other five folds. In the retrospective holdout, a review of physical dependencies leaves 510 training equations and 182 test equations. The public catalogue’s training, test and exclusion tags refer to this second design. [Formula roster](../data/priors/seven_branch_folds.json) · [Random folds](../data/priors/random_sixfold.json) · [Discovery assignments and exclusion reasons](../data/catalog/prior_split.json)
 
-The [saved Katz scores](../results/prior_scoring/fixed_holdout/scores.csv.gz) give pooled and branch-weighted whole-tree log probabilities for each of the 212 test equation–label pairs at fourteen history lengths. One pooled fit counts each training equation once. Each branch fit counts training equations carrying that label a total of $w$ times and every other training equation once. The scorer combines the two probabilities with mixture share $\alpha$. To regenerate the results and the fourteen tables in Appendix D from the saved fits, run
+To regenerate the paired grid and the fourteen tables in Appendix D from the saved whole-tree log probabilities, run
 
 ```bash
-OPENBLAS_NUM_THREADS=1 .venv/bin/python -m physics_priors.analysis.discovery_holdout
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m physics_priors.analysis.prior_design_comparison
 ```
 
-The command writes `summary.json`, `grid.csv` and `prior_grid_tables.tex` to `.scratch/discovery-holdout-tables/`. At the primary setting (one history slot, tenfold training weight, 60% mixture share), the geometric mean across 182 equations is 1.453. For an equation with multiple labels, its contribution is the mean of its label-specific log ratios before averaging across equations. The [tables in the write-up](../writeup/generated/prior_grid_tables.tex) use the equation-weighted ratio and the number of branches above one for each setting.
+The command verifies the archived scores and assignments and writes `comparison_grid.csv`, `summary.json` and `prior_grid_tables.tex` under `.scratch/prior-design-comparison/`. At each of 90 weight–share combinations per context length, the CSV gives the equation-weighted ratio and number of improving branches for each design. The tables round ratios to two decimal places. For an equation with multiple labels, its contribution to the overall result is the mean of its label-specific log ratios. [Full-precision grid](../results/prior_scoring/design_comparison/comparison_grid.csv) · [Appendix tables](../writeup/generated/prior_grid_tables.tex)
+
+To refit the random baseline from the frozen split, run
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m physics_priors.analysis.random_sixfold fit --workers 4
+```
+
+The default output is `.scratch/random-sixfold/`. Rerunning the command verifies completed context-length checkpoints and resumes outstanding fits. The final `scores.csv.gz` contains one row per held-out equation, label and context length. The receipt records the score archive and protocol hashes. [Random six-fold scores](../results/prior_scoring/random_sixfold/scores.csv.gz) · [Fit protocol and software versions](../results/prior_scoring/random_sixfold/protocol.json) · [Fixed-holdout scores](../results/prior_scoring/fixed_holdout/scores.csv.gz)
+
+To inspect the fixed holdout separately, run `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m physics_priors.analysis.discovery_holdout`. This writes the seven individual branch ratios for each setting in `.scratch/discovery-holdout-tables/grid.csv`.
 
 ### Earlier six-fold comparison
 

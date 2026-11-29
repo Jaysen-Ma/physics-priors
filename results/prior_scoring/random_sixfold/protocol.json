@@ -1,0 +1,70 @@
+{
+  "split_sha256": "ad1a8c5b7a46a6eb039836da806e75b6b8351795bf60c9c0acfadde8ee575555",
+  "roster_sha256": "986e3b75ff21f995f65f50998bba3144824d8f366ce7e42d9e5da1e8a33f8bba",
+  "prefix_sha256": "f374647c4f6699ac474226461e5fa058410fc1a383cdadf02707cbf413a2bcb5",
+  "code": {
+    "src/physics_priors/analysis/random_sixfold.py": "5a0fbb08615898f6cd74f5201bb3ebae06f20049976d14b52a404ab438244b43",
+    "src/physics_priors/analysis/seven_branch_comparison.py": "961322468cfe0be7076a89559d29b637a32fbccb370ef070e0df88aadb48ec9a",
+    "src/physics_priors/priors/encoding.py": "6a7bbd6f857f102029768fd962d4519a2abb1766118c0cc8ee934941b2f27258",
+    "src/physics_priors/priors/model.py": "81f7c4995f87de911a4de7fd237d7284d80f780a98193251cd3fab4fde9d7774",
+    "src/physics_priors/priors/_katz/back_off.py": "49ae915e5e04f7a1219dab2ba89624f53a725dd9037924d0c1e5a0b5ddc9223b",
+    "src/physics_priors/priors/_katz/good_turing.py": "ed1986afdbe5f0dc893a7fed28490fe29b168607fb2251c737f7b90e27d3ad1d",
+    "src/physics_priors/priors/history_katz.py": "8d287f339929c5392bd6694b508c907e479698365d65720ee7fb015ecfc52a78"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1"
+  },
+  "histories": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "numeric_leaves": true,
+  "depth_token": false,
+  "training_weights": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "mixture_shares": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "primary": {
+    "history": 1,
+    "weight": 10,
+    "share": 0.6
+  },
+  "training": "exact complement of test IDs",
+  "weighting": "equal equations; mean log ratio across labels within equation",
+  "count": "branches with unrounded mean log ratio greater than zero",
+  "discovery_scores_sha256": "dd7cdda340964d39486c584e5674b2619f24ec7adfa443bb528e241b91ed9714"
+}

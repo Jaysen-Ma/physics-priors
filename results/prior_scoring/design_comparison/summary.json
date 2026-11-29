@@ -1,0 +1,20 @@
+{
+  "settings": 1260,
+  "primary": {
+    "history": 1,
+    "weight": 10,
+    "share": 0.6,
+    "cv_ratio": 1.5879730321649237,
+    "cv_branches": 7,
+    "discovery_ratio": 1.4529877041710717,
+    "discovery_branches": 6
+  },
+  "cv": {
+    "overall_above_one": 1260,
+    "all_branches_above_one": 1247
+  },
+  "discovery": {
+    "overall_above_one": 1195,
+    "all_branches_above_one": 734
+  }
+}
