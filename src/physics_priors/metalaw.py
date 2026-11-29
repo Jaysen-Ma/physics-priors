@@ -121,7 +121,7 @@ def count_operators(expr: str, variables: set[str] | None = None) -> Counter:
 
 
 def expression_tree(expr: str, constants: set[str] | None = None) -> dict:
-    """Same nodes as `count_operators`, nested for the HTML ledger.
+    """Same nodes as `count_operators`, nested for the HTML catalogue.
 
     Each node is `{label, arity, kind, children}`. `kind` is `op` for
     operators, else `variable` / `number` / `constant`. Mathematical `pi`

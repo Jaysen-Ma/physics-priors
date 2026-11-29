@@ -11,16 +11,16 @@ python3.12 -m venv .venv
 .venv/bin/python -m pip check
 ```
 
-The installed commands use the catalogues in this checkout. The data, ledger files and saved results stay in the repository.
+The installed commands use the catalogues in this checkout. Formula records and saved results stay in the repository.
 The [data guide](../data/README.md) describes the catalogue files, record format and correction log.
 
-## View the formula ledger locally
+## View the formula catalogue locally
 
 ```bash
 .venv/bin/physics-priors-catalog --serve --port 8766
 ```
 
-Then open [the local formula ledger](http://127.0.0.1:8766/).
+Then open [the local formula catalogue](http://127.0.0.1:8766/).
 
 ## Build the catalogs
 
@@ -106,7 +106,7 @@ To reproduce the [weight and mixture ablation](../results/prior_scoring/expanded
 OPENBLAS_NUM_THREADS=1 .venv/bin/physics-priors-compare
 ```
 
-The [expression-level labels](../data/catalog/feynman_branches.json) cover all 1,016 benchmark and lecture expressions. The main comparison uses all applicable Codex labels for a fixed evaluation subset of 943 expressions. As a sensitivity check, the scorer also repeats the comparison using only the primary Codex label for each formula in that subset. The [frozen fold plan](../data/priors/feynman_multilabel_folds.json) gives six outer folds and three inner folds for each outer training set. Related formulas and all labels of each formula stay together. Before each fit, the scorer removes training expressions with the same model encoding as an expression in the corresponding evaluation set.
+The [frozen expression-level labels for this analysis](../data/priors/feynman_multilabel_labels.json) cover all 1,016 benchmark and lecture expressions. The main comparison uses all applicable Codex labels for a fixed evaluation subset of 943 expressions. As a sensitivity check, the scorer also repeats the comparison using only the primary Codex label for each formula in that subset. The [frozen fold plan](../data/priors/feynman_multilabel_folds.json) gives six outer folds and three inner folds for each outer training set. Related formulas and all labels of each formula stay together. Before each fit, the scorer removes training expressions with the same model encoding as an expression in the corresponding evaluation set.
 
 The pooled prior uses each training formula once. Each branch adjustment uses the subset carrying its label, with a fixed 25% geometric mixture. The scorer averages the log probability ratios across applicable branches within each formula. It then averages those formula-level log ratios and exponentiates the overall mean. It also reports the alternative that averages the branch probabilities before taking the log.
 

@@ -21,10 +21,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 3,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 3,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -62,8 +58,7 @@
           }
         ]
       },
-      "latex": "R^{n}",
-      "csv_disagreements": {}
+      "latex": "R^{n}"
     },
     {
       "corpus": "fr",
@@ -76,10 +71,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -183,8 +174,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{\\mu^{\\left(2 \\left(n + 1\\right)\\right)}}{R^{n}}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{\\mu^{\\left(2 \\left(n + 1\\right)\\right)}}{R^{n}}"
     },
     {
       "corpus": "fr",
@@ -197,10 +187,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 6,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 6,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -258,8 +244,7 @@
           }
         ]
       },
-      "latex": "R + \\alpha R^{2}",
-      "csv_disagreements": {}
+      "latex": "R + \\alpha R^{2}"
     },
     {
       "corpus": "fr",
@@ -272,10 +257,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 11,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -367,8 +348,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{\\mu^{4}}{R} + a R^{2}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{\\mu^{4}}{R} + a R^{2}"
     },
     {
       "corpus": "fr",
@@ -381,10 +361,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 15,
-      "original_n_variables": 6,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 15,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -502,8 +478,7 @@
           }
         ]
       },
-      "latex": "R - \\left(1 - n\\right) \\mu^{2} \\left(\\frac{R}{\\mu^{2}}\\right)^{n}",
-      "csv_disagreements": {}
+      "latex": "R - \\left(1 - n\\right) \\mu^{2} \\left(\\frac{R}{\\mu^{2}}\\right)^{n}"
     },
     {
       "corpus": "fr",
@@ -516,10 +491,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 15,
-      "original_n_variables": 7,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 15,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -639,8 +610,7 @@
           }
         ]
       },
-      "latex": "R + \\alpha \\log\\left(\\frac{R}{\\mu^{2}}\\right) + \\beta R^{m}",
-      "csv_disagreements": {}
+      "latex": "R + \\alpha \\log\\left(\\frac{R}{\\mu^{2}}\\right) + \\beta R^{m}"
     },
     {
       "corpus": "fr",
@@ -653,10 +623,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 4,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 4,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -701,8 +667,7 @@
           }
         ]
       },
-      "latex": "e^{\\lambda R}",
-      "csv_disagreements": {}
+      "latex": "e^{\\lambda R}"
     },
     {
       "corpus": "fr",
@@ -715,10 +680,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 12,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 12,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -817,8 +778,7 @@
           }
         ]
       },
-      "latex": "R - \\mu^{2} \\sin\\left(\\frac{\\mu^{2}}{R - \\lambda}\\right)",
-      "csv_disagreements": {}
+      "latex": "R - \\mu^{2} \\sin\\left(\\frac{\\mu^{2}}{R - \\lambda}\\right)"
     },
     {
       "corpus": "fr",
@@ -831,10 +791,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 18,
-      "original_n_variables": 9,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 18,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -975,8 +931,7 @@
           }
         ]
       },
-      "latex": "R - a \\left(R - \\Lambda_{1}\\right)^{-m} + b \\left(R - \\Lambda_{2}\\right)^{n}",
-      "csv_disagreements": {}
+      "latex": "R - a \\left(R - \\Lambda_{1}\\right)^{-m} + b \\left(R - \\Lambda_{2}\\right)^{n}"
     },
     {
       "corpus": "fr",
@@ -989,10 +944,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 18,
-      "original_n_variables": 6,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 18,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1131,8 +1082,7 @@
           }
         ]
       },
-      "latex": "R + \\lambda R_{0} \\left(\\left(1 + \\frac{R^{2}}{R_{0}^{2}}\\right)^{-n} - 1\\right)",
-      "csv_disagreements": {}
+      "latex": "R + \\lambda R_{0} \\left(\\left(1 + \\frac{R^{2}}{R_{0}^{2}}\\right)^{-n} - 1\\right)"
     },
     {
       "corpus": "fr",
@@ -1145,10 +1095,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 21,
-      "original_n_variables": 10,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 21,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1306,8 +1252,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{c_{1} R_{\\text{HS}} \\left(\\frac{R}{R_{\\text{HS}}}\\right)^{p}}{c_{2} \\left(\\frac{R}{R_{\\text{HS}}}\\right)^{p} + 1}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{c_{1} R_{\\text{HS}} \\left(\\frac{R}{R_{\\text{HS}}}\\right)^{p}}{c_{2} \\left(\\frac{R}{R_{\\text{HS}}}\\right)^{p} + 1}"
     },
     {
       "corpus": "fr",
@@ -1320,10 +1265,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 10,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 10,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1408,8 +1349,7 @@
           }
         ]
       },
-      "latex": "R - \\mu R_{c} \\tanh\\left(\\frac{R}{R_{c}}\\right)",
-      "csv_disagreements": {}
+      "latex": "R - \\mu R_{c} \\tanh\\left(\\frac{R}{R_{c}}\\right)"
     },
     {
       "corpus": "fr",
@@ -1422,10 +1362,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1530,8 +1466,7 @@
           }
         ]
       },
-      "latex": "R - \\beta R_{E} \\left(1 - e^{\\frac{-R}{R_{E}}}\\right)",
-      "csv_disagreements": {}
+      "latex": "R - \\beta R_{E} \\left(1 - e^{\\frac{-R}{R_{E}}}\\right)"
     },
     {
       "corpus": "fr",
@@ -1544,10 +1479,6 @@
       "n_numbers": 3,
       "n_constants": 0,
       "complexity": 23,
-      "original_n_variables": 7,
-      "original_n_numbers": 3,
-      "original_n_constants": 0,
-      "original_complexity": 23,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1718,8 +1649,7 @@
           }
         ]
       },
-      "latex": "\\frac{R}{2} + \\frac{1}{2 a} \\log\\left(\\cosh\\left(a R\\right) - \\tanh\\left(b\\right) \\sinh\\left(a R\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "\\frac{R}{2} + \\frac{1}{2 a} \\log\\left(\\cosh\\left(a R\\right) - \\tanh\\left(b\\right) \\sinh\\left(a R\\right)\\right)"
     },
     {
       "corpus": "fr",
@@ -1732,10 +1662,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 12,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 12,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -1833,8 +1759,7 @@
           }
         ]
       },
-      "latex": "R - \\alpha R_{\\text{ast}} \\log\\left(1 + \\frac{R}{R_{\\text{ast}}}\\right)",
-      "csv_disagreements": {}
+      "latex": "R - \\alpha R_{\\text{ast}} \\log\\left(1 + \\frac{R}{R_{\\text{ast}}}\\right)"
     },
     {
       "corpus": "fr",
@@ -1847,10 +1772,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 23,
-      "original_n_variables": 10,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 23,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2021,8 +1942,7 @@
           }
         ]
       },
-      "latex": "R + \\frac{\\alpha R^{\\left(2 n\\right)} - \\beta R^{n}}{1 + \\gamma R^{n}}",
-      "csv_disagreements": {}
+      "latex": "R + \\frac{\\alpha R^{\\left(2 n\\right)} - \\beta R^{n}}{1 + \\gamma R^{n}}"
     },
     {
       "corpus": "fr",
@@ -2035,10 +1955,6 @@
       "n_numbers": 4,
       "n_constants": 0,
       "complexity": 37,
-      "original_n_variables": 13,
-      "original_n_numbers": 4,
-      "original_n_constants": 0,
-      "original_complexity": 37,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2304,8 +2220,7 @@
           }
         ]
       },
-      "latex": "R - \\alpha_{0} \\left(\\tanh\\left(\\frac{b_{0} \\left(R - R_{0}\\right)}{2}\\right) + \\tanh\\left(\\frac{b_{0} R_{0}}{2}\\right)\\right) - alphaI \\left(\\tanh\\left(\\frac{bI \\left(R - RI\\right)}{2}\\right) + \\tanh\\left(\\frac{bI RI}{2}\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "R - \\alpha_{0} \\left(\\tanh\\left(\\frac{b_{0} \\left(R - R_{0}\\right)}{2}\\right) + \\tanh\\left(\\frac{b_{0} R_{0}}{2}\\right)\\right) - alphaI \\left(\\tanh\\left(\\frac{bI \\left(R - RI\\right)}{2}\\right) + \\tanh\\left(\\frac{bI RI}{2}\\right)\\right)"
     },
     {
       "corpus": "fr",
@@ -2318,10 +2233,6 @@
       "n_numbers": 8,
       "n_constants": 0,
       "complexity": 41,
-      "original_n_variables": 13,
-      "original_n_numbers": 8,
-      "original_n_constants": 0,
-      "original_complexity": 41,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2609,8 +2520,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{\\left(R - R_{0}\\right)^{\\left(2 k + 1\\right)} + R_{0}^{\\left(2 k + 1\\right)}}{f_{0} + f_{1} \\left(\\left(R - R_{0}\\right)^{\\left(2 k + 1\\right)} + R_{0}^{\\left(2 k + 1\\right)}\\right)}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{\\left(R - R_{0}\\right)^{\\left(2 k + 1\\right)} + R_{0}^{\\left(2 k + 1\\right)}}{f_{0} + f_{1} \\left(\\left(R - R_{0}\\right)^{\\left(2 k + 1\\right)} + R_{0}^{\\left(2 k + 1\\right)}\\right)}"
     },
     {
       "corpus": "fr",
@@ -2623,10 +2533,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 10,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 10,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2711,8 +2617,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{b}{\\beta} \\operatorname{atan}\\left(\\beta R\\right)",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{b}{\\beta} \\operatorname{atan}\\left(\\beta R\\right)"
     },
     {
       "corpus": "fr",
@@ -2725,10 +2630,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -2839,8 +2740,7 @@
           }
         ]
       },
-      "latex": "\\frac{1}{\\beta} \\operatorname{atan}\\left(\\beta R - \\beta^{2} R^{2}\\right)",
-      "csv_disagreements": {}
+      "latex": "\\frac{1}{\\beta} \\operatorname{atan}\\left(\\beta R - \\beta^{2} R^{2}\\right)"
     },
     {
       "corpus": "fr",
@@ -2853,10 +2753,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -2967,8 +2863,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b \\sqrt{\\frac{\\lambda}{R}}}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b \\sqrt{\\frac{\\lambda}{R}}}"
     },
     {
       "corpus": "fr",
@@ -2981,10 +2876,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -3088,8 +2979,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b \\frac{\\lambda}{R}}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b \\frac{\\lambda}{R}}"
     },
     {
       "corpus": "fr",
@@ -3102,10 +2992,6 @@
       "n_numbers": 4,
       "n_constants": 0,
       "complexity": 17,
-      "original_n_variables": 5,
-      "original_n_numbers": 4,
-      "original_n_constants": 0,
-      "original_complexity": 17,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -3235,8 +3121,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b \\left(\\frac{\\lambda}{R}\\right)^{\\frac{3}{2}}}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b \\left(\\frac{\\lambda}{R}\\right)^{\\frac{3}{2}}}"
     },
     {
       "corpus": "fr",
@@ -3249,10 +3134,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -3363,8 +3244,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b \\operatorname{atanh}\\left(\\frac{\\lambda}{R}\\right)}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b \\operatorname{atanh}\\left(\\frac{\\lambda}{R}\\right)}"
     },
     {
       "corpus": "fr",
@@ -3377,10 +3257,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -3491,8 +3367,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b \\sin\\left(\\frac{\\lambda}{R}\\right)}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b \\sin\\left(\\frac{\\lambda}{R}\\right)}"
     },
     {
       "corpus": "fr",
@@ -3505,10 +3380,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -3619,8 +3490,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b \\sinh\\left(\\frac{\\lambda}{R}\\right)}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b \\sinh\\left(\\frac{\\lambda}{R}\\right)}"
     },
     {
       "corpus": "fr",
@@ -3633,10 +3503,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -3747,8 +3613,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b e^{\\frac{\\lambda}{R}}}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b e^{\\frac{\\lambda}{R}}}"
     },
     {
       "corpus": "fr",
@@ -3761,10 +3626,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -3875,8 +3736,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b \\tanh\\left(\\frac{\\lambda}{R}\\right)}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b \\tanh\\left(\\frac{\\lambda}{R}\\right)}"
     },
     {
       "corpus": "fr",
@@ -3889,10 +3749,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -4003,8 +3859,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b \\operatorname{asin}\\left(\\frac{\\lambda}{R}\\right)}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b \\operatorname{asin}\\left(\\frac{\\lambda}{R}\\right)}"
     },
     {
       "corpus": "fr",
@@ -4017,10 +3872,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -4131,8 +3982,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b \\log\\left(\\frac{\\lambda}{R}\\right)}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b \\log\\left(\\frac{\\lambda}{R}\\right)}"
     },
     {
       "corpus": "fr",
@@ -4145,10 +3995,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -4259,8 +4105,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b \\tan\\left(\\frac{\\lambda}{R}\\right)}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b \\tan\\left(\\frac{\\lambda}{R}\\right)}"
     },
     {
       "corpus": "fr",
@@ -4273,10 +4118,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -4387,8 +4228,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b \\operatorname{atan}\\left(\\frac{\\lambda}{R}\\right)}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b \\operatorname{atan}\\left(\\frac{\\lambda}{R}\\right)}"
     },
     {
       "corpus": "fr",
@@ -4401,10 +4241,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -4515,8 +4351,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b \\operatorname{erf}\\left(\\frac{\\lambda}{R}\\right)}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b \\operatorname{erf}\\left(\\frac{\\lambda}{R}\\right)}"
     },
     {
       "corpus": "fr",
@@ -4529,10 +4364,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -4643,8 +4474,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b \\operatorname{asinh}\\left(\\frac{\\lambda}{R}\\right)}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b \\operatorname{asinh}\\left(\\frac{\\lambda}{R}\\right)}"
     },
     {
       "corpus": "fr",
@@ -4657,10 +4487,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 22,
-      "original_n_variables": 9,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 22,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -4824,8 +4650,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b \\left(b \\frac{\\lambda}{R} + c \\left(\\frac{\\lambda}{R}\\right)^{2}\\right)}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b \\left(b \\frac{\\lambda}{R} + c \\left(\\frac{\\lambda}{R}\\right)^{2}\\right)}"
     },
     {
       "corpus": "fr",
@@ -4838,10 +4663,6 @@
       "n_numbers": 3,
       "n_constants": 0,
       "complexity": 37,
-      "original_n_variables": 15,
-      "original_n_numbers": 3,
-      "original_n_constants": 0,
-      "original_complexity": 37,
       "status": "extension",
       "family": "fr.perez_romero_nesseris_eq24",
       "family_role": "template_variant",
@@ -5105,8 +4926,7 @@
           }
         ]
       },
-      "latex": "R - \\frac{2 \\lambda}{1 + b \\frac{b \\frac{\\lambda}{R} + c \\left(\\frac{\\lambda}{R}\\right)^{2}}{1 + p \\frac{\\lambda}{R} + n \\left(\\frac{\\lambda}{R}\\right)^{2}}}",
-      "csv_disagreements": {}
+      "latex": "R - \\frac{2 \\lambda}{1 + b \\frac{b \\frac{\\lambda}{R} + c \\left(\\frac{\\lambda}{R}\\right)^{2}}{1 + p \\frac{\\lambda}{R} + n \\left(\\frac{\\lambda}{R}\\right)^{2}}}"
     },
     {
       "corpus": "fr",
@@ -5119,10 +4939,6 @@
       "n_numbers": 24,
       "n_constants": 0,
       "complexity": 74,
-      "original_n_variables": 10,
-      "original_n_numbers": 24,
-      "original_n_constants": 0,
-      "original_complexity": 74,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -5627,8 +5443,7 @@
           }
         ]
       },
-      "latex": "R - 2 \\lambda + b H_{0}^{2} \\left(\\frac{\\lambda}{R - 3 \\lambda}\\right)^{\\left(\\frac{1}{12} \\left(-7 + \\sqrt{73}\\right)\\right)} \\operatorname{hyp2f1}\\left(\\frac{1}{12} \\left(-7 + \\sqrt{73}\\right), \\frac{3}{2} + \\frac{1}{12} \\left(-7 + \\sqrt{73}\\right), \\frac{13}{6} + 2 \\frac{1}{12} \\left(-7 + \\sqrt{73}\\right), \\frac{\\lambda}{R - 3 \\lambda}\\right)",
-      "csv_disagreements": {}
+      "latex": "R - 2 \\lambda + b H_{0}^{2} \\left(\\frac{\\lambda}{R - 3 \\lambda}\\right)^{\\left(\\frac{1}{12} \\left(-7 + \\sqrt{73}\\right)\\right)} \\operatorname{hyp2f1}\\left(\\frac{1}{12} \\left(-7 + \\sqrt{73}\\right), \\frac{3}{2} + \\frac{1}{12} \\left(-7 + \\sqrt{73}\\right), \\frac{13}{6} + 2 \\frac{1}{12} \\left(-7 + \\sqrt{73}\\right), \\frac{\\lambda}{R - 3 \\lambda}\\right)"
     }
   ]
 }

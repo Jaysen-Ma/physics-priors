@@ -25,10 +25,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 11,
-      "original_n_variables": 1,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 11,
       "status": "original",
       "family": "I.6.20",
       "family_role": "special_case",
@@ -41,6 +37,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -114,8 +112,7 @@
           }
         ]
       },
-      "latex": "\\frac{e^{\\frac{-\\theta^{2}}{2}}}{\\sqrt{2 \\pi}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{e^{\\frac{-\\theta^{2}}{2}}}{\\sqrt{2 \\pi}}"
     },
     {
       "corpus": "feynman",
@@ -128,10 +125,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 15,
-      "original_n_variables": 3,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 15,
       "status": "original",
       "family": "I.6.20",
       "family_role": "centred",
@@ -144,6 +137,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -243,8 +238,7 @@
           }
         ]
       },
-      "latex": "\\frac{e^{\\frac{-\\left(\\frac{\\theta}{\\sigma}\\right)^{2}}{2}}}{\\sqrt{2 \\pi} \\sigma}",
-      "csv_disagreements": {}
+      "latex": "\\frac{e^{\\frac{-\\left(\\frac{\\theta}{\\sigma}\\right)^{2}}{2}}}{\\sqrt{2 \\pi} \\sigma}"
     },
     {
       "corpus": "feynman",
@@ -257,10 +251,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 17,
-      "original_n_variables": 4,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 17,
       "status": "original",
       "family": "I.6.20",
       "family_role": "generalization",
@@ -273,6 +263,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -385,8 +377,7 @@
           }
         ]
       },
-      "latex": "\\frac{e^{\\frac{-\\left(\\frac{\\theta - \\theta_{1}}{\\sigma}\\right)^{2}}{2}}}{\\sqrt{2 \\pi} \\sigma}",
-      "csv_disagreements": {}
+      "latex": "\\frac{e^{\\frac{-\\left(\\frac{\\theta - \\theta_{1}}{\\sigma}\\right)^{2}}{2}}}{\\sqrt{2 \\pi} \\sigma}"
     },
     {
       "corpus": "feynman",
@@ -399,10 +390,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 10,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 10,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -415,6 +402,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "sqrt",
         "arity": "unary",
@@ -481,8 +470,7 @@
           }
         ]
       },
-      "latex": "\\sqrt{\\left(x_{2} - x_{1}\\right)^{2} + \\left(y_{2} - y_{1}\\right)^{2}}",
-      "csv_disagreements": {}
+      "latex": "\\sqrt{\\left(x_{2} - x_{1}\\right)^{2} + \\left(y_{2} - y_{1}\\right)^{2}}"
     },
     {
       "corpus": "feynman",
@@ -495,10 +483,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 20,
-      "original_n_variables": 8,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 20,
       "status": "original",
       "family": "I.9.18",
       "family_role": "expanded",
@@ -513,6 +497,8 @@
         "G"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -644,8 +630,7 @@
           }
         ]
       },
-      "latex": "\\frac{G m_{1} m_{2}}{\\left(x_{2} - x_{1}\\right)^{2} + \\left(y_{2} - y_{1}\\right)^{2} + \\left(z_{2} - z_{1}\\right)^{2}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{G m_{1} m_{2}}{\\left(x_{2} - x_{1}\\right)^{2} + \\left(y_{2} - y_{1}\\right)^{2} + \\left(z_{2} - z_{1}\\right)^{2}}"
     },
     {
       "corpus": "feynman",
@@ -658,10 +643,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 10,
-      "original_n_variables": 2,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 10,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -670,12 +651,14 @@
       "source_kind": "html",
       "source_url": "https://www.feynmanlectures.caltech.edu/I_10.html",
       "source_locator": "(10.7)",
-      "notes": "Relativistic mass factor. c is the speed of light, not a variable. CSV already has 1 constant / 2 variables (m_0, v); the tree now colours c as constant.",
+      "notes": "Relativistic mass factor. The symbol c denotes the speed of light.",
       "name": "",
       "constant_names": [
         "c"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -743,7 +726,6 @@
         ]
       },
       "latex": "\\frac{m_{0}}{\\sqrt{1 - \\frac{v^{2}}{c^{2}}}}",
-      "csv_disagreements": {},
       "c1": {
         "formula": "m_0/sqrt(1-v**2)",
         "latex": "\\frac{m_{0}}{\\sqrt{1 - v^{2}}}",
@@ -811,10 +793,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 6,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 11,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -827,6 +805,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -898,8 +878,7 @@
           }
         ]
       },
-      "latex": "x_{1} y_{1} + x_{2} y_{2} + x_{3} y_{3}",
-      "csv_disagreements": {}
+      "latex": "x_{1} y_{1} + x_{2} y_{2} + x_{3} y_{3}"
     },
     {
       "corpus": "feynman",
@@ -912,10 +891,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 3,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 3,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -928,6 +903,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -947,8 +924,7 @@
           }
         ]
       },
-      "latex": "\\mu Nn",
-      "csv_disagreements": {}
+      "latex": "\\mu Nn"
     },
     {
       "corpus": "feynman",
@@ -961,10 +937,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 14,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 14,
       "status": "original",
       "family": "I.12.2",
       "family_role": "vector",
@@ -973,12 +945,14 @@
       "source_kind": "html",
       "source_url": "https://www.feynmanlectures.caltech.edu/I_12.html",
       "source_locator": "(12.3); r/r³ vector encoding",
-      "notes": "Coulomb force. Lecture prose is 1/r²; the numbered vector form is (12.3), F = q1 q2 r / (4 π ε0 r³). The paper kept r/r³. Same choice as Newton: no vector, so the family default is I.12.2b, q1 q2 / (4 π ε r²). ε is a constant; CSV already has 2 constants (π, ε).",
+      "notes": "Coulomb force. Lecture prose is 1/r²; the numbered vector form is (12.3), F = q1 q2 r / (4 π ε0 r³). The paper kept r/r³. Same choice as Newton: no vector, so the family default is I.12.2b, q1 q2 / (4 π ε r²). ε is the permittivity.",
       "name": "",
       "constant_names": [
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -1070,8 +1044,7 @@
           }
         ]
       },
-      "latex": "\\frac{q_{1} q_{2} r}{4 \\pi \\epsilon r^{3}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{q_{1} q_{2} r}{4 \\pi \\epsilon r^{3}}"
     },
     {
       "corpus": "feynman",
@@ -1084,10 +1057,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 12,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 12,
       "status": "original",
       "family": "I.12.4",
       "family_role": "vector",
@@ -1102,6 +1071,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -1180,8 +1151,7 @@
           }
         ]
       },
-      "latex": "\\frac{q_{1} r}{4 \\pi \\epsilon r^{3}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{q_{1} r}{4 \\pi \\epsilon r^{3}}"
     },
     {
       "corpus": "feynman",
@@ -1194,10 +1164,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 3,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 3,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1210,6 +1176,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1229,8 +1197,7 @@
           }
         ]
       },
-      "latex": "q_{2} E_{f}",
-      "csv_disagreements": {}
+      "latex": "q_{2} E_{f}"
     },
     {
       "corpus": "feynman",
@@ -1243,10 +1210,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 10,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 10,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1259,6 +1222,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1324,8 +1289,7 @@
           }
         ]
       },
-      "latex": "q \\left(E_{f} + B v \\sin\\left(\\theta\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "q \\left(E_{f} + B v \\sin\\left(\\theta\\right)\\right)"
     },
     {
       "corpus": "feynman",
@@ -1338,10 +1302,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 4,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1354,6 +1314,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1446,8 +1408,7 @@
           }
         ]
       },
-      "latex": "\\frac{1}{2} m \\left(v^{2} + u^{2} + w^{2}\\right)",
-      "csv_disagreements": {}
+      "latex": "\\frac{1}{2} m \\left(v^{2} + u^{2} + w^{2}\\right)"
     },
     {
       "corpus": "feynman",
@@ -1460,10 +1421,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 13,
-      "original_n_variables": 4,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 13,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1472,12 +1429,14 @@
       "source_kind": "html",
       "source_url": "https://www.feynmanlectures.caltech.edu/I_13.html",
       "source_locator": "(13.12)",
-      "notes": "Gravitational potential energy. G is Newton's constant; CSV already has 1 constant / 4 variables, the tree now colours G as constant.",
+      "notes": "Gravitational potential energy. G is Newton's constant.",
       "name": "",
       "constant_names": [
         "G"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1562,8 +1521,7 @@
           }
         ]
       },
-      "latex": "G m_{1} m_{2} \\left(\\frac{1}{r_{2}} - \\frac{1}{r_{1}}\\right)",
-      "csv_disagreements": {}
+      "latex": "G m_{1} m_{2} \\left(\\frac{1}{r_{2}} - \\frac{1}{r_{1}}\\right)"
     },
     {
       "corpus": "feynman",
@@ -1576,10 +1534,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 5,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 5,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1588,12 +1542,14 @@
       "source_kind": "html",
       "source_url": "https://www.feynmanlectures.caltech.edu/I_14.html",
       "source_locator": "(14.3)",
-      "notes": "Gravitational potential energy m g z. g is the gravitational acceleration, not a variable. CSV already has 1 constant / 2 variables (m, z).",
+      "notes": "Gravitational potential energy near the surface, where g is the gravitational acceleration.",
       "name": "",
       "constant_names": [
         "g"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1626,8 +1582,7 @@
           }
         ]
       },
-      "latex": "m g z",
-      "csv_disagreements": {}
+      "latex": "m g z"
     },
     {
       "corpus": "feynman",
@@ -1640,10 +1595,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 8,
-      "original_n_variables": 2,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 8,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1656,6 +1607,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1708,8 +1661,7 @@
           }
         ]
       },
-      "latex": "\\frac{1}{2} k_{\\text{spring}} x^{2}",
-      "csv_disagreements": {}
+      "latex": "\\frac{1}{2} k_{\\text{spring}} x^{2}"
     },
     {
       "corpus": "feynman",
@@ -1722,10 +1674,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 14,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 14,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1740,6 +1688,8 @@
         "c"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -1833,7 +1783,6 @@
         ]
       },
       "latex": "\\frac{x - u t}{\\sqrt{1 - \\frac{u^{2}}{c^{2}}}}",
-      "csv_disagreements": {},
       "c1": {
         "formula": "(x-u*t)/sqrt(1-u**2)",
         "latex": "\\frac{x - u t}{\\sqrt{1 - u^{2}}}",
@@ -1927,10 +1876,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 17,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 17,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -1945,6 +1890,8 @@
         "c"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -2058,7 +2005,6 @@
         ]
       },
       "latex": "\\frac{t - \\frac{u x}{c^{2}}}{\\sqrt{1 - \\frac{u^{2}}{c^{2}}}}",
-      "csv_disagreements": {},
       "c1": {
         "formula": "(t-u*x)/sqrt(1-u**2)",
         "latex": "\\frac{t - u x}{\\sqrt{1 - u^{2}}}",
@@ -2152,10 +2098,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 12,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 12,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2170,6 +2112,8 @@
         "c"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -2250,7 +2194,6 @@
         ]
       },
       "latex": "\\frac{m_{0} v}{\\sqrt{1 - \\frac{v^{2}}{c^{2}}}}",
-      "csv_disagreements": {},
       "c1": {
         "formula": "m_0*v/sqrt(1-v**2)",
         "latex": "\\frac{m_{0} v}{\\sqrt{1 - v^{2}}}",
@@ -2331,10 +2274,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 12,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 12,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2349,6 +2288,8 @@
         "c"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -2428,7 +2369,6 @@
         ]
       },
       "latex": "\\frac{u + v}{1 + \\frac{u v}{c^{2}}}",
-      "csv_disagreements": {},
       "c1": {
         "formula": "(u+v)/(1+u*v)",
         "latex": "\\frac{u + v}{1 + u v}",
@@ -2508,10 +2448,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 6,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 11,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2524,6 +2460,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -2595,8 +2533,7 @@
           }
         ]
       },
-      "latex": "\\frac{m_{1} r_{1} + m_{2} r_{2}}{m_{1} + m_{2}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{m_{1} r_{1} + m_{2} r_{2}}{m_{1} + m_{2}}"
     },
     {
       "corpus": "feynman",
@@ -2609,10 +2546,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 6,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 6,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2625,6 +2558,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2664,8 +2599,7 @@
           }
         ]
       },
-      "latex": "r F \\sin\\left(\\theta\\right)",
-      "csv_disagreements": {}
+      "latex": "r F \\sin\\left(\\theta\\right)"
     },
     {
       "corpus": "feynman",
@@ -2678,10 +2612,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 8,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 8,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2694,6 +2624,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2746,8 +2678,7 @@
           }
         ]
       },
-      "latex": "m r v \\sin\\left(\\theta\\right)",
-      "csv_disagreements": {}
+      "latex": "m r v \\sin\\left(\\theta\\right)"
     },
     {
       "corpus": "feynman",
@@ -2760,10 +2691,6 @@
       "n_numbers": 4,
       "n_constants": 0,
       "complexity": 18,
-      "original_n_variables": 4,
-      "original_n_numbers": 4,
-      "original_n_constants": 0,
-      "original_complexity": 18,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2776,6 +2703,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2894,8 +2823,7 @@
           }
         ]
       },
-      "latex": "\\frac{1}{2} m \\left(\\omega^{2} + \\omega_{0}^{2}\\right) \\frac{1}{2} x^{2}",
-      "csv_disagreements": {}
+      "latex": "\\frac{1}{2} m \\left(\\omega^{2} + \\omega_{0}^{2}\\right) \\frac{1}{2} x^{2}"
     },
     {
       "corpus": "feynman",
@@ -2908,10 +2836,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 3,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 3,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2924,6 +2848,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -2943,8 +2869,7 @@
           }
         ]
       },
-      "latex": "\\frac{q}{C}",
-      "csv_disagreements": {}
+      "latex": "\\frac{q}{C}"
     },
     {
       "corpus": "feynman",
@@ -2957,10 +2882,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 5,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 5,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -2973,6 +2894,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "arcsin",
         "arity": "unary",
@@ -3006,8 +2929,7 @@
           }
         ]
       },
-      "latex": "\\arcsin\\left(n \\sin\\left(\\theta_{2}\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "\\arcsin\\left(n \\sin\\left(\\theta_{2}\\right)\\right)"
     },
     {
       "corpus": "feynman",
@@ -3020,10 +2942,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 9,
-      "original_n_variables": 3,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3036,6 +2954,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -3094,8 +3014,7 @@
           }
         ]
       },
-      "latex": "\\frac{1}{\\frac{1}{d_{1}} + \\frac{n}{d_{2}}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{1}{\\frac{1}{d_{1}} + \\frac{n}{d_{2}}}"
     },
     {
       "corpus": "feynman",
@@ -3108,10 +3027,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 3,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 3,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3120,12 +3035,14 @@
       "source_kind": "html",
       "source_url": "https://www.feynmanlectures.caltech.edu/I_29.html",
       "source_locator": "(29.4)",
-      "notes": "Wave number k = ω/c. CSV counted c as a variable (2 variables, 0 constants); c is the speed of light.",
+      "notes": "Wave number k = ω/c, where c is the speed of light.",
       "name": "",
       "constant_names": [
         "c"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -3146,16 +3063,6 @@
         ]
       },
       "latex": "\\frac{\\omega}{c}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 2,
-          "catalog": 1
-        },
-        "constants": {
-          "csv": 0,
-          "catalog": 1
-        }
-      },
       "c1": {
         "formula": "omega",
         "latex": "\\omega",
@@ -3183,10 +3090,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 17,
-      "original_n_variables": 6,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 17,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3199,6 +3102,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "sqrt",
         "arity": "unary",
@@ -3311,8 +3216,7 @@
           }
         ]
       },
-      "latex": "\\sqrt{x_{1}^{2} + x_{2}^{2} - 2 x_{1} x_{2} \\cos\\left(\\theta_{1} - \\theta_{2}\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\sqrt{x_{1}^{2} + x_{2}^{2} - 2 x_{1} x_{2} \\cos\\left(\\theta_{1} - \\theta_{2}\\right)}"
     },
     {
       "corpus": "feynman",
@@ -3325,10 +3229,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 15,
-      "original_n_variables": 4,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 15,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3341,6 +3241,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -3440,8 +3342,7 @@
           }
         ]
       },
-      "latex": "\\frac{I_{0} \\sin\\left(\\frac{n \\theta}{2}\\right)^{2}}{\\sin\\left(\\frac{\\theta}{2}\\right)^{2}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{I_{0} \\sin\\left(\\frac{n \\theta}{2}\\right)^{2}}{\\sin\\left(\\frac{\\theta}{2}\\right)^{2}}"
     },
     {
       "corpus": "feynman",
@@ -3454,10 +3355,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 6,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 6,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3470,6 +3367,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "arcsin",
         "arity": "unary",
@@ -3509,8 +3408,7 @@
           }
         ]
       },
-      "latex": "\\arcsin\\left(\\frac{\\lambda}{n d}\\right)",
-      "csv_disagreements": {}
+      "latex": "\\arcsin\\left(\\frac{\\lambda}{n d}\\right)"
     },
     {
       "corpus": "feynman",
@@ -3523,10 +3421,6 @@
       "n_numbers": 1,
       "n_constants": 3,
       "complexity": 14,
-      "original_n_variables": 2,
-      "original_n_numbers": 1,
-      "original_n_constants": 3,
-      "original_complexity": 14,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3542,6 +3436,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -3635,7 +3531,6 @@
         ]
       },
       "latex": "\\frac{q^{2} a^{2}}{6 \\pi \\epsilon c^{3}}",
-      "csv_disagreements": {},
       "c1": {
         "formula": "q**2*a**2/(6*pi*epsilon)",
         "latex": "\\frac{q^{2} a^{2}}{6 \\pi \\epsilon}",
@@ -3731,10 +3626,6 @@
       "n_numbers": 4,
       "n_constants": 3,
       "complexity": 29,
-      "original_n_variables": 5,
-      "original_n_numbers": 5,
-      "original_n_constants": 3,
-      "original_complexity": 29,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -3750,6 +3641,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3942,12 +3835,6 @@
         ]
       },
       "latex": "\\frac{1}{2} \\epsilon c E_{f}^{2} \\frac{8 \\pi r^{2}}{3} \\frac{\\omega^{4}}{\\left(\\omega^{2} - \\omega_{0}^{2}\\right)^{2}}",
-      "csv_disagreements": {
-        "numbers": {
-          "csv": 5,
-          "catalog": 4
-        }
-      },
       "c1": {
         "formula": "1/2*epsilon*Ef**2*(8*pi*r**2/3)*(omega**4/(omega**2-omega_0**2)**2)",
         "latex": "\\frac{1}{2} \\epsilon E_{f}^{2} \\frac{8 \\pi r^{2}}{3} \\frac{\\omega^{4}}{\\left(\\omega^{2} - \\omega_{0}^{2}\\right)^{2}}",
@@ -4149,10 +4036,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4165,6 +4048,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -4210,8 +4095,7 @@
           }
         ]
       },
-      "latex": "\\frac{q v B}{p}",
-      "csv_disagreements": {}
+      "latex": "\\frac{q v B}{p}"
     },
     {
       "corpus": "feynman",
@@ -4224,10 +4108,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 7,
-      "original_n_variables": 2,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4242,6 +4122,8 @@
         "c"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -4288,7 +4170,6 @@
         ]
       },
       "latex": "\\frac{\\omega_{0}}{1 - \\frac{v}{c}}",
-      "csv_disagreements": {},
       "c1": {
         "formula": "omega_0/(1-v)",
         "latex": "\\frac{\\omega_{0}}{1 - v}",
@@ -4342,10 +4223,6 @@
       "n_numbers": 2,
       "n_constants": 2,
       "complexity": 16,
-      "original_n_variables": 3,
-      "original_n_numbers": 2,
-      "original_n_constants": 2,
-      "original_complexity": 16,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4360,6 +4237,8 @@
         "c"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4466,7 +4345,6 @@
         ]
       },
       "latex": "\\frac{1 + \\frac{v}{c}}{\\sqrt{1 - \\frac{v^{2}}{c^{2}}}} \\omega_{0}",
-      "csv_disagreements": {},
       "c1": {
         "formula": "(1+v)/sqrt(1-v**2)*omega_0",
         "latex": "\\frac{1 + v}{\\sqrt{1 - v^{2}}} \\omega_{0}",
@@ -4560,10 +4438,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 7,
-      "original_n_variables": 2,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4578,6 +4452,8 @@
         "h"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4624,16 +4500,6 @@
         ]
       },
       "latex": "\\frac{h}{2 \\pi} \\omega",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 2,
-          "catalog": 1
-        },
-        "constants": {
-          "csv": 1,
-          "catalog": 2
-        }
-      },
       "hbar1": {
         "formula": "omega",
         "latex": "\\omega",
@@ -4661,10 +4527,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4677,6 +4539,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -4762,8 +4626,7 @@
           }
         ]
       },
-      "latex": "I_{1} + I_{2} + 2 \\sqrt{I_{1} I_{2}} \\cos\\left(\\delta\\right)",
-      "csv_disagreements": {}
+      "latex": "I_{1} + I_{2} + 2 \\sqrt{I_{1} I_{2}} \\cos\\left(\\delta\\right)"
     },
     {
       "corpus": "feynman",
@@ -4776,10 +4639,6 @@
       "n_numbers": 2,
       "n_constants": 4,
       "complexity": 17,
-      "original_n_variables": 3,
-      "original_n_numbers": 2,
-      "original_n_constants": 3,
-      "original_complexity": 17,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -4795,6 +4654,8 @@
         "h"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -4907,16 +4768,6 @@
         ]
       },
       "latex": "\\frac{4 \\pi \\epsilon \\left(\\frac{h}{2 \\pi}\\right)^{2}}{m q^{2}}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 3,
-          "catalog": 2
-        },
-        "constants": {
-          "csv": 3,
-          "catalog": 4
-        }
-      },
       "hbar1": {
         "formula": "4*pi*epsilon/(m*q**2)",
         "latex": "\\frac{4 \\pi \\epsilon}{m q^{2}}",
@@ -5005,10 +4856,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 2,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -5021,6 +4868,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5066,8 +4915,7 @@
           }
         ]
       },
-      "latex": "\\frac{3}{2} P_{F} V",
-      "csv_disagreements": {}
+      "latex": "\\frac{3}{2} P_{F} V"
     },
     {
       "corpus": "feynman",
@@ -5080,10 +4928,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 9,
-      "original_n_variables": 3,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -5096,6 +4940,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5154,8 +5000,7 @@
           }
         ]
       },
-      "latex": "\\frac{1}{\\gamma - 1} P_{F} V",
-      "csv_disagreements": {}
+      "latex": "\\frac{1}{\\gamma - 1} P_{F} V"
     },
     {
       "corpus": "feynman",
@@ -5168,10 +5013,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 7,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -5186,6 +5027,8 @@
         "kb"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -5231,8 +5074,7 @@
           }
         ]
       },
-      "latex": "\\frac{n k_{b} T}{V}",
-      "csv_disagreements": {}
+      "latex": "\\frac{n k_{b} T}{V}"
     },
     {
       "corpus": "feynman",
@@ -5245,10 +5087,6 @@
       "n_numbers": 0,
       "n_constants": 2,
       "complexity": 13,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 2,
-      "original_complexity": 13,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -5264,6 +5102,8 @@
         "kb"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5349,8 +5189,7 @@
           }
         ]
       },
-      "latex": "n_{0} e^{\\frac{-m g x}{k_{b} T}}",
-      "csv_disagreements": {}
+      "latex": "n_{0} e^{\\frac{-m g x}{k_{b} T}}"
     },
     {
       "corpus": "feynman",
@@ -5363,10 +5202,6 @@
       "n_numbers": 3,
       "n_constants": 7,
       "complexity": 29,
-      "original_n_variables": 5,
-      "original_n_numbers": 4,
-      "original_n_constants": 5,
-      "original_complexity": 29,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -5383,6 +5218,8 @@
         "kb"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -5574,20 +5411,6 @@
         ]
       },
       "latex": "\\frac{\\frac{h}{2 \\pi} \\omega^{3}}{\\pi^{2} c^{2} \\left(e^{\\frac{\\frac{h}{2 \\pi} \\omega}{k_{b} T}} - 1\\right)}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 5,
-          "catalog": 3
-        },
-        "numbers": {
-          "csv": 4,
-          "catalog": 3
-        },
-        "constants": {
-          "csv": 5,
-          "catalog": 7
-        }
-      },
       "c1": {
         "formula": "h/(2*pi)*omega**3/(pi**2*(exp(h/(2*pi)*omega/(kb*T))-1))",
         "latex": "\\frac{\\frac{h}{2 \\pi} \\omega^{3}}{\\pi^{2} \\left(e^{\\frac{\\frac{h}{2 \\pi} \\omega}{k_{b} T}} - 1\\right)}",
@@ -6009,10 +5832,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6025,6 +5844,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6070,8 +5891,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\mu_{\\text{drift}} q V_{e}}{d}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\mu_{\\text{drift}} q V_{e}}{d}"
     },
     {
       "corpus": "feynman",
@@ -6084,10 +5904,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 5,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 5,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6102,6 +5918,8 @@
         "kb"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6134,8 +5952,7 @@
           }
         ]
       },
-      "latex": "\\mu k_{b} T",
-      "csv_disagreements": {}
+      "latex": "\\mu k_{b} T"
     },
     {
       "corpus": "feynman",
@@ -6148,10 +5965,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 11,
-      "original_n_variables": 3,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 11,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6166,6 +5979,8 @@
         "kb"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6237,8 +6052,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\frac{1}{\\gamma - 1} k_{b} v}{A}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\frac{1}{\\gamma - 1} k_{b} v}{A}"
     },
     {
       "corpus": "feynman",
@@ -6251,10 +6065,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 10,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 10,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6269,6 +6079,8 @@
         "kb"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6334,8 +6146,7 @@
           }
         ]
       },
-      "latex": "n k_{b} T \\ln\\left(\\frac{V_{2}}{V_{1}}\\right)",
-      "csv_disagreements": {}
+      "latex": "n k_{b} T \\ln\\left(\\frac{V_{2}}{V_{1}}\\right)"
     },
     {
       "corpus": "feynman",
@@ -6348,10 +6159,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 6,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 6,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6364,6 +6171,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "sqrt",
         "arity": "unary",
@@ -6403,8 +6212,7 @@
           }
         ]
       },
-      "latex": "\\sqrt{\\frac{\\gamma P}{\\rho}}",
-      "csv_disagreements": {}
+      "latex": "\\sqrt{\\frac{\\gamma P}{\\rho}}"
     },
     {
       "corpus": "feynman",
@@ -6417,10 +6225,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 13,
-      "original_n_variables": 2,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 13,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6435,6 +6239,8 @@
         "c"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6522,7 +6328,6 @@
         ]
       },
       "latex": "\\frac{m c^{2}}{\\sqrt{1 - \\frac{v^{2}}{c^{2}}}}",
-      "csv_disagreements": {},
       "c1": {
         "formula": "m/sqrt(1-v**2)",
         "latex": "\\frac{m}{\\sqrt{1 - v^{2}}}",
@@ -6590,10 +6395,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 14,
-      "original_n_variables": 6,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 14,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6606,6 +6407,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6698,8 +6501,7 @@
           }
         ]
       },
-      "latex": "x_{1} \\left(\\cos\\left(\\omega t\\right) + \\alpha \\cos\\left(\\omega t\\right)^{2}\\right)",
-      "csv_disagreements": {}
+      "latex": "x_{1} \\left(\\cos\\left(\\omega t\\right) + \\alpha \\cos\\left(\\omega t\\right)^{2}\\right)"
     },
     {
       "corpus": "feynman",
@@ -6712,10 +6514,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 9,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6728,6 +6526,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6786,8 +6586,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\kappa \\left(T_{2} - T_{1}\\right) A}{d}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\kappa \\left(T_{2} - T_{1}\\right) A}{d}"
     },
     {
       "corpus": "feynman",
@@ -6800,10 +6599,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 8,
-      "original_n_variables": 2,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 8,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6816,6 +6611,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6868,8 +6665,7 @@
           }
         ]
       },
-      "latex": "\\frac{P}{4 \\pi r^{2}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{P}{4 \\pi r^{2}}"
     },
     {
       "corpus": "feynman",
@@ -6882,10 +6678,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 9,
-      "original_n_variables": 2,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6900,6 +6692,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6958,8 +6752,7 @@
           }
         ]
       },
-      "latex": "\\frac{q}{4 \\pi \\epsilon r}",
-      "csv_disagreements": {}
+      "latex": "\\frac{q}{4 \\pi \\epsilon r}"
     },
     {
       "corpus": "feynman",
@@ -6972,10 +6765,6 @@
       "n_numbers": 2,
       "n_constants": 2,
       "complexity": 15,
-      "original_n_variables": 3,
-      "original_n_numbers": 2,
-      "original_n_constants": 2,
-      "original_complexity": 15,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -6990,6 +6779,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -7088,8 +6879,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\frac{1}{4 \\pi \\epsilon} p_{d} \\cos\\left(\\theta\\right)}{r^{2}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\frac{1}{4 \\pi \\epsilon} p_{d} \\cos\\left(\\theta\\right)}{r^{2}}"
     },
     {
       "corpus": "feynman",
@@ -7102,10 +6892,6 @@
       "n_numbers": 3,
       "n_constants": 2,
       "complexity": 22,
-      "original_n_variables": 5,
-      "original_n_numbers": 3,
-      "original_n_constants": 2,
-      "original_complexity": 22,
       "status": "original",
       "family": "II.6.15",
       "family_role": "cartesian",
@@ -7120,6 +6906,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7264,8 +7052,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\frac{p_{d}}{4 \\pi \\epsilon} 3 z}{r^{5}} \\sqrt{x^{2} + y^{2}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\frac{p_{d}}{4 \\pi \\epsilon} 3 z}{r^{5}} \\sqrt{x^{2} + y^{2}}"
     },
     {
       "corpus": "feynman",
@@ -7278,10 +7065,6 @@
       "n_numbers": 2,
       "n_constants": 2,
       "complexity": 18,
-      "original_n_variables": 4,
-      "original_n_numbers": 2,
-      "original_n_constants": 2,
-      "original_complexity": 18,
       "status": "original",
       "family": "II.6.15",
       "family_role": "generalization",
@@ -7296,6 +7079,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -7414,8 +7199,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\frac{p_{d}}{4 \\pi \\epsilon} 3 \\cos\\left(\\theta\\right) \\sin\\left(\\theta\\right)}{r^{3}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\frac{p_{d}}{4 \\pi \\epsilon} 3 \\cos\\left(\\theta\\right) \\sin\\left(\\theta\\right)}{r^{3}}"
     },
     {
       "corpus": "feynman",
@@ -7428,10 +7212,6 @@
       "n_numbers": 3,
       "n_constants": 2,
       "complexity": 14,
-      "original_n_variables": 2,
-      "original_n_numbers": 3,
-      "original_n_constants": 2,
-      "original_complexity": 14,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -7446,6 +7226,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -7537,8 +7319,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\frac{3}{5} q^{2}}{4 \\pi \\epsilon d}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\frac{3}{5} q^{2}}{4 \\pi \\epsilon d}"
     },
     {
       "corpus": "feynman",
@@ -7551,10 +7332,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 6,
-      "original_n_variables": 1,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 6,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -7569,6 +7346,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -7608,8 +7387,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\epsilon E_{f}^{2}}{2}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\epsilon E_{f}^{2}}{2}"
     },
     {
       "corpus": "feynman",
@@ -7622,10 +7400,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 9,
-      "original_n_variables": 2,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -7640,6 +7414,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -7698,8 +7474,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\frac{\\sigma_{\\text{den}}}{\\epsilon} 1}{1 + \\chi}",
-      "csv_disagreements": {}
+      "latex": "\\frac{\\frac{\\sigma_{\\text{den}}}{\\epsilon} 1}{1 + \\chi}"
     },
     {
       "corpus": "feynman",
@@ -7712,10 +7487,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 11,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -7728,6 +7499,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -7800,8 +7573,7 @@
           }
         ]
       },
-      "latex": "\\frac{q E_{f}}{m \\left(\\omega_{0}^{2} - \\omega^{2}\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{q E_{f}}{m \\left(\\omega_{0}^{2} - \\omega^{2}\\right)}"
     },
     {
       "corpus": "feynman",
@@ -7814,10 +7586,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 14,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 14,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -7832,6 +7600,8 @@
         "kb"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7923,8 +7693,7 @@
           }
         ]
       },
-      "latex": "n_{0} \\left(1 + \\frac{p_{d} E_{f} \\cos\\left(\\theta\\right)}{k_{b} T}\\right)",
-      "csv_disagreements": {}
+      "latex": "n_{0} \\left(1 + \\frac{p_{d} E_{f} \\cos\\left(\\theta\\right)}{k_{b} T}\\right)"
     },
     {
       "corpus": "feynman",
@@ -7937,10 +7706,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 12,
-      "original_n_variables": 4,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 12,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -7955,6 +7720,8 @@
         "kb"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8033,13 +7800,7 @@
           }
         ]
       },
-      "latex": "\\frac{n_{\\rho} p_{d}^{2} E_{f}}{3 k_{b} T}",
-      "csv_disagreements": {
-        "numbers": {
-          "csv": 2,
-          "catalog": 1
-        }
-      }
+      "latex": "\\frac{n_{\\rho} p_{d}^{2} E_{f}}{3 k_{b} T}"
     },
     {
       "corpus": "feynman",
@@ -8052,10 +7813,6 @@
       "n_numbers": 2,
       "n_constants": 1,
       "complexity": 15,
-      "original_n_variables": 5,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 15,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -8070,6 +7827,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8167,8 +7926,7 @@
           }
         ]
       },
-      "latex": "\\frac{n \\alpha}{1 - \\frac{n \\alpha}{3}} \\epsilon E_{f}",
-      "csv_disagreements": {}
+      "latex": "\\frac{n \\alpha}{1 - \\frac{n \\alpha}{3}} \\epsilon E_{f}"
     },
     {
       "corpus": "feynman",
@@ -8181,10 +7939,6 @@
       "n_numbers": 3,
       "n_constants": 0,
       "complexity": 13,
-      "original_n_variables": 4,
-      "original_n_numbers": 3,
-      "original_n_constants": 0,
-      "original_complexity": 13,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -8197,6 +7951,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -8281,8 +8037,7 @@
           }
         ]
       },
-      "latex": "1 + \\frac{n \\alpha}{1 - \\frac{n \\alpha}{3}}",
-      "csv_disagreements": {}
+      "latex": "1 + \\frac{n \\alpha}{1 - \\frac{n \\alpha}{3}}"
     },
     {
       "corpus": "feynman",
@@ -8295,10 +8050,6 @@
       "n_numbers": 3,
       "n_constants": 3,
       "complexity": 16,
-      "original_n_variables": 2,
-      "original_n_numbers": 3,
-      "original_n_constants": 3,
-      "original_complexity": 16,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -8314,6 +8065,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8419,7 +8172,6 @@
         ]
       },
       "latex": "\\frac{\\frac{1}{4 \\pi \\epsilon c^{2}} 2 I}{r}",
-      "csv_disagreements": {},
       "c1": {
         "formula": "1/(4*pi*epsilon)*2*I/r",
         "latex": "\\frac{\\frac{1}{4 \\pi \\epsilon} 2 I}{r}",
@@ -8527,10 +8279,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 10,
-      "original_n_variables": 2,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 10,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -8545,6 +8293,8 @@
         "c"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8612,7 +8362,6 @@
         ]
       },
       "latex": "\\frac{\\rho_{c,0}}{\\sqrt{1 - \\frac{v^{2}}{c^{2}}}}",
-      "csv_disagreements": {},
       "c1": {
         "formula": "rho_c_0/sqrt(1-v**2)",
         "latex": "\\frac{\\rho_{c,0}}{\\sqrt{1 - v^{2}}}",
@@ -8680,10 +8429,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 12,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 12,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -8698,6 +8443,8 @@
         "c"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8778,7 +8525,6 @@
         ]
       },
       "latex": "\\frac{\\rho_{c,0} v}{\\sqrt{1 - \\frac{v^{2}}{c^{2}}}}",
-      "csv_disagreements": {},
       "c1": {
         "formula": "rho_c_0*v/sqrt(1-v**2)",
         "latex": "\\frac{\\rho_{c,0} v}{\\sqrt{1 - v^{2}}}",
@@ -8859,10 +8605,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -8875,6 +8617,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8921,8 +8665,7 @@
           }
         ]
       },
-      "latex": "-\\mu B \\cos\\left(\\theta\\right)",
-      "csv_disagreements": {}
+      "latex": "-\\mu B \\cos\\left(\\theta\\right)"
     },
     {
       "corpus": "feynman",
@@ -8935,10 +8678,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -8951,6 +8690,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8997,8 +8738,7 @@
           }
         ]
       },
-      "latex": "-p_{d} E_{f} \\cos\\left(\\theta\\right)",
-      "csv_disagreements": {}
+      "latex": "-p_{d} E_{f} \\cos\\left(\\theta\\right)"
     },
     {
       "corpus": "feynman",
@@ -9011,10 +8751,6 @@
       "n_numbers": 2,
       "n_constants": 3,
       "complexity": 15,
-      "original_n_variables": 3,
-      "original_n_numbers": 2,
-      "original_n_constants": 3,
-      "original_complexity": 15,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9030,6 +8766,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -9128,7 +8866,6 @@
         ]
       },
       "latex": "\\frac{q}{4 \\pi \\epsilon r \\left(1 - \\frac{v}{c}\\right)}",
-      "csv_disagreements": {},
       "c1": {
         "formula": "q/(4*pi*epsilon*r*(1-v))",
         "latex": "\\frac{q}{4 \\pi \\epsilon r \\left(1 - v\\right)}",
@@ -9236,10 +8973,6 @@
       "n_numbers": 0,
       "n_constants": 2,
       "complexity": 12,
-      "original_n_variables": 2,
-      "original_n_numbers": 0,
-      "original_n_constants": 2,
-      "original_complexity": 12,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9254,6 +8987,8 @@
         "c"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "sqrt",
         "arity": "unary",
@@ -9335,7 +9070,6 @@
         ]
       },
       "latex": "\\sqrt{\\frac{\\omega^{2}}{c^{2}} - \\frac{\\pi^{2}}{d^{2}}}",
-      "csv_disagreements": {},
       "c1": {
         "formula": "sqrt(omega**2-pi**2/d**2)",
         "latex": "\\sqrt{\\omega^{2} - \\frac{\\pi^{2}}{d^{2}}}",
@@ -9417,10 +9151,6 @@
       "n_numbers": 0,
       "n_constants": 2,
       "complexity": 6,
-      "original_n_variables": 1,
-      "original_n_numbers": 0,
-      "original_n_constants": 2,
-      "original_complexity": 6,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9436,6 +9166,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9476,7 +9208,6 @@
         ]
       },
       "latex": "\\epsilon c E_{f}^{2}",
-      "csv_disagreements": {},
       "c1": {
         "formula": "epsilon*Ef**2",
         "latex": "\\epsilon E_{f}^{2}",
@@ -9526,10 +9257,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 4,
-      "original_n_variables": 1,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 4,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9544,6 +9271,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9570,8 +9299,7 @@
           }
         ]
       },
-      "latex": "\\epsilon E_{f}^{2}",
-      "csv_disagreements": {}
+      "latex": "\\epsilon E_{f}^{2}"
     },
     {
       "corpus": "feynman",
@@ -9584,10 +9312,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 9,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9600,6 +9324,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -9658,8 +9384,7 @@
           }
         ]
       },
-      "latex": "\\frac{q v}{2 \\pi r}",
-      "csv_disagreements": {}
+      "latex": "\\frac{q v}{2 \\pi r}"
     },
     {
       "corpus": "feynman",
@@ -9672,10 +9397,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9688,6 +9409,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -9733,8 +9456,7 @@
           }
         ]
       },
-      "latex": "\\frac{q v r}{2}",
-      "csv_disagreements": {}
+      "latex": "\\frac{q v r}{2}"
     },
     {
       "corpus": "feynman",
@@ -9747,10 +9469,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 9,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9763,6 +9481,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -9821,8 +9541,7 @@
           }
         ]
       },
-      "latex": "\\frac{g q B}{2 m}",
-      "csv_disagreements": {}
+      "latex": "\\frac{g q B}{2 m}"
     },
     {
       "corpus": "feynman",
@@ -9835,10 +9554,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 9,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9853,6 +9568,8 @@
         "h"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -9912,16 +9629,6 @@
         ]
       },
       "latex": "\\frac{q h}{4 \\pi m}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 3,
-          "catalog": 2
-        },
-        "constants": {
-          "csv": 1,
-          "catalog": 2
-        }
-      },
       "hbar1": {
         "formula": "q/(2*m)",
         "latex": "\\frac{q}{2 m}",
@@ -9975,10 +9682,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 13,
-      "original_n_variables": 5,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 13,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -9993,6 +9696,8 @@
         "h"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -10078,16 +9783,6 @@
         ]
       },
       "latex": "\\frac{g \\mu B J_{z}}{\\frac{h}{2 \\pi}}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 5,
-          "catalog": 4
-        },
-        "constants": {
-          "csv": 1,
-          "catalog": 2
-        }
-      },
       "hbar1": {
         "formula": "g_*mom*B*Jz",
         "latex": "g \\mu B J_{z}",
@@ -10154,10 +9849,6 @@
       "n_numbers": 0,
       "n_constants": 2,
       "complexity": 20,
-      "original_n_variables": 7,
-      "original_n_numbers": 0,
-      "original_n_constants": 2,
-      "original_complexity": 20,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -10172,6 +9863,8 @@
         "kb"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -10303,8 +9996,7 @@
           }
         ]
       },
-      "latex": "\\frac{n_{0}}{e^{\\frac{\\mu B}{k_{b} T}} + e^{\\frac{-\\mu B}{k_{b} T}}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{n_{0}}{e^{\\frac{\\mu B}{k_{b} T}} + e^{\\frac{-\\mu B}{k_{b} T}}}"
     },
     {
       "corpus": "feynman",
@@ -10317,10 +10009,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 12,
-      "original_n_variables": 5,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 12,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -10335,6 +10023,8 @@
         "kb"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10413,8 +10103,7 @@
           }
         ]
       },
-      "latex": "n_{\\rho} \\mu \\tanh\\left(\\frac{\\mu B}{k_{b} T}\\right)",
-      "csv_disagreements": {}
+      "latex": "n_{\\rho} \\mu \\tanh\\left(\\frac{\\mu B}{k_{b} T}\\right)"
     },
     {
       "corpus": "feynman",
@@ -10427,10 +10116,6 @@
       "n_numbers": 0,
       "n_constants": 4,
       "complexity": 22,
-      "original_n_variables": 7,
-      "original_n_numbers": 0,
-      "original_n_constants": 4,
-      "original_complexity": 22,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -10447,6 +10132,8 @@
         "kb"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -10591,7 +10278,6 @@
         ]
       },
       "latex": "\\frac{\\mu H}{k_{b} T} + \\frac{\\mu \\alpha}{\\epsilon c^{2} k_{b} T} M",
-      "csv_disagreements": {},
       "c1": {
         "formula": "mom*H/(kb*T)+mom*alpha/(epsilon*kb*T)*M",
         "latex": "\\frac{\\mu H}{k_{b} T} + \\frac{\\mu \\alpha}{\\epsilon k_{b} T} M",
@@ -10739,10 +10425,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -10755,6 +10437,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10800,8 +10484,7 @@
           }
         ]
       },
-      "latex": "\\mu \\left(1 + \\chi\\right) B",
-      "csv_disagreements": {}
+      "latex": "\\mu \\left(1 + \\chi\\right) B"
     },
     {
       "corpus": "feynman",
@@ -10814,10 +10497,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -10830,6 +10509,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -10875,8 +10556,7 @@
           }
         ]
       },
-      "latex": "\\frac{Y A x}{d}",
-      "csv_disagreements": {}
+      "latex": "\\frac{Y A x}{d}"
     },
     {
       "corpus": "feynman",
@@ -10889,10 +10569,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 7,
-      "original_n_variables": 2,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -10905,6 +10581,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -10950,8 +10628,7 @@
           }
         ]
       },
-      "latex": "\\frac{Y}{2 \\left(1 + \\sigma\\right)}",
-      "csv_disagreements": {}
+      "latex": "\\frac{Y}{2 \\left(1 + \\sigma\\right)}"
     },
     {
       "corpus": "feynman",
@@ -10964,10 +10641,6 @@
       "n_numbers": 3,
       "n_constants": 3,
       "complexity": 16,
-      "original_n_variables": 3,
-      "original_n_numbers": 3,
-      "original_n_constants": 2,
-      "original_complexity": 16,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -10983,6 +10656,8 @@
         "kb"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -11088,16 +10763,6 @@
         ]
       },
       "latex": "\\frac{1}{e^{\\frac{\\frac{h}{2 \\pi} \\omega}{k_{b} T}} - 1}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 3,
-          "catalog": 2
-        },
-        "constants": {
-          "csv": 2,
-          "catalog": 3
-        }
-      },
       "hbar1": {
         "formula": "1/(exp(omega/(kb*T))-1)",
         "latex": "\\frac{1}{e^{\\frac{\\omega}{k_{b} T}} - 1}",
@@ -11186,10 +10851,6 @@
       "n_numbers": 3,
       "n_constants": 5,
       "complexity": 22,
-      "original_n_variables": 5,
-      "original_n_numbers": 3,
-      "original_n_constants": 3,
-      "original_complexity": 22,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -11205,6 +10866,8 @@
         "kb"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -11349,16 +11012,6 @@
         ]
       },
       "latex": "\\frac{\\frac{h}{2 \\pi} \\omega}{e^{\\frac{\\frac{h}{2 \\pi} \\omega}{k_{b} T}} - 1}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 5,
-          "catalog": 3
-        },
-        "constants": {
-          "csv": 3,
-          "catalog": 5
-        }
-      },
       "hbar1": {
         "formula": "omega/(exp(omega/(kb*T))-1)",
         "latex": "\\frac{\\omega}{e^{\\frac{\\omega}{k_{b} T}} - 1}",
@@ -11447,10 +11100,6 @@
       "n_numbers": 2,
       "n_constants": 2,
       "complexity": 11,
-      "original_n_variables": 3,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 11,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -11465,6 +11114,8 @@
         "h"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -11537,16 +11188,6 @@
         ]
       },
       "latex": "\\frac{2 \\mu B}{\\frac{h}{2 \\pi}}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 3,
-          "catalog": 2
-        },
-        "constants": {
-          "csv": 1,
-          "catalog": 2
-        }
-      },
       "hbar1": {
         "formula": "2*mom*B",
         "latex": "2 \\mu B",
@@ -11600,10 +11241,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 11,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 11,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -11618,6 +11255,8 @@
         "h"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Pow2",
         "arity": "unary",
@@ -11691,16 +11330,6 @@
         ]
       },
       "latex": "\\sin\\left(\\frac{E_{n} t}{\\frac{h}{2 \\pi}}\\right)^{2}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 3,
-          "catalog": 2
-        },
-        "constants": {
-          "csv": 1,
-          "catalog": 2
-        }
-      },
       "hbar1": {
         "formula": "sin(E_n*t)**2",
         "latex": "\\sin\\left(E_{n} t\\right)^{2}",
@@ -11755,10 +11384,6 @@
       "n_numbers": 3,
       "n_constants": 2,
       "complexity": 31,
-      "original_n_variables": 10,
-      "original_n_numbers": 3,
-      "original_n_constants": 1,
-      "original_complexity": 30,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -11773,6 +11398,8 @@
         "h"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -11977,20 +11604,6 @@
         ]
       },
       "latex": "\\frac{\\left(\\frac{p_{d} E_{f} t}{\\frac{h}{2 \\pi}}\\right)^{2} \\sin\\left(\\frac{\\left(\\omega - \\omega_{0}\\right) t}{2}\\right)^{2}}{\\left(\\frac{\\left(\\omega - \\omega_{0}\\right) t}{2}\\right)^{2}}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 10,
-          "catalog": 9
-        },
-        "constants": {
-          "csv": 1,
-          "catalog": 2
-        },
-        "complexity": {
-          "csv": 30,
-          "catalog": 31
-        }
-      },
       "hbar1": {
         "formula": "(p_d*Ef*t)**2*sin((omega-omega_0)*t/2)**2/((omega-omega_0)*t/2)**2",
         "latex": "\\frac{\\left(p_{d} E_{f} t\\right)^{2} \\sin\\left(\\frac{\\left(\\omega - \\omega_{0}\\right) t}{2}\\right)^{2}}{\\left(\\frac{\\left(\\omega - \\omega_{0}\\right) t}{2}\\right)^{2}}",
@@ -12163,9 +11776,7 @@
         "n_constants": 0,
         "complexity": 25,
         "constant_names": []
-      },
-      "consideration": "",
-      "public": true
+      }
     },
     {
       "corpus": "feynman",
@@ -12178,10 +11789,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 11,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 11,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -12194,6 +11801,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -12267,8 +11876,7 @@
           }
         ]
       },
-      "latex": "\\mu \\sqrt{B_{x}^{2} + B_{y}^{2} + B_{z}^{2}}",
-      "csv_disagreements": {}
+      "latex": "\\mu \\sqrt{B_{x}^{2} + B_{y}^{2} + B_{z}^{2}}"
     },
     {
       "corpus": "feynman",
@@ -12281,10 +11889,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 7,
-      "original_n_variables": 2,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 7,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -12299,6 +11903,8 @@
         "h"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -12345,16 +11951,6 @@
         ]
       },
       "latex": "n \\frac{h}{2 \\pi}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 2,
-          "catalog": 1
-        },
-        "constants": {
-          "csv": 1,
-          "catalog": 2
-        }
-      },
       "hbar1": {
         "formula": "n",
         "latex": "n",
@@ -12382,10 +11978,6 @@
       "n_numbers": 2,
       "n_constants": 2,
       "complexity": 14,
-      "original_n_variables": 4,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 14,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -12400,6 +11992,8 @@
         "h"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -12492,16 +12086,6 @@
         ]
       },
       "latex": "\\frac{2 E_{n} d^{2} k}{\\frac{h}{2 \\pi}}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 4,
-          "catalog": 3
-        },
-        "constants": {
-          "csv": 1,
-          "catalog": 2
-        }
-      },
       "hbar1": {
         "formula": "2*E_n*d**2*k",
         "latex": "2 E_{n} d^{2} k",
@@ -12575,10 +12159,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 12,
-      "original_n_variables": 4,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 12,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -12593,6 +12173,8 @@
         "kb"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -12671,8 +12253,7 @@
           }
         ]
       },
-      "latex": "I_{0} \\left(e^{\\frac{q V_{e}}{k_{b} T}} - 1\\right)",
-      "csv_disagreements": {}
+      "latex": "I_{0} \\left(e^{\\frac{q V_{e}}{k_{b} T}} - 1\\right)"
     },
     {
       "corpus": "feynman",
@@ -12685,10 +12266,6 @@
       "n_numbers": 2,
       "n_constants": 0,
       "complexity": 10,
-      "original_n_variables": 3,
-      "original_n_numbers": 2,
-      "original_n_constants": 0,
-      "original_complexity": 10,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -12701,6 +12278,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -12766,8 +12345,7 @@
           }
         ]
       },
-      "latex": "2 U \\left(1 - \\cos\\left(k d\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "2 U \\left(1 - \\cos\\left(k d\\right)\\right)"
     },
     {
       "corpus": "feynman",
@@ -12780,10 +12358,6 @@
       "n_numbers": 2,
       "n_constants": 2,
       "complexity": 13,
-      "original_n_variables": 3,
-      "original_n_numbers": 2,
-      "original_n_constants": 1,
-      "original_complexity": 13,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -12798,6 +12372,8 @@
         "h"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -12884,16 +12460,6 @@
         ]
       },
       "latex": "\\frac{\\left(\\frac{h}{2 \\pi}\\right)^{2}}{2 E_{n} d^{2}}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 3,
-          "catalog": 2
-        },
-        "constants": {
-          "csv": 1,
-          "catalog": 2
-        }
-      },
       "hbar1": {
         "formula": "1/(2*E_n*d**2)",
         "latex": "\\frac{1}{2 E_{n} d^{2}}",
@@ -12967,10 +12533,6 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 9,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 1,
-      "original_complexity": 9,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -12983,6 +12545,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -13041,8 +12605,7 @@
           }
         ]
       },
-      "latex": "\\frac{2 \\pi \\alpha}{n d}",
-      "csv_disagreements": {}
+      "latex": "\\frac{2 \\pi \\alpha}{n d}"
     },
     {
       "corpus": "feynman",
@@ -13055,10 +12618,6 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 8,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 0,
-      "original_complexity": 8,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -13071,6 +12630,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -13123,8 +12684,7 @@
           }
         ]
       },
-      "latex": "\\beta \\left(1 + \\alpha \\cos\\left(\\theta\\right)\\right)",
-      "csv_disagreements": {}
+      "latex": "\\beta \\left(1 + \\alpha \\cos\\left(\\theta\\right)\\right)"
     },
     {
       "corpus": "feynman",
@@ -13137,10 +12697,6 @@
       "n_numbers": 4,
       "n_constants": 4,
       "complexity": 26,
-      "original_n_variables": 4,
-      "original_n_numbers": 4,
-      "original_n_constants": 3,
-      "original_complexity": 26,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -13156,6 +12712,8 @@
         "h"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -13328,16 +12886,6 @@
         ]
       },
       "latex": "\\frac{-m q^{4}}{2 \\left(4 \\pi \\epsilon\\right)^{2} \\left(\\frac{h}{2 \\pi}\\right)^{2}} \\frac{1}{n^{2}}",
-      "csv_disagreements": {
-        "variables": {
-          "csv": 4,
-          "catalog": 3
-        },
-        "constants": {
-          "csv": 3,
-          "catalog": 4
-        }
-      },
       "hbar1": {
         "formula": "-m*q**4/(2*(4*pi*epsilon)**2)*(1/n**2)",
         "latex": "\\frac{-m q^{4}}{2 \\left(4 \\pi \\epsilon\\right)^{2}} \\frac{1}{n^{2}}",
@@ -13486,10 +13034,6 @@
       "n_numbers": 0,
       "n_constants": 0,
       "complexity": 8,
-      "original_n_variables": 4,
-      "original_n_numbers": 0,
-      "original_n_constants": 0,
-      "original_complexity": 8,
       "status": "original",
       "family": null,
       "family_role": null,
@@ -13502,6 +13046,8 @@
       "name": "",
       "constant_names": [],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -13554,8 +13100,7 @@
           }
         ]
       },
-      "latex": "\\frac{-\\rho_{c,0} q \\vec{A}}{m}",
-      "csv_disagreements": {}
+      "latex": "\\frac{-\\rho_{c,0} q \\vec{A}}{m}"
     },
     {
       "corpus": "feynman",
@@ -13568,10 +13113,6 @@
       "n_numbers": 0,
       "n_constants": 1,
       "complexity": 8,
-      "original_n_variables": 3,
-      "original_n_numbers": 0,
-      "original_n_constants": 1,
-      "original_complexity": 8,
       "status": "rewritten",
       "family": "I.9.18",
       "family_role": "convention",
@@ -13586,6 +13127,8 @@
         "G"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -13638,8 +13181,7 @@
           }
         ]
       },
-      "latex": "\\frac{G m_{1} m_{2}}{r^{2}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{G m_{1} m_{2}}{r^{2}}"
     },
     {
       "corpus": "feynman",
@@ -13652,10 +13194,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 12,
-      "original_n_variables": 3,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 12,
       "status": "rewritten",
       "family": "I.12.2",
       "family_role": "convention",
@@ -13670,6 +13208,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -13748,8 +13288,7 @@
           }
         ]
       },
-      "latex": "\\frac{q_{1} q_{2}}{4 \\pi \\epsilon r^{2}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{q_{1} q_{2}}{4 \\pi \\epsilon r^{2}}"
     },
     {
       "corpus": "feynman",
@@ -13762,10 +13301,6 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 10,
-      "original_n_variables": 2,
-      "original_n_numbers": 1,
-      "original_n_constants": 2,
-      "original_complexity": 10,
       "status": "rewritten",
       "family": "I.12.4",
       "family_role": "convention",
@@ -13780,6 +13315,8 @@
         "epsilon"
       ],
       "variable_names": [],
+      "consideration": "",
+      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -13845,8 +13382,7 @@
           }
         ]
       },
-      "latex": "\\frac{q_{1}}{4 \\pi \\epsilon r^{2}}",
-      "csv_disagreements": {}
+      "latex": "\\frac{q_{1}}{4 \\pi \\epsilon r^{2}}"
     }
   ]
 }

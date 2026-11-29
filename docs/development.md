@@ -11,7 +11,7 @@ Use Python 3.12 on Linux. The [reproduction guide](reproduction.md) sets up the 
 | [`src/physics_priors/catalog_tools/`](../src/physics_priors/catalog_tools/) | Builds for the Feynman Lectures, Leemis and modified-gravity catalogues |
 | [`src/physics_priors/priors/`](../src/physics_priors/priors/) | Expression-tree encoding and Katz prior fitting |
 | [`scripts/`](../scripts/) | Launchers for running the packaged commands by script path |
-| [`data/catalog/`](../data/catalog/) | Checked-in formula catalogues and public ledger |
+| [`data/catalog/`](../data/catalog/) | Formula records and public catalogue interface |
 | [`results/exponential_fit/`](../results/exponential_fit/) | Saved operator-frequency results |
 | [`data/priors/`](../data/priors/) and [`results/prior_scoring/`](../results/prior_scoring/) | Frozen group assignments and the comparison summary |
 | [`tests/`](../tests/) and [`writeup/`](../writeup/) | Tests, manuscript source and figures |
@@ -20,7 +20,7 @@ The decay-rate and calibration commands also run at their previous paths directl
 
 ## Prepare catalogue test fixtures
 
-The catalogue tests rebuild expressions from three CSVs released by Constantin et al. The analysis and formula ledger use the checked-in catalogues. The fixture checkout is only required for the full test suite or for rebuilding those three catalogues from their source.
+The catalogue tests rebuild expressions from three CSVs released by Constantin et al. The analyses and the browser use the checked-in formula records. The fixture checkout is only required for the full test suite or for rebuilding those three catalogues from their source.
 
 On a fresh checkout, fetch the published revision and materialise the three input files.
 

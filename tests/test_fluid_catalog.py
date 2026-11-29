@@ -1,4 +1,4 @@
-"""Keep the fluid ledger in sync with its source-linked roster."""
+"""Keep the fluid catalogue in sync with its source-linked roster."""
 
 import json
 import unittest

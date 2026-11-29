@@ -81,9 +81,8 @@ class FeynmanCatalogTests(unittest.TestCase):
             self.assertEqual(rec.source_url, chapter)
         self.assertEqual(g.source_locator, "(6.20)")
 
-    def test_counts_still_match_released_complexity(self):
+    def test_gaussian_counts_match_the_tree(self):
         g = self.by_orig["I.6.2"]
-        self.assertEqual(g.complexity, g.original_complexity)
         self.assertEqual(g.complexity, 15)
         # rank_counts duck-types FormulaRecord the same way as EIEntry
         n = sum(M.rank_counts([g]).values())
@@ -218,12 +217,9 @@ class FeynmanCatalogTests(unittest.TestCase):
         lande_g = _find_label(self.by_orig["II.34.11"].to_json()["tree"], "g_")
         self.assertEqual(lande_g["kind"], "variable")
         rec_c = self.by_orig["I.29.4"]
-        self.assertEqual(rec_c.original_n_variables, 2)
         self.assertEqual(rec_c.n_variables, 1)
         self.assertEqual(rec_c.n_constants, 1)
-        self.assertEqual(rec_c.complexity, rec_c.original_complexity)
         rec_h = self.by_orig["I.34.27"]
-        self.assertEqual(rec_h.original_n_variables, 2)
         self.assertEqual(rec_h.n_variables, 1)
         self.assertEqual(rec_h.n_constants, 2)
         self.assertIn("h", rec_h.constant_names)
@@ -291,7 +287,6 @@ class FeynmanCatalogTests(unittest.TestCase):
 
     def test_I3217_numbers_drop_collapsed_four(self):
         rec = self.by_orig["I.32.17"]
-        self.assertEqual(rec.original_n_numbers, 5)
         self.assertEqual(rec.n_numbers, 4)
         self.assertEqual(rec.n_constants, 3)
         self.assertEqual(rec.n_variables, 5)
@@ -408,6 +403,54 @@ class FeynmanCatalogTests(unittest.TestCase):
         self.assertIn(r"\left(\frac", tex)
 
 
+class CatalogueSplitTests(unittest.TestCase):
+    def test_fixed_roles_refer_to_distinct_visible_records(self):
+        split = json.loads((C.CATALOG_DIR / "prior_split.json").read_text())
+        train, test = set(split["train"]), set(split["test"])
+        self.assertEqual((len(train), len(test)), (510, 182))
+        self.assertEqual(len(train) + len(test), len(split["train"]) + len(split["test"]))
+        self.assertTrue(train.isdisjoint(test))
+
+        exclusions = split["excluded"]
+        self.assertTrue((train | test).isdisjoint(exclusions))
+        self.assertEqual(sum(e["status"] == "documented" for e in exclusions.values()), 359)
+        self.assertEqual(sum(e["status"] == "unresolved" for e in exclusions.values()), 39)
+        self.assertEqual(len(exclusions), 398)
+        visible = {}
+        retired = {"original_n_variables", "original_n_numbers", "original_n_constants",
+                   "original_complexity", "csv_disagreements"}
+        for path in C.CATALOG_DIR.glob("*.json"):
+            payload = json.loads(path.read_text())
+            if "n_records" not in payload:
+                continue
+            for row in payload["records"]:
+                self.assertTrue(retired.isdisjoint(row), row["id"])
+                if row.get("status") != "qm":
+                    self.assertNotIn(row["id"], visible)
+                    visible[row["id"]] = "feynman_lectures" if path.stem.startswith("feynman_lectures") else path.stem
+        self.assertTrue((train | test | exclusions.keys()).issubset(visible))
+        for exclusion in exclusions.values():
+            links = exclusion["links"]
+            self.assertTrue(links)
+            self.assertEqual(len({link["target"] for link in links}), len(links))
+            for link in links:
+                self.assertIn(link["target"], test)
+                self.assertEqual(visible[link["target"]], link["collection"])
+                self.assertTrue(link["reason"].strip())
+        self.assertIn("I.9.18b", test)
+        self.assertNotIn("I.9.18", train | test)
+        self.assertIn("flp2.36.20", train)  # Cleared in the dependency review.
+        self.assertEqual(exclusions["flp2.25.u65"]["links"][0]["target"], "II.4.23")
+        self.assertEqual(exclusions["flp1.32.14"]["status"], "unresolved")
+        self.assertIn("I.29.16", [link["target"] for link in exclusions["flp1.32.14"]["links"]])
+
+    def test_alternative_benchmark_formulas_have_reviewed_subjects(self):
+        annotations = json.loads((C.CATALOG_DIR / "feynman_branches.json").read_text())
+        variants = {row["id"]: row["branches"] for row in annotations["benchmark_variants"]}
+        self.assertEqual(variants, {"I.9.18b": ["Mechanics"], "I.12.2b": ["EM"], "I.12.4b": ["EM"]})
+        self.assertTrue(variants.keys().isdisjoint(row["id"] for row in annotations["records"]))
+
+
 class CatalogBranchTests(unittest.TestCase):
     def test_rebuilt_wikipedia_keeps_curated_branches(self):
         records = C.seed_wiki()
@@ -510,8 +553,6 @@ class WikiCatalogTests(unittest.TestCase):
         self.assertIn("R", rec.constant_names)
         self.assertEqual(rec.n_variables, 3)
         self.assertEqual(rec.n_constants, 1)
-        self.assertEqual(rec.original_n_variables, 3)
-        self.assertEqual(rec.original_n_constants, 1)
         self.assertEqual(rec.complexity, 9)
         tree = rec.to_json()["tree"]
         self.assertEqual(_find_label(tree, "R")["kind"], "constant")
@@ -581,8 +622,6 @@ class WikiCatalogTests(unittest.TestCase):
         self.assertEqual(_find_label(tree, "c")["kind"], "variable")
         self.assertEqual(rec.n_variables, 22)
         self.assertEqual(rec.n_constants, 3)
-        self.assertEqual(rec.original_n_variables, 22)
-        self.assertEqual(rec.original_n_constants, 3)
         self.assertIsNone(rec.to_json().get("c1"))
         nat = C.rewrite_units(rec, "natural")
         self.assertIn("c", C._name_occurrences(nat))
@@ -595,8 +634,6 @@ class WikiCatalogTests(unittest.TestCase):
         self.assertNotIn("h", rec.constant_names)
         tree = rec.to_json()["tree"]
         self.assertEqual(_find_label(tree, "g")["kind"], "constant")
-        self.assertEqual(rec.original_n_variables, 3)
-        self.assertEqual(rec.original_n_constants, 1)
         self.assertNotIn("hbar1", rec.to_json())
         nat = C.rewrite_units(rec, "natural")
         self.assertIn("h", C._name_occurrences(nat))
@@ -804,16 +841,12 @@ class InflationCatalogTests(unittest.TestCase):
         self.assertIn("A", rec.constant_names)
         self.assertEqual(rec.n_variables, 3)
         self.assertEqual(rec.n_constants, 4)
-        self.assertEqual(rec.original_n_variables, 3)
-        self.assertEqual(rec.original_n_constants, 4)
-        self.assertEqual(rec.complexity, rec.original_complexity)
         tex = rec.to_json()["latex"]
         self.assertIn(r"16", tex)
         self.assertIn(r"\sqrt{6}", tex)
         self.assertIn(r"\pi^{2}", tex)
         # 16 and √6 sit in the denominator of A / (16 π² √6).
         self.assertIn(r"16 \pi^{2} \sqrt{6}", tex)
-        self.assertFalse(C.csv_disagreements(rec))
         self.assertIn("A is a constant", rec.notes)
 
     def test_rchi_A_is_a_constant(self):
@@ -822,33 +855,6 @@ class InflationCatalogTests(unittest.TestCase):
         self.assertEqual(_find_label(tree, "A")["kind"], "constant")
         self.assertEqual(rec.n_variables, 3)
         self.assertEqual(rec.n_constants, 4)
-
-    def test_csv_count_mismatches_are_documented(self):
-        flagged = {r.id: C.csv_disagreements(r) for r in self.recs
-                   if C.csv_disagreements(r)}
-        self.assertEqual(set(flagged), set(C._EI_COUNT_NOTES) | {"CCSI", "HNI"})
-        self.assertEqual(set(flagged), {
-            "HF1I", "CNAI", "SFI", "II", "SAII",
-            "VFMI", "FI", "DEI", "SABI", "VHI", "DSI", "CCSI", "HNI",
-        })
-        self.assertNotIn("RCHI", flagged)
-        self.assertFalse(C.csv_disagreements(self.by_id["RCHI"]))
-        self.assertEqual(set(flagged["HF1I"]), {"complexity"})
-        self.assertEqual(set(flagged["SFI"]), {"variables"})
-        self.assertEqual(set(flagged["VHI"]), {"variables"})
-        self.assertEqual(set(flagged["DSI"]), {"variables"})
-        self.assertEqual(set(flagged["SABI"]), {"numbers"})
-        self.assertEqual(set(flagged["VFMI"]),
-                         {"variables", "numbers", "complexity"})
-        self.assertFalse(C.csv_disagreements(self.by_id["SI"]))
-        self.assertFalse(C.csv_disagreements(self.by_id["LFI"]))
-        for rec in self.recs:
-            blob = rec.to_json()
-            self.assertEqual(blob["csv_disagreements"],
-                             C.csv_disagreements(rec), rec.id)
-            if rec.id in C._EI_COUNT_NOTES:
-                self.assertIn("CSV", rec.notes, rec.id)
-
 
 class MotzkinBaselineTests(unittest.TestCase):
     def test_tree_size_matches_the_requested_complexity(self):
