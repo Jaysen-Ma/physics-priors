@@ -1,6 +1,6 @@
 \documentclass{article}
 % Official ICLR 2027 style: https://iclr.cc/Conferences/2027/AuthorGuidelines
-\usepackage{iclr2027_conference,times}
+\usepackage{template/iclr2027_conference,times}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{longtable,array}
@@ -221,7 +221,7 @@ We built a public formula catalogue to investigate what patterns of operator use
 
 We adapted a pooled Katz back-off prior by giving formulas from the target branch greater training weight and blending the resulting model with the pooled prior. Both models learned from the same equations. At the best shared grid setting, the branch-dependent prior assigned 2.63 times as much probability as the pooled prior to held-out equation forms in random six-fold cross-validation and 1.50 times as much in the retrospective discovery holdout, on a geometric-average basis across equations. All seven branches improved at this setting in both evaluations. Across the full grid, the overall ratio exceeded one at all 1,260 settings in cross-validation and at 94.8\% of settings in the retrospective holdout. For the physics branches studied here, fine-tuning a Katz prior with branch information can therefore give the underlying equation form higher prior probability.
 
-\bibliographystyle{iclr2027_conference}
+\bibliographystyle{template/iclr2027_conference}
 \bibliography{refs,equation_sources}
 
 \appendix
