@@ -83,7 +83,7 @@ The Feynman classification covers six branches of physics, namely mechanics, ele
 
 \subsubsection{Ranking operator frequencies}
 
-Within each collection $\mathcal D_i$, we rank the observed operator types by their total counts across expressions. Let $n_{i,r}$ be the count at rank $r$ and $R_i$ the number of observed operator types. The relative frequency at rank $r$ is
+Within each collection $\mathcal D_i$, we rank the observed operator types by their total counts across expressions. Following \citet{constantin2026}, we count unary negation, as in $-x$, and binary subtraction, as in $x-y$, as distinct operator types. Let $n_{i,r}$ be the count at rank $r$ and $R_i$ the number of observed operator types. The relative frequency at rank $r$ is
 \begin{equation}
 f_{i,r}=\frac{n_{i,r}}{\sum_{s=1}^{R_i}n_{i,s}}
 \qquad r=1,\ldots,R_i
@@ -128,7 +128,7 @@ In this section, we explore whether knowing which branch of physics a symbolic r
 We use two evaluation designs. Random six-fold cross-validation tests whether branch labels help describe another equation drawn from the catalogue. The retrospective discovery holdout tests whether they help when training equations have also been screened for physical dependence on the target laws. For each design we report the overall probability ratio across held-out equations and the number of physics branches whose ratio exceeds one.
 
 \subsection{Expression trees and the pooled prior}
-Following \citet{bartlett2023}, we represent each formula as an ordered expression tree and reuse their Katz back-off implementation. We assign separate leaf tokens to symbols and numbers, treating numerical literals and $\pi$ as numbers. We fit separate conditional models for right children of binary operators and for the remaining nodes.
+Following \citet{bartlett2023}, we represent formulas as ordered expression trees and reuse their Katz back-off implementation. For both priors, we use four binary operators (addition, multiplication, division and exponentiation) and six unary functions ($\sin$, $\cos$, $\exp$, $\log$, $\arcsin$ and absolute value). These ten operators suffice to represent every formula in the prior comparison. We encode unary negation of a symbol $-x$ as $(-1)x$ and binary subtraction $x-y$ as $x+(-1)y$. When the negated operand is a numerical literal, we absorb the sign into its value. We also express square roots, $\tan$ and $\tanh$ using this vocabulary. Numerical literals and $\pi$ share a number token distinct from the symbol token. We fit separate conditional models for right children of binary operators and for all other nodes.
 
 The context length (or history length) $h$ counts the available conditioning slots. A right child uses one slot for its left sibling's token and up to $h-1$ slots for its nearest ancestors. Other nodes use up to $h$ nearest ancestors. We vary $h$ from 1 to 14, enough to include the full history of every node in the evaluation set.
 
