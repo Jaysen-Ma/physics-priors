@@ -80,7 +80,7 @@ This regenerates the [fit parameters and log errors](../results/exponential_fit/
 
 ## Reproduce the SBI intervals
 
-Use a separate Python 3.12 environment for the simulation-based inference comparison in Section 3.2.1.
+Use a separate Python 3.12 environment for the simulation-based inference comparison in Appendix C.1.
 
 ```bash
 python3.12 -m venv .venv-sbi
@@ -98,7 +98,7 @@ Each run writes a summary and a posterior density grid for each collection to `r
 
 Both evaluations use the same roster of 1,090 equations, the same branch labels and the same Katz scorer. In random six-fold cross-validation, each equation appears in one test fold across all its labels. Each fit uses every equation in the other five folds. In the retrospective holdout, a review of physical dependencies leaves 510 training equations and 182 test equations. The public catalogue’s training, test and exclusion tags refer to this second design. [Formula roster](../data/priors/seven_branch_folds.json) · [Random folds](../data/priors/random_sixfold.json) · [Discovery assignments and exclusion reasons](../data/catalog/prior_split.json)
 
-To regenerate the paired grid and the fourteen tables in Appendix D from the saved whole-tree log probabilities, run
+To regenerate the paired grid and the fourteen tables in Appendix E from the saved whole-tree log probabilities, run
 
 ```bash
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m physics_priors.analysis.prior_design_comparison
@@ -121,3 +121,13 @@ To inspect the fixed holdout separately, run `OPENBLAS_NUM_THREADS=1 .venv/bin/p
 The six-fold grid was used for model development. The archived fold assignments are in the [formula roster](../data/priors/seven_branch_folds.json). Run `physics-priors-compare-seven-branches --numeric-leaves --ablation --workers 4` to reproduce the [earlier six-fold grid](../results/prior_scoring/expanded_fluid_numeric_grid.csv).
 
 The comparison uses the Katz back-off and Good–Turing implementation from [Bartlett and Desmond's Katz repository, pinned revision](https://github.com/DeaglanBartlett/katz/tree/71544a6feafb3162713fcd67a95c24d6616eeb85). The required modules and their [MIT license](../src/physics_priors/priors/_katz/LICENSE) are included with the package.
+
+## Build the manuscript
+
+From the repository root, run
+
+```bash
+latexmk -cd -pdf -interaction=nonstopmode -halt-on-error writeup/main.tex
+```
+
+This rebuilds [the manuscript PDF](../writeup/main.pdf) with pdfLaTeX and BibTeX. The ICLR 2027 layout and bibliography files are included in `writeup/`. A minimal TeX Live installation also needs the template dependencies `eso-pic`, `fancyhdr`, `natbib` and the Times, Helvetica and Courier fonts. [Official ICLR template](https://iclr.cc/Conferences/2027/AuthorGuidelines)
