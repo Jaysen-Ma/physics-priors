@@ -6,4 +6,4 @@ The collection contains 143 formulas from 22 public research papers and lecture-
 - [sources.json](sources.json) maps source IDs to citations and PDF URLs. The table gives the one-based PDF page and equation or section locator for each formula.
 - [astrophysics.json](../catalog/astrophysics.json) is the generated data used by the catalogue. It includes the source links, expression trees and operator counts.
 
-See the [reproduction guide](../../docs/reproduction.md#build-the-catalogs) to regenerate the JSON from the curated table.
+See the [reproduction guide](../../docs/reproduction.md#build-the-catalogues) to regenerate the JSON from the curated table.

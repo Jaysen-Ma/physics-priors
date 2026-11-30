@@ -1,22 +1,15 @@
-"""Focused checks for exponential fitting, tail exclusion and simultaneous intervals.
-
-These tests check the calculations. They do not estimate confidence-interval coverage.
-"""
+"""Focused checks for exponential fitting and bootstrap resampling."""
 import unittest
 
 import numpy as np
 
 from physics_priors.exponential_fit import (
     BOOTSTRAP_SEED,
-    QUANTILE_METHOD,
     STATUS_DEGENERATE,
-    STATUS_FAILED,
     STATUS_OK,
     bootstrap_type_matrix,
     fit_exponential,
     loss,
-    pairwise_differences,
-    simultaneous_intervals,
     tail_exclusion,
 )
 
@@ -135,67 +128,6 @@ class BootstrapRuleTests(unittest.TestCase):
         self.assertTrue(np.all(statuses == STATUS_DEGENERATE))
 
 
-class PairwiseAndSimultaneousTests(unittest.TestCase):
-    def test_identical_inputs_have_zero_difference(self):
-        rows = pairwise_differences({"A": 0.34, "B": 0.34}, ["A", "B"])
-        self.assertEqual(rows[0]["delta"], 0.0)
-
-    def test_direction_follows_the_input_rates(self):
-        rows = pairwise_differences({"A": 0.40, "B": 0.30}, ["A", "B"])
-        self.assertGreater(rows[0]["delta"], 0.0)
-        flipped = pairwise_differences({"A": 0.30, "B": 0.40}, ["A", "B"])
-        self.assertLess(flipped[0]["delta"], 0.0)
-
-    def test_intervals_are_centred_at_the_original_estimate(self):
-        delta = np.array([0.10, -0.05])
-        draws = np.array([
-            [0.10, -0.05],
-            [0.12, -0.04],
-            [0.08, -0.06],
-            [0.11, -0.05],
-        ])
-        result = simultaneous_intervals(delta, draws)
-        self.assertEqual(result["centring"], "original_estimate")
-        self.assertEqual(result["quantile_method"], QUANTILE_METHOD)
-        for interval, hat in zip(result["intervals"], delta):
-            lo, hi = interval["simultaneous_ci95"]
-            self.assertAlmostEqual(0.5 * (lo + hi), hat, places=10)
-            self.assertFalse(interval["zero_se"])
-
-    def test_zero_standard_error_collapses_to_the_point(self):
-        delta = np.array([0.2, 0.0])
-        draws = np.column_stack([
-            np.full(10, 0.2),
-            np.linspace(-0.01, 0.01, 10),
-        ])
-        result = simultaneous_intervals(delta, draws)
-        point = result["intervals"][0]
-        self.assertTrue(point["zero_se"])
-        self.assertEqual(point["simultaneous_ci95"], (0.2, 0.2))
-        self.assertTrue(point["excludes_zero"])
-        self.assertEqual(result["interval_validity"], "approximate_simultaneous")
-
-    def test_zero_standard_error_that_is_not_the_original_estimate_is_unresolved(self):
-        delta = np.array([0.2])
-        draws = np.full((8, 1), 0.4)
-        result = simultaneous_intervals(delta, draws)
-        self.assertIsNone(result["critical_value"])
-        self.assertIsNone(result["intervals"][0]["simultaneous_ci95"][0])
-        self.assertEqual(result["interval_validity"], "unresolved")
-
-    def test_incomplete_replicate_is_counted(self):
-        delta = np.array([0.1, 0.2])
-        draws = np.array([
-            [0.1, 0.2],
-            [0.12, np.nan],
-            [0.08, 0.22],
-        ])
-        result = simultaneous_intervals(delta, draws)
-        self.assertEqual(result["n_incomplete"], 1)
-        self.assertEqual(result["interval_validity"], "unresolved")
-
-
-
 class UntrimmedRegressionTests(unittest.TestCase):
     def test_default_retains_all_positive_ranks(self):
         fit = fit_exponential([339,153,123,107,103,72,70,49,29,9,9,7,2,1])
@@ -212,17 +144,6 @@ class UntrimmedRegressionTests(unittest.TestCase):
         a = fit_exponential({'x':50,'plus':20,'sin':5})
         b = fit_exponential([50,20,5])
         self.assertEqual(a.beta,b.beta)
-
-    def test_cluster_multiplicity_is_shared_across_rows(self):
-        from physics_priors.exponential_fit import stratified_cluster_weights
-        class PickFirst:
-            def integers(self, low, high, size):
-                return np.zeros(size,dtype=int)
-        # Rows 0 and 2 may belong to different physics branches, but share
-        # a source chapter and therefore must get the same multiplicity.
-        clusters = [np.array([0,2]), np.array([1]), np.array([3,4])]
-        weights = stratified_cluster_weights(clusters,[np.array([0,1]),np.array([2])],5,PickFirst())
-        np.testing.assert_array_equal(weights,[2,0,2,1,1])
 
 
 if __name__ == "__main__":

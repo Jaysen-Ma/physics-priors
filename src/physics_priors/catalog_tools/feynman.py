@@ -36,7 +36,7 @@ def corpus_records():
     for record in bench:
         volume, chapter = chapter_from_url(record.source_url) or (None, None)
         rows.append((record, dict(source="benchmark", volume=volume,
-                                 chapter=chapter, notation=False)))
+                                 chapter=chapter)))
     bench_shape = {(chapter_from_url(r.source_url), lecture_builder.signature(r.formula), lecture_builder.consts(r.formula)) for r in bench}
     seen = set()
     for r in bench:
@@ -67,10 +67,8 @@ def corpus_records():
                 continue
             seen.add(ex)
             added[f"v{v}"] += 1
-            names = set(d.get("variable_names") or []) | set(re.findall(r"[A-Za-z_]\w*", r.formula))
-            notation = any(n.startswith("avg") for n in names) or "i" in names or "I" in names
             rows.append((r, dict(source=f"lectures_v{v}", volume=d["volume"],
-                                 chapter=d["chapter"], notation=notation)))
+                                 chapter=d["chapter"])))
     return rows, dict(dedupe), dict(added)
 
 
@@ -104,12 +102,10 @@ def feynman_corpus(labels_path=LABELS, *, branches=ORDER):
     return [(record, labels[record.id], meta) for record, meta in rows], dedupe, added
 
 
-def groups_of(rows, *, branches=ORDER, drop=None):
+def groups_of(rows, *, branches=ORDER):
     """Map each analysis branch to its expression indices."""
     out = {key: [] for key in branches}
-    for i, (_record, labels, meta) in enumerate(rows):
-        if drop and drop(meta):
-            continue
+    for i, (_record, labels, _meta) in enumerate(rows):
         for tag in labels["branches"]:
             out[tag].append(i)
     return {key: np.asarray(indices) for key, indices in out.items() if len(indices) >= 5}

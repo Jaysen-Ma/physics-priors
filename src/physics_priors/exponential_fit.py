@@ -283,15 +283,13 @@ def bootstrap_type_matrix(
     n_boot: int = BOOTSTRAP_REPS,
     seed: int = BOOTSTRAP_SEED,
     threshold: float | None = PRIMARY_THRESHOLD,
-    clusters: list[np.ndarray] | None = None,
     rng: np.random.Generator | None = None,
 ) -> tuple[ExponentialFit, np.ndarray, np.ndarray]:
     """Resample rows of a per-equation type-count matrix and refit.
 
     Each row is one equation. A bootstrap draw resamples rows with
-    replacement. If ``clusters`` is given, draws resample those row-groups
-    instead, keeping every equation in a sampled cluster together. The
-    original fit is computed on all rows. Returns ``(fit, betas, statuses)``.
+    replacement. The original fit is computed on all rows. Returns
+    ``(fit, betas, statuses)``.
     Status entries are the strings ``ok``, ``boundary``, ``degenerate`` and
     ``failed``. Non-numeric fits are NaN and are not deleted.
     """
@@ -306,146 +304,9 @@ def bootstrap_type_matrix(
         statuses[:] = STATUS_FAILED
         return original, betas, statuses
     generator = rng if rng is not None else np.random.default_rng(seed)
-    if clusters is None:
-        for i in range(n_boot):
-            drawn = generator.integers(0, n_rows, n_rows)
-            beta, status = _fit_type_vector(_weights(drawn, n_rows) @ matrix, threshold)
-            betas[i] = beta
-            statuses[i] = status
-        return original, betas, statuses
-    n_clusters = len(clusters)
-    if n_clusters == 0:
-        statuses[:] = STATUS_FAILED
-        return original, betas, statuses
     for i in range(n_boot):
-        picked = generator.integers(0, n_clusters, n_clusters)
-        weight = np.zeros(n_rows)
-        for cluster_id in picked:
-            weight[clusters[cluster_id]] += 1.0
-        beta, status = _fit_type_vector(weight @ matrix, threshold)
+        drawn = generator.integers(0, n_rows, n_rows)
+        beta, status = _fit_type_vector(_weights(drawn, n_rows) @ matrix, threshold)
         betas[i] = beta
         statuses[i] = status
     return original, betas, statuses
-
-
-def stratified_cluster_weights(clusters, strata, n_rows, rng):
-    """Resample clusters within strata; one weight applies to all their rows."""
-    weights = np.zeros(n_rows)
-    for cluster_ids in strata:
-        for picked in rng.integers(0, len(cluster_ids), len(cluster_ids)):
-            weights[clusters[cluster_ids[picked]]] += 1
-    return weights
-
-
-def pairwise_differences(betas: dict[str, float], order: list[str]) -> list[dict]:
-    """All ordered pairs i < j in ``order``, delta = beta_i - beta_j."""
-    rows = []
-    for i, left in enumerate(order):
-        for right in order[i + 1:]:
-            rows.append({
-                "a": left,
-                "b": right,
-                "delta": float(betas[left] - betas[right]),
-            })
-    return rows
-
-
-def simultaneous_intervals(
-    delta_hat: np.ndarray,
-    draws: np.ndarray,
-    *,
-    level: float = 0.95,
-) -> dict:
-    """Centred max-statistic simultaneous intervals.
-
-    ``draws`` has shape (n_boot, n_comparisons). A draw is centred by
-    subtracting the original estimate, not the bootstrap mean. ``s_j`` is the
-    sample standard deviation of the finite draws of comparison ``j``.
-
-    Replicates that are missing any comparison are counted and left out of
-    the maximum statistic. If any comparison has a zero standard deviation,
-    that comparison is reported explicitly. A zero standard deviation with
-    every finite draw equal to the original estimate contributes nothing to
-    the maximum, and the interval collapses to the point estimate. Any other
-    zero-standard-deviation case is marked unresolved.
-    """
-    delta_hat = np.asarray(delta_hat, dtype=float)
-    draws = np.asarray(draws, dtype=float)
-    if draws.ndim != 2 or draws.shape[1] != delta_hat.size:
-        raise ValueError("draws must be (n_boot, n_comparisons)")
-    n_boot, n_comp = draws.shape
-    finite = np.isfinite(draws)
-    complete = finite.all(axis=1)
-    n_incomplete = int((~complete).sum())
-    s = np.empty(n_comp)
-    zero_se = np.zeros(n_comp, dtype=bool)
-    unresolved_se = np.zeros(n_comp, dtype=bool)
-    for j in range(n_comp):
-        column = draws[finite[:, j], j]
-        if column.size <= 1:
-            s[j] = 0.0 if column.size == 1 else float("nan")
-        else:
-            s[j] = float(column.std(ddof=1))
-        if column.size == 0 or not np.isfinite(s[j]):
-            unresolved_se[j] = True
-            zero_se[j] = True
-            continue
-        if s[j] == 0.0:
-            zero_se[j] = True
-            if not np.allclose(column, delta_hat[j]):
-                unresolved_se[j] = True
-    validity = "approximate_simultaneous"
-    if n_incomplete or unresolved_se.any() or not np.isfinite(delta_hat).all():
-        validity = "unresolved"
-    m_values = np.array([])
-    if complete.any() and np.isfinite(s).all() and not unresolved_se.any():
-        scale = s.copy()
-        # A comparison with no bootstrap variation adds a zero term.
-        varying = scale > 0
-        centred = draws[complete] - delta_hat
-        if varying.any():
-            m_values = np.max(np.abs(centred[:, varying] / scale[varying]), axis=1)
-        else:
-            m_values = np.zeros(int(complete.sum()))
-    if m_values.size == 0 or validity == "unresolved" and unresolved_se.any():
-        c = None
-    else:
-        c = float(np.quantile(m_values, level, method=QUANTILE_METHOD))
-    intervals = []
-    for j in range(n_comp):
-        if c is None or not np.isfinite(s[j]) or unresolved_se[j]:
-            lo = hi = None
-        elif s[j] == 0.0:
-            lo = hi = float(delta_hat[j])
-        else:
-            half = c * s[j]
-            lo = float(delta_hat[j] - half)
-            hi = float(delta_hat[j] + half)
-        excludes = None if lo is None else bool(lo > 0 or hi < 0)
-        intervals.append({
-            "delta": float(delta_hat[j]),
-            "boot_se": None if not np.isfinite(s[j]) else float(s[j]),
-            "zero_se": bool(zero_se[j]),
-            "simultaneous_ci95": (lo, hi),
-            "excludes_zero": excludes,
-        })
-    individual = []
-    for j in range(n_comp):
-        column = draws[finite[:, j], j]
-        if column.size == 0:
-            individual.append((None, None))
-        else:
-            lo, hi = np.quantile(column, [(1 - level) / 2, 1 - (1 - level) / 2], method=QUANTILE_METHOD)
-            individual.append((float(lo), float(hi)))
-    return {
-        "level": level,
-        "quantile_method": QUANTILE_METHOD,
-        "critical_value": c,
-        "n_boot": int(n_boot),
-        "n_incomplete": n_incomplete,
-        "n_complete": int(complete.sum()),
-        "interval_validity": validity if c is not None or validity == "unresolved" else "unresolved",
-        "intervals": intervals,
-        "individual_percentile_ci95": individual,
-        "centring": "original_estimate",
-    }
