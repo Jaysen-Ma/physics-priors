@@ -23,14 +23,6 @@ LONG = {
 }
 ORDER = list(LONG)
 
-# Exact inputs for the published Feynman-only analyses.
-STUDY_LABELS = CATALOG_DIR.parent / "priors" / "feynman_multilabel_labels.json"
-STUDY_BRANCHES = {
-    "SR": "Special relativity", "QM": LONG["QM"], "EM": LONG["EM"],
-    "Waves+optics": LONG["Waves+optics"], "Classical": "Classical mechanics",
-    "Thermo": LONG["Thermo"], "Fluid+continuum": LONG["Fluid+continuum"],
-}
-
 
 def chapter_from_url(url):
     m = re.search(r"/(I{1,3})_(\d+)\.html", url or "")
@@ -97,10 +89,10 @@ def load_labels(rows, labels_path=LABELS, *, branches=ORDER):
         raise ValueError("The Feynman formulas differ from the catalogue used for Codex labelling.")
 
     for row in labels:
-        tags, primary = row["branches"], row["primary"]
-        if (len(tags) != len(set(tags)) or set(tags) - set(branches)
-                or (tags and primary not in tags)
-                or (not tags and (primary is not None or not row.get("outside")))):
+        tags = row["branches"]
+        if (not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags)
+                or len(tags) != len(set(tags)) or set(tags) - set(branches)
+                or bool(tags) == bool(row.get("outside"))):
             raise ValueError(f"Invalid Codex branch labels for {row['id']}.")
     return {row["id"]: row for row in labels}, hashlib.sha256(labels_bytes).hexdigest()
 
@@ -112,15 +104,12 @@ def feynman_corpus(labels_path=LABELS, *, branches=ORDER):
     return [(record, labels[record.id], meta) for record, meta in rows], dedupe, added
 
 
-def groups_of(rows, *, branches=ORDER, primary_only=False, drop=None):
+def groups_of(rows, *, branches=ORDER, drop=None):
     """Map each analysis branch to its expression indices."""
     out = {key: [] for key in branches}
     for i, (_record, labels, meta) in enumerate(rows):
         if drop and drop(meta):
             continue
-        tags = labels["branches"]
-        if primary_only and tags:
-            tags = (labels["primary"],)
-        for tag in tags:
+        for tag in labels["branches"]:
             out[tag].append(i)
     return {key: np.asarray(indices) for key, indices in out.items() if len(indices) >= 5}

@@ -91,17 +91,6 @@ jobs:
           test -s results/exponential_fit/diagnostics/boot_32/summary.json
           test -s results/exponential_fit/diagnostics/coverage_2_8/coverage_check.json
           physics-priors-compare
-          test -s results/prior_scoring/run/scores.csv
-          python - <<'PY'
-          import json
-          from math import isclose
-          from pathlib import Path
-
-          saved = json.loads(Path("results/prior_scoring/summary.json").read_text())["overall"]
-          actual = json.loads(Path("results/prior_scoring/run/summary.json").read_text())["overall"]
-          assert actual["n_scores"] == saved["n_scores"]
-          assert actual["by_branch"].keys() == saved["by_branch"].keys()
-          for branch, expected in saved["by_branch"].items():
-              assert isclose(actual["by_branch"][branch], expected, rel_tol=0, abs_tol=1e-5), branch
-          PY
+          test -s .scratch/prior-design-comparison/summary.json
+          cmp writeup/generated/prior_grid_tables.tex .scratch/prior-design-comparison/prior_grid_tables.tex
           git diff --exit-code

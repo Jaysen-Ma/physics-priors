@@ -4,7 +4,7 @@
 Primary fit: unweighted least squares of log frequency against a normalised
 exponential, retaining every positive-count operator rank.
 Uncertainty: 10,000 equation-level bootstrap replicates using the project seed.
-Branch differences: 21 pairwise contrasts with centred simultaneous nominal 95% intervals.
+Branch differences: pairwise contrasts between the Feynman subjects with centred simultaneous nominal 95% intervals.
 
 Run from the repository root:
 
@@ -64,11 +64,11 @@ OUT = ROOT / "results" / "exponential_fit"
 FIG = ROOT / "writeup" / "figures"
 GEN = ROOT / "writeup" / "generated"
 FLUID_ROSTER = ROOT / "data" / "fluid_branch.csv"
-ORDER = list(FY.STUDY_BRANCHES)
-LONG = FY.STUDY_BRANCHES
+ORDER = FY.ORDER
+LONG = FY.LONG
 COLORS = {
-    "SR": "#d62728", "QM": "#9467bd", "EM": "#1f77b4", "Waves+optics": "#17becf",
-    "Classical": "#7f7f7f", "Thermo": "#ff7f0e", "Fluid+continuum": "#2ca02c",
+    "QM": "#9467bd", "EM": "#1f77b4", "Waves+optics": "#17becf",
+    "Mechanics": "#7f7f7f", "Thermo": "#ff7f0e", "Fluid+continuum": "#2ca02c",
 }
 THRESHOLDS = [("none", None)]
 CORPORA = (
@@ -261,8 +261,8 @@ def write_tex(payload: dict) -> None:
     def macro(name, value):
         lines.append(f"\\newcommand{{\\{name}}}{{{value}}}")
     for key, summary in payload["branches"][primary].items():
-        tag = {"SR": "SR", "QM": "QM", "EM": "EM", "Waves+optics": "Waves",
-               "Classical": "Classical", "Thermo": "Thermo", "Fluid+continuum": "Fluid"}[key]
+        tag = {"QM": "QM", "EM": "EM", "Waves+optics": "Waves",
+               "Mechanics": "Mechanics", "Thermo": "Thermo", "Fluid+continuum": "Fluid"}[key]
         macro(f"beta{tag}", fmt(summary["beta"]))
         macro(f"sig{tag}", fmt(summary["boot_se"]))
         macro(f"n{tag}", summary["n_equations"])
@@ -395,7 +395,7 @@ def plot_all(payload, rank_curves) -> None:
     ax.set_xlabel(r"Difference of $\beta$  (simultaneous nominal 95% interval)")
     save_fig(fig, "beta_differences")
 
-    fig, axes = plt.subplots(2, 4, figsize=(9.6, 5.0), sharey=True)
+    fig, axes = plt.subplots(2, 3, figsize=(8.0, 5.0), sharey=True)
     for ax, key in zip(axes.flat, ORDER):
         curve = rank_curves[key]
         rank = np.asarray(curve["rank"])
@@ -408,7 +408,6 @@ def plot_all(payload, rank_curves) -> None:
             ax.plot(rank, curve["model"], color="black", lw=1)
         ax.set_yscale("log")
         ax.set_title(f"{LONG[key]}\n" + rf"$\beta$={primary[key]['beta']:.3f}", fontsize=8)
-    axes.flat[-1].axis("off")
     axes.flat[0].legend(fontsize=7, frameon=False)
     for ax in axes[1, :3]:
         ax.set_xlabel("Original rank")
@@ -496,7 +495,7 @@ def main() -> int:
         OUT = OUT / "diagnostics" / f"boot_{args.boot}"
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
-    rows, dedupe, added = FY.feynman_corpus(FY.STUDY_LABELS, branches=ORDER)
+    rows, dedupe, added = FY.feynman_corpus()
     records = [record for record, _branch, _meta in rows]
     full_matrix = matrix_from_entries([record_as_entry(record) for record in records])
     groups = FY.groups_of(rows, branches=ORDER)
@@ -624,8 +623,9 @@ def main() -> int:
         "dependence": "All equations in a selected chapter receive the same multiplicity across branches."
     }
 
+    # Keep the published random streams for the remaining sensitivity and unit fits.
+    generator()  # Stream previously used by the single-label sensitivity check.
     scenarios = {
-        "primary_label_only": FY.groups_of(rows, branches=ORDER, primary_only=True),
         "notation_dropped": FY.groups_of(rows, branches=ORDER, drop=lambda meta: meta["notation"]),
         "volume_iii_dropped": FY.groups_of(rows, branches=ORDER, drop=lambda meta: meta["volume"] == "III"),
     }
@@ -721,7 +721,7 @@ def main() -> int:
     ]
     data_files = [
         "data/catalog/feynman.json",
-        str(FY.STUDY_LABELS.relative_to(ROOT)),
+        str(FY.LABELS.relative_to(ROOT)),
         "data/catalog/feynman_lectures_v1.json",
         "data/catalog/feynman_lectures_v2.json",
         "data/catalog/feynman_lectures_v3.json",

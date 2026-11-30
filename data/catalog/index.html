@@ -509,7 +509,7 @@
         if (q === "excluded") return r.split === "excluded" || r.split === "withheld";
         if (["train", "test", "withheld"].includes(q)) return r.split === q;
         const blob = [r.id, r.original_id, r.name, r.formula, r.family, displayBranches(r).join(" "),
-                      r.frameworks?.join(" "), r.outside, r.topic, r.notes, r.source_locator, r.source_citation,
+                      r.outside, r.topic, r.notes, r.source_locator, r.source_citation,
                       r.c1 && r.c1.formula, r.hbar1 && r.hbar1.formula,
                       r.c1_hbar1 && r.c1_hbar1.formula]
           .join(" ").toLowerCase();
@@ -683,7 +683,6 @@
           kv("Output", esc(r.output || "—")) +
           kv("Family", family) +
           kv("Physics branches", esc(displayBranches(r).join(", ") || r.outside || "—")) +
-          (r.frameworks?.length ? kv("Framework", esc(r.frameworks.join(", "))) : "") +
           (r.topic ? kv("Topic", esc(r.topic)) : "") +
           kv("Source", source + (r.source_citation ? " · " + esc(r.source_citation) : "")) +
           kv("Notes", esc(r.notes || "—")) +
@@ -855,7 +854,6 @@
           if (annotation) {
             record.branches = annotation.branches.map(code => FEYNMAN_BRANCH_NAMES[code]);
             record.outside = annotation.outside;
-            record.frameworks = annotation.frameworks;
           }
         }
         return data;

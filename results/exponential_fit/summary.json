@@ -1,6 +1,6 @@
 {
  "method": "exponential fitting with nonparametric bootstrap inference",
- "seed": 20261013,
+ "seed": 8888,
  "seed_sequence": "numpy.random.SeedSequence spawn order recorded as spawn_index",
  "n_boot": 10000,
  "primary_threshold": null,
@@ -21,32 +21,33 @@
   "formal_difference": "No difference interval is reported between the Feynman benchmark and the expanded Feynman corpus, because the benchmark equations are part of the expanded corpus. Each formula has one bootstrap multiplicity across all of its branches. Chapter resampling shares one multiplicity across all formulas in a chapter."
  },
  "provenance": {
-  "fit_module_sha256": "829476f9a246a13c05a2c3a219641158f6e3b62a312f2140d769b2a959a36306",
+  "fit_module_sha256": "da91770854a02036864af5c137578b10bef2980af1fb6acb9bf9f62944eeb1f2",
   "code_sha256": {
-   "src/physics_priors/exponential_fit.py": "829476f9a246a13c05a2c3a219641158f6e3b62a312f2140d769b2a959a36306",
-   "src/physics_priors/metalaw.py": "000161936d25bb4c50bdbb2ec4d13832a6b2dd580405d0e897bc7c38ddeb5d54",
-   "src/physics_priors/catalog.py": "986e302589f66e60b35cc1fff02cc777f97edf8e5b180d703238a87669cfc56e",
+   "src/physics_priors/__init__.py": "00eaede03067bd4a97afc7fa17c25e8977353cd8771e11f892ea0b4622d18f2c",
+   "src/physics_priors/exponential_fit.py": "da91770854a02036864af5c137578b10bef2980af1fb6acb9bf9f62944eeb1f2",
+   "src/physics_priors/metalaw.py": "a99dbf2b07241e05f2ce46631d663a59498a73520ef8e3f7b1c800710c639536",
+   "src/physics_priors/catalog.py": "ca55a6d4c4606fc7d648d004a208ea889dd2e55b79470a01f30ceef1db2d187f",
    "src/physics_priors/paths.py": "272b93ef14bf6adc34d629cd8296bd20ec37e2a5ca10581281524cdd3246ecbf",
-   "src/physics_priors/analysis/exponential_bootstrap.py": "41736abbcd461fd11de851cb6c5b157d7a4756ca7a794650a6a0352fda467ec6",
-   "src/physics_priors/catalog_tools/feynman.py": "6a2a94bad173e56335bfa10be1b27261cd1f06a120e3dff4f5883684ac622b0c",
-   "src/physics_priors/catalog_tools/build_feynman_lectures_catalog.py": "e8d6e843955415abc3507ce8a911eea48629c9bddde2d3a07774389c15121dea"
+   "src/physics_priors/analysis/exponential_bootstrap.py": "c13bbaf5378345cfee1a429c42401154f3c285ba62c1212abadb8833e45b8c9a",
+   "src/physics_priors/catalog_tools/feynman.py": "e59f67e803364a7fc432d32e157a4ca068b1908aef18451a9a0949b344ff29ac",
+   "src/physics_priors/catalog_tools/build_feynman_lectures_catalog.py": "2a139bd60c81bee91889fa39a437768c67f72d4b419ba21dabaf48f8ab394071"
   },
-  "git_head": "c3a904abe2a690d331e82df942e1b66b40a80aa3",
+  "git_head": "7fd95b8bb67235b446c2a737bd05c966b8f64f77",
   "versions": {
    "python": "3.12.3",
    "numpy": "2.5.2",
    "scipy": "1.18.1"
   },
   "data_sha256": {
-   "data/catalog/feynman.json": "b14a03760e2e5cee1e87e46e11d5a08409efaa74ee2c8152981a45369f7ac254",
-   "data/catalog/feynman_branches.json": "a8b635a9f2ad7087486ac23bd0b1f2ef5548d88cb5326b494652df053f852b6c",
-   "data/catalog/feynman_lectures_v1.json": "ea6c0818edd4d2f6b8fab53d78143831cdc84192e56d4ef672c7c95ab9d764ac",
-   "data/catalog/feynman_lectures_v2.json": "cf29db125bd661ecf7070f77fce1d9b09b90ca0837cb56f8e43dda872fe67aab",
-   "data/catalog/feynman_lectures_v3.json": "71e60a4afd9f11bb01d42c3fe2043f37a57ac6d04a0a7a213f1b34ca0e2e1e16",
-   "data/catalog/wiki.json": "ea5ee7529d4e5b0bb8606366d5946e253a26625f1b44845b40081773aa1730fb",
-   "data/catalog/inflation.json": "784df9bb8b26a5b9008e560e70d12e1b6347120a60ac5790d077eefeea8e44ad",
-   "data/catalog/leemis.json": "b747f56e726339b5ccf385a9ef14c732d842314dfb3437524399c33de59ba8b4",
-   "data/catalog/fr.json": "8a3548b9e6d65017bc365f1491404befba96d69672c58524d505bfa359f670e9"
+   "data/catalog/feynman.json": "01e7cefa0ef4fa7dde35b6fed377946ed474b48a8d91a9af4a831cf071346969",
+   "data/catalog/feynman_branches.json": "1c3a4d7779998d36579db10e56d5fb09fef119bb974918669c6f1f3d3be80bb4",
+   "data/catalog/feynman_lectures_v1.json": "489ee033cd89e149acade29310c0c1e1b38d88a1057898652deb98f991670ed0",
+   "data/catalog/feynman_lectures_v2.json": "a7a0bdd64972a11bceb4377723ed877479c6d659ab86110760c7c85aea4d8524",
+   "data/catalog/feynman_lectures_v3.json": "6fa27f2237170e57e0c19c3cfb633cac66bb099f8f0b694ebb27937d7426dcb8",
+   "data/catalog/wiki.json": "6ea5de4095dac85ad530503d0e7228ca11a855480fd4ff8d5331fb78722d5901",
+   "data/catalog/inflation.json": "cd2c0817f4a05a05b05e9813e1d40bbb4841d0c19bcb167a9cb382cf7700a3e6",
+   "data/catalog/leemis.json": "83b1204002d9df74c03851e10a3434547f22acdac93f44b2ee470fe814677f93",
+   "data/catalog/fr.json": "03a80f482f2d6aafcf9c06690bd93938f363b1380879aba4d18639fa9db3c257"
   },
   "dedupe": {
    "v1: one of the 100 benchmark expressions": 29,
@@ -108,11 +109,11 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.013407885184151983,
-    "boot_bias": 0.0027648241994244205,
+    "boot_se": 0.01345111225444237,
+    "boot_bias": 0.002658558075071482,
     "ci95": [
-     0.3189232888751016,
-     0.3715783998988256
+     0.31932437122829965,
+     0.3710403935031843
     ],
     "n_equations": 100,
     "spawn_index": 1
@@ -159,11 +160,11 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.008507050956990073,
-    "boot_bias": -0.004153930398399397,
+    "boot_se": 0.008562318959139191,
+    "boot_bias": -0.004253413934555805,
     "ci95": [
-     0.33234217114146536,
-     0.3655275555440684
+     0.3322035542144993,
+     0.36575660725411757
     ],
     "n_equations": 1016,
     "spawn_index": 2
@@ -205,11 +206,11 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.015231792028025973,
-    "boot_bias": -0.001663472682862821,
+    "boot_se": 0.015182898619416104,
+    "boot_bias": -0.0018037954594091743,
     "ci95": [
-     0.28368094254773857,
-     0.34480828574387645
+     0.2840862746482775,
+     0.34395228455023213
     ],
     "n_equations": 76,
     "spawn_index": 3
@@ -259,11 +260,11 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.009908665331196088,
-    "boot_bias": 0.003976429822426741,
+    "boot_se": 0.01005056345287076,
+    "boot_bias": 0.00410698421995509,
     "ci95": [
-     0.2514084320909299,
-     0.29076780998399865
+     0.2516014615538716,
+     0.2912711775389724
     ],
     "n_equations": 70,
     "spawn_index": 4
@@ -312,11 +313,11 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.013814197882844445,
-    "boot_bias": 0.006592508755180804,
+    "boot_se": 0.013865805001354243,
+    "boot_bias": 0.006933497269319189,
     "ci95": [
-     0.24991287961600642,
-     0.3039383401431732
+     0.2502761893461185,
+     0.30497246896466174
     ],
     "n_equations": 61,
     "spawn_index": 5
@@ -365,11 +366,11 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.02124618760851893,
-    "boot_bias": 0.03102541334303288,
+    "boot_se": 0.021243539210780284,
+    "boot_bias": 0.03076324133057784,
     "ci95": [
-     0.2646866141192908,
-     0.34694217620560686
+     0.2647117649454445,
+     0.3474902707364768
     ],
     "n_equations": 37,
     "spawn_index": 6
@@ -377,7 +378,7 @@
   }
  },
  "corpus_differences": {
-  "critical_value": 3.0873395301333315,
+  "critical_value": 3.103150482461658,
   "quantile_method": "linear",
   "centring": "original_estimate",
   "level": 0.95,
@@ -392,16 +393,16 @@
     "b": "inflation",
     "label": "feynman - inflation",
     "delta": 0.07484124643439205,
-    "boot_se": 0.016679388626172638,
+    "boot_se": 0.01674477192720212,
     "zero_se": 0,
     "simultaneous_ci95": [
-     0.023346310590352984,
-     0.12633618227843113
+     0.022879699349784365,
+     0.12680279351899973
     ],
     "excludes_zero": 1,
     "individual_percentile_ci95": [
-     0.040754833492896346,
-     0.10623282258081396
+     0.041824531711607084,
+     0.10698475269734391
     ]
    },
    {
@@ -409,16 +410,16 @@
     "b": "fr",
     "label": "feynman - fr",
     "delta": 0.0712985458887389,
-    "boot_se": 0.02523732240440344,
+    "boot_se": 0.02525411012152999,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.0066176372050954085,
-     0.1492147289825732
+     -0.007068758119026727,
+     0.14966584989650455
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.008961245960732805,
-     0.08931430447355085
+     -0.010028763021903487,
+     0.09004724318473864
     ]
    },
    {
@@ -426,68 +427,27 @@
     "b": "fr",
     "label": "inflation - fr",
     "delta": -0.0035427005456531435,
-    "boot_se": 0.023388580454476688,
+    "boot_se": 0.02346849729228381,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.07575118953646283,
-     0.06866578844515654
+     -0.07636897924085376,
+     0.06928357814954747
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.0796816481233565,
-     0.011809805559911521
+     -0.08012293012471298,
+     0.01153921351292174
     ]
    }
   ]
  },
  "branches": {
   "none": {
-   "SR": {
-    "beta": 0.4450685749603765,
-    "status": "ok",
-    "near_bound": 0,
-    "n_instances": 1164,
-    "n_ranks": 12,
-    "n_retained": 12,
-    "n_excluded": 0,
-    "excluded_mass": 0.0,
-    "retained_ranks": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9,
-     10,
-     11,
-     12
-    ],
-    "threshold": null,
-    "n_boot": 10000,
-    "n_finite": 10000,
-    "n_ok": 10000,
-    "n_boundary": 0,
-    "n_degenerate": 0,
-    "n_failed": 0,
-    "interval_validity": "approximate_percentile",
-    "quantile_method": "linear",
-    "boot_se": 0.03669788313021392,
-    "boot_bias": -0.025167824899707758,
-    "ci95": [
-     0.33133766551447036,
-     0.47958600262308665
-    ],
-    "n_equations": 87,
-    "spawn_index": 7
-   },
    "QM": {
-    "beta": 0.3328561795393564,
+    "beta": 0.3279012203238312,
     "status": "ok",
     "near_bound": 0,
-    "n_instances": 2561,
+    "n_instances": 2578,
     "n_ranks": 17,
     "n_retained": 17,
     "n_excluded": 0,
@@ -520,20 +480,20 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.014992858250102105,
-    "boot_bias": 0.00015321783157323798,
+    "boot_se": 0.01421318221668498,
+    "boot_bias": 0.0027433753277645856,
     "ci95": [
-     0.30269069690039485,
-     0.3607095244656591
+     0.30235774496535484,
+     0.35772017955928936
     ],
-    "n_equations": 229,
+    "n_equations": 231,
     "spawn_index": 7
    },
    "EM": {
-    "beta": 0.3531386559201434,
+    "beta": 0.35367658264896135,
     "status": "ok",
     "near_bound": 0,
-    "n_instances": 4980,
+    "n_instances": 5032,
     "n_ranks": 19,
     "n_retained": 19,
     "n_excluded": 0,
@@ -568,20 +528,20 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.010201668476803434,
-    "boot_bias": -0.0025631615962894427,
+    "boot_se": 0.010374439350562245,
+    "boot_bias": -0.0023181543930492765,
     "ci95": [
-     0.3313737844427913,
-     0.3711607431423604
+     0.3318831652188403,
+     0.37249438140106833
     ],
-    "n_equations": 446,
+    "n_equations": 450,
     "spawn_index": 7
    },
    "Waves+optics": {
-    "beta": 0.34754189967765936,
+    "beta": 0.3478765281291955,
     "status": "ok",
     "near_bound": 0,
-    "n_instances": 1797,
+    "n_instances": 1813,
     "n_ranks": 16,
     "n_retained": 16,
     "n_excluded": 0,
@@ -613,20 +573,20 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.015024190624774171,
-    "boot_bias": -0.0042234388680223445,
+    "boot_se": 0.01512009662759937,
+    "boot_bias": -0.004017729842067441,
     "ci95": [
-     0.3134753561350652,
-     0.3714375551605646
+     0.3140089375722366,
+     0.37147233870454477
     ],
-    "n_equations": 165,
+    "n_equations": 167,
     "spawn_index": 7
    },
-   "Classical": {
-    "beta": 0.37287541085361625,
+   "Mechanics": {
+    "beta": 0.3685394067745574,
     "status": "ok",
     "near_bound": 0,
-    "n_instances": 1100,
+    "n_instances": 1545,
     "n_ranks": 16,
     "n_retained": 16,
     "n_excluded": 0,
@@ -658,13 +618,13 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.017592032710626735,
-    "boot_bias": -0.017331928894231907,
+    "boot_se": 0.018260246515893874,
+    "boot_bias": -0.014904650142775255,
     "ci95": [
-     0.31466541450702873,
-     0.38515111347993075
+     0.31414109340894286,
+     0.3858600949135684
     ],
-    "n_equations": 117,
+    "n_equations": 154,
     "spawn_index": 7
    },
    "Thermo": {
@@ -703,11 +663,11 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.01748288945469073,
-    "boot_bias": 0.0016322754187325095,
+    "boot_se": 0.017308420640602562,
+    "boot_bias": 0.001535506820455168,
     "ci95": [
-     0.36701778822440456,
-     0.43552156621503
+     0.3674510393344972,
+     0.43473694846581834
     ],
     "n_equations": 96,
     "spawn_index": 7
@@ -746,11 +706,11 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.024712312213905095,
-    "boot_bias": 0.000555712691074961,
+    "boot_se": 0.024499079123155194,
+    "boot_bias": 0.0004698093622382271,
     "ci95": [
-     0.35922673630570134,
-     0.4553166947297929
+     0.35907282133458107,
+     0.45657776933801386
     ],
     "n_equations": 54,
     "spawn_index": 7
@@ -759,354 +719,252 @@
  },
  "differences": {
   "none": {
-   "critical_value": 3.401392771518154,
+   "critical_value": 3.110896466747662,
    "quantile_method": "linear",
    "centring": "original_estimate",
    "level": 0.95,
    "interval_validity": "approximate_simultaneous",
    "n_incomplete": 0,
    "n_complete": 10000,
-   "n_excluding_zero": 0,
-   "any_excludes_zero": 0,
+   "n_excluding_zero": 1,
+   "any_excludes_zero": 1,
    "pairs": [
-    {
-     "a": "SR",
-     "b": "QM",
-     "label": "SR - QM",
-     "delta": 0.11221239542102007,
-     "boot_se": 0.039866654963368685,
-     "zero_se": 0,
-     "simultaneous_ci95": [
-      -0.02338975659599049,
-      0.24781454743803064
-     ],
-     "excludes_zero": 0,
-     "individual_percentile_ci95": [
-      -0.005900363036318663,
-      0.1545525864707259
-     ]
-    },
-    {
-     "a": "SR",
-     "b": "EM",
-     "label": "SR - EM",
-     "delta": 0.09192991904023312,
-     "boot_se": 0.03804667509606393,
-     "zero_se": 0,
-     "simultaneous_ci95": [
-      -0.037481766611818484,
-      0.22134160469228473
-     ],
-     "excludes_zero": 0,
-     "individual_percentile_ci95": [
-      -0.022056130487980136,
-      0.13191363372390358
-     ]
-    },
-    {
-     "a": "SR",
-     "b": "Waves+optics",
-     "label": "SR - Waves+optics",
-     "delta": 0.09752667528271713,
-     "boot_se": 0.0398174801587183,
-     "zero_se": 0,
-     "simultaneous_ci95": [
-      -0.03790821390921478,
-      0.23296156447464905
-     ],
-     "excludes_zero": 0,
-     "individual_percentile_ci95": [
-      -0.01490897203554668,
-      0.14504490526505784
-     ]
-    },
-    {
-     "a": "SR",
-     "b": "Classical",
-     "label": "SR - Classical",
-     "delta": 0.07219316410676024,
-     "boot_se": 0.04086810454790494,
-     "zero_se": 0,
-     "simultaneous_ci95": [
-      -0.06681531128813181,
-      0.2112016395016523
-     ],
-     "excludes_zero": 0,
-     "individual_percentile_ci95": [
-      -0.030283015217354273,
-      0.1344531377253064
-     ]
-    },
-    {
-     "a": "SR",
-     "b": "Thermo",
-     "label": "SR - Thermo",
-     "delta": 0.04634221765931956,
-     "boot_se": 0.04074560826062103,
-     "zero_se": 0,
-     "simultaneous_ci95": [
-      -0.09224959974946717,
-      0.1849340350681063
-     ],
-     "excludes_zero": 0,
-     "individual_percentile_ci95": [
-      -0.07232223418542191,
-      0.08979482454490176
-     ]
-    },
-    {
-     "a": "SR",
-     "b": "Fluid+continuum",
-     "label": "SR - Fluid+continuum",
-     "delta": 0.03940076128731068,
-     "boot_se": 0.04437303548349211,
-     "zero_se": 0,
-     "simultaneous_ci95": [
-      -0.11152936085655793,
-      0.1903308834311793
-     ],
-     "excludes_zero": 0,
-     "individual_percentile_ci95": [
-      -0.08318794568859846,
-      0.09239372315766715
-     ]
-    },
     {
      "a": "QM",
      "b": "EM",
      "label": "QM - EM",
-     "delta": -0.02028247638078695,
-     "boot_se": 0.018012035355119735,
+     "delta": -0.02577536232513017,
+     "boot_se": 0.01740604192966017,
      "zero_se": 0,
      "simultaneous_ci95": [
-      -0.08154848323802064,
-      0.04098353047644674
+      -0.07992375666417165,
+      0.02837303201391131
      ],
      "excludes_zero": 0,
      "individual_percentile_ci95": [
-      -0.054191573163509525,
-      0.01658231716612507
+      -0.055234468472528546,
+      0.012990707959909214
      ]
     },
     {
      "a": "QM",
      "b": "Waves+optics",
      "label": "QM - Waves+optics",
-     "delta": -0.014685720138302938,
-     "boot_se": 0.02137517712196951,
+     "delta": -0.01997530780536433,
+     "boot_se": 0.020830564749339867,
      "zero_se": 0,
      "simultaneous_ci95": [
-      -0.08739109309089024,
-      0.05801965281428437
+      -0.08477703808444412,
+      0.04482642247371546
      ],
      "excludes_zero": 0,
      "individual_percentile_ci95": [
-      -0.052498275063040875,
-      0.031350575160023195
+      -0.05374037829772571,
+      0.02759275637692199
      ]
     },
     {
      "a": "QM",
-     "b": "Classical",
-     "label": "QM - Classical",
-     "delta": -0.04001923131425983,
-     "boot_se": 0.02303739642822032,
+     "b": "Mechanics",
+     "label": "QM - Mechanics",
+     "delta": -0.0406381864507262,
+     "boot_se": 0.022592028950822147,
      "zero_se": 0,
      "simultaneous_ci95": [
-      -0.11837846499980656,
-      0.0383400023712869
+      -0.1109196494904997,
+      0.029643276589047307
      ],
      "excludes_zero": 0,
      "individual_percentile_ci95": [
-      -0.065826769414237,
-      0.02631463792056463
+      -0.06600929270372385,
+      0.023157188083694023
      ]
     },
     {
      "a": "QM",
      "b": "Thermo",
      "label": "QM - Thermo",
-     "delta": -0.06587017776170051,
-     "boot_se": 0.021143891262545497,
+     "delta": -0.07082513697722576,
+     "boot_se": 0.02037265705490131,
      "zero_se": 0,
      "simultaneous_ci95": [
-      -0.13778885666388863,
-      0.006048501140487592
+      -0.13420236382758008,
+      -0.007447910126871432
      ],
-     "excludes_zero": 0,
+     "excludes_zero": 1,
      "individual_percentile_ci95": [
-      -0.11114015145657268,
-      -0.027695834424770832
+      -0.11188093218327895,
+      -0.031145386590280693
      ]
     },
     {
      "a": "QM",
      "b": "Fluid+continuum",
      "label": "QM - Fluid+continuum",
-     "delta": -0.07281163413370939,
-     "boot_se": 0.028834395658677424,
+     "delta": -0.07776659334923464,
+     "boot_se": 0.028416389921016666,
      "zero_se": 0,
      "simultaneous_ci95": [
-      -0.17088873909822921,
-      0.025265470830810433
+      -0.16616704035224927,
+      0.010633853653779987
      ],
      "excludes_zero": 0,
      "individual_percentile_ci95": [
-      -0.13170985853308667,
-      -0.01787872723977152
+      -0.1336535974070316,
+      -0.02038378196668699
      ]
     },
     {
      "a": "EM",
      "b": "Waves+optics",
      "label": "EM - Waves+optics",
-     "delta": 0.005596756242484013,
-     "boot_se": 0.01767855893955128,
+     "delta": 0.00580005451976584,
+     "boot_se": 0.01784742062109721,
      "zero_se": 0,
      "simultaneous_ci95": [
-      -0.05453496634536335,
-      0.06572847883033138
+      -0.04972142323096484,
+      0.06132153227049652
      ],
      "excludes_zero": 0,
      "individual_percentile_ci95": [
-      -0.02678284577537554,
-      0.042814657047163605
+      -0.026257943541710026,
+      0.043103980596242805
      ]
     },
     {
      "a": "EM",
-     "b": "Classical",
-     "label": "EM - Classical",
-     "delta": -0.019736754933472878,
-     "boot_se": 0.02042321990474138,
+     "b": "Mechanics",
+     "label": "EM - Mechanics",
+     "delta": -0.01486282412559603,
+     "boot_se": 0.020918027668517594,
      "zero_se": 0,
      "simultaneous_ci95": [
-      -0.08920414748858588,
-      0.04973063762164012
+      -0.07993664249091725,
+      0.05021099423972519
      ],
      "excludes_zero": 0,
      "individual_percentile_ci95": [
-      -0.041519675477935586,
-      0.0389527655087931
+      -0.04040391121909498,
+      0.04238303953283977
      ]
     },
     {
      "a": "EM",
      "b": "Thermo",
      "label": "EM - Thermo",
-     "delta": -0.04558770138091356,
-     "boot_se": 0.01907638899428775,
+     "delta": -0.04504977465209559,
+     "boot_se": 0.018936550272626928,
      "zero_se": 0,
      "simultaneous_ci95": [
-      -0.11047399301275238,
-      0.019298590250925257
+      -0.10395942198760018,
+      0.013859872683409005
      ],
      "excludes_zero": 0,
      "individual_percentile_ci95": [
-      -0.08836550379551011,
-      -0.013025366136893857
+      -0.08616386475283098,
+      -0.011874513113075582
      ]
     },
     {
      "a": "EM",
      "b": "Fluid+continuum",
      "label": "EM - Fluid+continuum",
-     "delta": -0.05252915775292244,
-     "boot_se": 0.026789359614871996,
+     "delta": -0.05199123102410447,
+     "boot_se": 0.0264707335581535,
      "zero_se": 0,
      "simultaneous_ci95": [
-      -0.1436502919005484,
-      0.03859197639470352
+      -0.13433894252238296,
+      0.030356480474174025
      ],
      "excludes_zero": 0,
      "individual_percentile_ci95": [
-      -0.1095248633688964,
-      -0.003268776236293798
+      -0.10869081338569356,
+      -0.004023958067603446
      ]
     },
     {
      "a": "Waves+optics",
-     "b": "Classical",
-     "label": "Waves+optics - Classical",
-     "delta": -0.02533351117595689,
-     "boot_se": 0.023004344763925693,
+     "b": "Mechanics",
+     "label": "Waves+optics - Mechanics",
+     "delta": -0.02066287864536187,
+     "boot_se": 0.023552897178076043,
      "zero_se": 0,
      "simultaneous_ci95": [
-      -0.10358032316948523,
-      0.05291330081757145
+      -0.09393350325830961,
+      0.05260774596758587
      ],
      "excludes_zero": 0,
      "individual_percentile_ci95": [
-      -0.055336760972235825,
-      0.036360905524783924
+      -0.05456698069890704,
+      0.0387748330408013
      ]
     },
     {
      "a": "Waves+optics",
      "b": "Thermo",
      "label": "Waves+optics - Thermo",
-     "delta": -0.05118445762339757,
-     "boot_se": 0.023273055365434718,
+     "delta": -0.05084982917186143,
+     "boot_se": 0.023235304339420743,
      "zero_se": 0,
      "simultaneous_ci95": [
-      -0.130345259914529,
-      0.02797634466773387
+      -0.12313245534517205,
+      0.02143279700144919
      ],
      "excludes_zero": 0,
      "individual_percentile_ci95": [
-      -0.10350384495925335,
-      -0.01272789434936518
+      -0.10344485755685881,
+      -0.012782338538225054
      ]
     },
     {
      "a": "Waves+optics",
      "b": "Fluid+continuum",
      "label": "Waves+optics - Fluid+continuum",
-     "delta": -0.05812591399540645,
-     "boot_se": 0.028652963041058906,
+     "delta": -0.05779128554387031,
+     "boot_se": 0.028773460110373763,
      "zero_se": 0,
      "simultaneous_ci95": [
-      -0.15558589536584105,
-      0.039334067375028134
+      -0.14730254093733686,
+      0.03171996984959623
      ],
      "excludes_zero": 0,
      "individual_percentile_ci95": [
-      -0.12012833878478818,
-      -0.007682646080792786
+      -0.12072908706984015,
+      -0.007678101675643595
      ]
     },
     {
-     "a": "Classical",
+     "a": "Mechanics",
      "b": "Thermo",
-     "label": "Classical - Thermo",
-     "delta": -0.02585094644744068,
-     "boot_se": 0.024838034415829147,
+     "label": "Mechanics - Thermo",
+     "delta": -0.030186950526499556,
+     "boot_se": 0.02525822134818245,
      "zero_se": 0,
      "simultaneous_ci95": [
-      -0.11033485716816108,
-      0.058632964273279714
+      -0.10876266207489071,
+      0.0483887610218916
      ],
      "excludes_zero": 0,
      "individual_percentile_ci95": [
-      -0.09704921346984888,
-      0.0010510769854371277
+      -0.09784808002022362,
+      0.0001758872838889714
      ]
     },
     {
-     "a": "Classical",
+     "a": "Mechanics",
      "b": "Fluid+continuum",
-     "label": "Classical - Fluid+continuum",
-     "delta": -0.03279240281944956,
-     "boot_se": 0.030371623993908026,
+     "label": "Mechanics - Fluid+continuum",
+     "delta": -0.03712840689850844,
+     "boot_se": 0.03063600921951602,
      "zero_se": 0,
      "simultaneous_ci95": [
-      -0.13609822513159564,
-      0.07051341949269652
+      -0.13243385973474964,
+      0.05817704593773275
      ],
      "excludes_zero": 0,
      "individual_percentile_ci95": [
-      -0.11345734837183129,
-      0.00645900260371811
+      -0.11418548028485395,
+      0.005140536648298364
      ]
     },
     {
@@ -1114,16 +972,16 @@
      "b": "Fluid+continuum",
      "label": "Thermo - Fluid+continuum",
      "delta": -0.006941456372008881,
-     "boot_se": 0.03024863911493063,
+     "boot_se": 0.03004823098450157,
      "zero_se": 0,
      "simultaneous_ci95": [
-      -0.1098289588057952,
-      0.09594604606177744
+      -0.10041839197371244,
+      0.08653547922969468
      ],
      "excludes_zero": 0,
      "individual_percentile_ci95": [
-      -0.06529694836582926,
-      0.05293859276828943
+      -0.06582221258703592,
+      0.051242898472729025
      ]
     }
    ]
@@ -1171,39 +1029,16 @@
   "n_failed": 0,
   "interval_validity": "approximate_percentile",
   "quantile_method": "linear",
-  "boot_se": 0.00853497944655774,
-  "boot_bias": -0.004216867869772545,
+  "boot_se": 0.008565005632444939,
+  "boot_bias": -0.004112679741043956,
   "ci95": [
-   0.3323466088841121,
-   0.36582814705473565
+   0.3324646160541158,
+   0.36591608701180117
   ],
   "n_equations": 1016,
   "spawn_index": 8
  },
  "chapter_info": {
-  "SR": {
-   "n_chapters": 15,
-   "n_missing_chapter": 0,
-   "missing_policy": "Every equation in this branch has a chapter identifier.",
-   "chapter_sizes": [
-    21,
-    11,
-    10,
-    9,
-    9,
-    7,
-    4,
-    3,
-    3,
-    3,
-    2,
-    2,
-    1,
-    1,
-    1
-   ],
-   "n_stratum_chapters": 6
-  },
   "QM": {
    "n_chapters": 32,
    "n_missing_chapter": 0,
@@ -1211,7 +1046,7 @@
    "chapter_sizes": [
     24,
     19,
-    16,
+    17,
     16,
     15,
     14,
@@ -1219,7 +1054,7 @@
     11,
     11,
     10,
-    9,
+    10,
     8,
     7,
     6,
@@ -1253,10 +1088,10 @@
     22,
     21,
     21,
+    21,
     19,
     19,
     18,
-    17,
     16,
     15,
     14,
@@ -1303,10 +1138,10 @@
     1,
     1
    ],
-   "n_stratum_chapters": 34
+   "n_stratum_chapters": 36
   },
   "Waves+optics": {
-   "n_chapters": 32,
+   "n_chapters": 33,
    "n_missing_chapter": 0,
    "missing_policy": "Every equation in this branch has a chapter identifier.",
    "chapter_sizes": [
@@ -1334,6 +1169,7 @@
     2,
     2,
     2,
+    2,
     1,
     1,
     1,
@@ -1345,8 +1181,8 @@
    ],
    "n_stratum_chapters": 14
   },
-  "Classical": {
-   "n_chapters": 24,
+  "Mechanics": {
+   "n_chapters": 34,
    "n_missing_chapter": 0,
    "missing_policy": "Every equation in this branch has a chapter identifier.",
    "chapter_sizes": [
@@ -1354,10 +1190,14 @@
     13,
     12,
     12,
+    11,
     10,
+    9,
     6,
     6,
     6,
+    5,
+    5,
     5,
     4,
     4,
@@ -1368,6 +1208,12 @@
     2,
     2,
     2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
     1,
     1,
     1,
@@ -1375,7 +1221,7 @@
     1,
     1
    ],
-   "n_stratum_chapters": 14
+   "n_stratum_chapters": 18
   },
   "Thermo": {
    "n_chapters": 18,
@@ -1427,29 +1273,13 @@
    {
     "chapter": [
      "I",
-     10
-    ],
-    "branch_counts": {
-     "SR": 1,
-     "QM": 0,
-     "EM": 0,
-     "Waves+optics": 0,
-     "Classical": 2,
-     "Thermo": 0,
-     "Fluid+continuum": 0
-    }
-   },
-   {
-    "chapter": [
-     "I",
      12
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 6,
      "Waves+optics": 0,
-     "Classical": 1,
+     "Mechanics": 1,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1460,11 +1290,24 @@
      14
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 3,
      "Waves+optics": 0,
-     "Classical": 6,
+     "Mechanics": 6,
+     "Thermo": 0,
+     "Fluid+continuum": 0
+    }
+   },
+   {
+    "chapter": [
+     "I",
+     15
+    ],
+    "branch_counts": {
+     "QM": 0,
+     "EM": 0,
+     "Waves+optics": 2,
+     "Mechanics": 5,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1475,11 +1318,10 @@
      24
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 1,
      "Waves+optics": 0,
-     "Classical": 16,
+     "Mechanics": 16,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1490,11 +1332,10 @@
      25
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 1,
      "Waves+optics": 0,
-     "Classical": 1,
+     "Mechanics": 1,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1505,11 +1346,10 @@
      29
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 3,
      "Waves+optics": 10,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1520,11 +1360,10 @@
      30
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 1,
      "Waves+optics": 6,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1535,11 +1374,10 @@
      32
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 11,
      "Waves+optics": 5,
-     "Classical": 2,
+     "Mechanics": 2,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1550,11 +1388,10 @@
      34
     ],
     "branch_counts": {
-     "SR": 10,
      "QM": 3,
      "EM": 3,
      "Waves+optics": 13,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1565,11 +1402,10 @@
      37
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 3,
      "EM": 0,
      "Waves+optics": 1,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1580,11 +1416,10 @@
      40
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 1,
      "EM": 0,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 2,
      "Fluid+continuum": 0
     }
@@ -1595,11 +1430,10 @@
      41
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 2,
      "EM": 6,
      "Waves+optics": 2,
-     "Classical": 1,
+     "Mechanics": 1,
      "Thermo": 9,
      "Fluid+continuum": 0
     }
@@ -1610,11 +1444,10 @@
      43
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 3,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 15,
      "Fluid+continuum": 0
     }
@@ -1625,11 +1458,10 @@
      47
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 0,
      "Waves+optics": 2,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 2
     }
@@ -1640,11 +1472,10 @@
      48
     ],
     "branch_counts": {
-     "SR": 4,
      "QM": 3,
      "EM": 3,
      "Waves+optics": 8,
-     "Classical": 0,
+     "Mechanics": 2,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1655,11 +1486,10 @@
      11
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 18,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 4,
      "Fluid+continuum": 0
     }
@@ -1670,11 +1500,10 @@
      13
     ],
     "branch_counts": {
-     "SR": 9,
      "QM": 0,
      "EM": 13,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 1,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1685,11 +1514,10 @@
      15
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 2,
      "EM": 10,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1700,11 +1528,10 @@
      21
     ],
     "branch_counts": {
-     "SR": 2,
      "QM": 0,
      "EM": 12,
      "Waves+optics": 3,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1715,11 +1542,10 @@
      24
     ],
     "branch_counts": {
-     "SR": 2,
      "QM": 1,
      "EM": 15,
      "Waves+optics": 10,
-     "Classical": 0,
+     "Mechanics": 1,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1730,11 +1556,10 @@
      27
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 5,
      "Waves+optics": 3,
-     "Classical": 2,
+     "Mechanics": 2,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1745,11 +1570,10 @@
      34
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 5,
      "EM": 10,
      "Waves+optics": 0,
-     "Classical": 3,
+     "Mechanics": 3,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1760,11 +1584,10 @@
      35
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 11,
      "EM": 14,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 9,
      "Fluid+continuum": 0
     }
@@ -1775,11 +1598,10 @@
      36
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 1,
      "EM": 14,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 5,
      "Fluid+continuum": 0
     }
@@ -1790,11 +1612,10 @@
      37
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 5,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 4,
      "Fluid+continuum": 0
     }
@@ -1805,11 +1626,10 @@
      38
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 0,
      "Waves+optics": 2,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 18
     }
@@ -1820,11 +1640,10 @@
      4
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 10,
      "EM": 0,
      "Waves+optics": 5,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 2,
      "Fluid+continuum": 0
     }
@@ -1835,11 +1654,10 @@
      7
     ],
     "branch_counts": {
-     "SR": 3,
-     "QM": 9,
+     "QM": 10,
      "EM": 6,
      "Waves+optics": 3,
-     "Classical": 3,
+     "Mechanics": 5,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1850,11 +1668,10 @@
      9
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 11,
      "EM": 3,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1865,11 +1682,10 @@
      10
     ],
     "branch_counts": {
-     "SR": 1,
-     "QM": 16,
+     "QM": 17,
      "EM": 9,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 1,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1880,11 +1696,10 @@
      12
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 16,
      "EM": 8,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1895,11 +1710,10 @@
      14
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 1,
      "EM": 4,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 2,
      "Fluid+continuum": 0
     }
@@ -1910,11 +1724,10 @@
      15
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 15,
      "EM": 0,
      "Waves+optics": 4,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1925,11 +1738,10 @@
      17
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 4,
      "EM": 0,
      "Waves+optics": 1,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1940,11 +1752,10 @@
      19
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 19,
      "EM": 1,
      "Waves+optics": 0,
-     "Classical": 1,
+     "Mechanics": 1,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1955,11 +1766,10 @@
      21
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 14,
      "EM": 12,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1970,11 +1780,10 @@
      23
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 1,
      "Waves+optics": 0,
-     "Classical": 4,
+     "Mechanics": 4,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -1985,11 +1794,10 @@
      31
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 12,
      "Waves+optics": 11,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -2000,11 +1808,10 @@
      42
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 2,
      "EM": 1,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 7,
      "Fluid+continuum": 0
     }
@@ -2015,11 +1822,10 @@
      45
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 1,
      "EM": 0,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 3,
      "Fluid+continuum": 0
     }
@@ -2030,11 +1836,10 @@
      46
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 0,
      "Waves+optics": 0,
-     "Classical": 1,
+     "Mechanics": 1,
      "Thermo": 1,
      "Fluid+continuum": 0
     }
@@ -2045,11 +1850,10 @@
      51
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 0,
      "Waves+optics": 2,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 2
     }
@@ -2060,11 +1864,10 @@
      12
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 7,
      "Waves+optics": 1,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 4,
      "Fluid+continuum": 2
     }
@@ -2075,11 +1878,10 @@
      20
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 2,
      "Waves+optics": 2,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -2090,11 +1892,10 @@
      23
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 10,
      "Waves+optics": 1,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -2105,11 +1906,10 @@
      25
     ],
     "branch_counts": {
-     "SR": 3,
      "QM": 0,
      "EM": 2,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 1,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -2120,11 +1920,10 @@
      26
     ],
     "branch_counts": {
-     "SR": 21,
      "QM": 0,
-     "EM": 17,
+     "EM": 21,
      "Waves+optics": 0,
-     "Classical": 3,
+     "Mechanics": 3,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -2135,11 +1934,10 @@
      28
     ],
     "branch_counts": {
-     "SR": 3,
      "QM": 2,
      "EM": 7,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 2,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -2150,11 +1948,10 @@
      31
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 8,
      "Waves+optics": 0,
-     "Classical": 6,
+     "Mechanics": 6,
      "Thermo": 0,
      "Fluid+continuum": 6
     }
@@ -2165,11 +1962,10 @@
      32
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 28,
      "Waves+optics": 22,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -2180,11 +1976,10 @@
      33
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 9,
      "Waves+optics": 22,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -2195,11 +1990,10 @@
      7
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 0,
      "EM": 22,
      "Waves+optics": 0,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 6,
      "Fluid+continuum": 0
     }
@@ -2210,11 +2004,10 @@
      11
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 5,
      "EM": 0,
      "Waves+optics": 1,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
@@ -2225,97 +2018,31 @@
      18
     ],
     "branch_counts": {
-     "SR": 0,
      "QM": 6,
      "EM": 0,
      "Waves+optics": 4,
-     "Classical": 0,
+     "Mechanics": 0,
      "Thermo": 0,
      "Fluid+continuum": 0
     }
    }
   ],
   "stratum_chapter_counts": {
-   "SR": 6,
    "QM": 19,
-   "EM": 34,
+   "EM": 36,
    "Waves+optics": 14,
-   "Classical": 14,
+   "Mechanics": 18,
    "Thermo": 9,
    "Fluid+continuum": 4
   },
   "dependence": "All equations in a selected chapter receive the same multiplicity across branches."
  },
  "chapter_bootstrap": {
-  "SR": {
-   "beta": 0.4450685749603765,
-   "status": "ok",
-   "near_bound": 0,
-   "n_instances": 1164,
-   "n_ranks": 12,
-   "n_retained": 12,
-   "n_excluded": 0,
-   "excluded_mass": 0.0,
-   "retained_ranks": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ],
-   "threshold": null,
-   "n_boot": 10000,
-   "n_finite": 10000,
-   "n_ok": 10000,
-   "n_boundary": 0,
-   "n_degenerate": 0,
-   "n_failed": 0,
-   "interval_validity": "approximate_percentile",
-   "quantile_method": "linear",
-   "boot_se": 0.046176864726783486,
-   "boot_bias": -0.0393074659757483,
-   "ci95": [
-    0.30296943145202504,
-    0.46906828425700053
-   ],
-   "n_equations": 87,
-   "chapters": {
-    "n_chapters": 15,
-    "n_missing_chapter": 0,
-    "missing_policy": "Every equation in this branch has a chapter identifier.",
-    "chapter_sizes": [
-     21,
-     11,
-     10,
-     9,
-     9,
-     7,
-     4,
-     3,
-     3,
-     3,
-     2,
-     2,
-     1,
-     1,
-     1
-    ],
-    "n_stratum_chapters": 6
-   },
-   "spawn_index": 9
-  },
   "QM": {
-   "beta": 0.3328561795393564,
+   "beta": 0.3279012203238312,
    "status": "ok",
    "near_bound": 0,
-   "n_instances": 2561,
+   "n_instances": 2578,
    "n_ranks": 17,
    "n_retained": 17,
    "n_excluded": 0,
@@ -2348,13 +2075,13 @@
    "n_failed": 0,
    "interval_validity": "approximate_percentile",
    "quantile_method": "linear",
-   "boot_se": 0.01993223612789429,
-   "boot_bias": -0.005355249279036578,
+   "boot_se": 0.01845391648565328,
+   "boot_bias": 0.0022750028810540335,
    "ci95": [
-    0.28722816586082467,
-    0.3645326834587421
+    0.29387637298391944,
+    0.3656738082095988
    ],
-   "n_equations": 229,
+   "n_equations": 231,
    "chapters": {
     "n_chapters": 32,
     "n_missing_chapter": 0,
@@ -2362,7 +2089,7 @@
     "chapter_sizes": [
      24,
      19,
-     16,
+     17,
      16,
      15,
      14,
@@ -2370,7 +2097,7 @@
      11,
      11,
      10,
-     9,
+     10,
      8,
      7,
      6,
@@ -2398,10 +2125,10 @@
    "spawn_index": 9
   },
   "EM": {
-   "beta": 0.3531386559201434,
+   "beta": 0.35367658264896135,
    "status": "ok",
    "near_bound": 0,
-   "n_instances": 4980,
+   "n_instances": 5032,
    "n_ranks": 19,
    "n_retained": 19,
    "n_excluded": 0,
@@ -2436,13 +2163,13 @@
    "n_failed": 0,
    "interval_validity": "approximate_percentile",
    "quantile_method": "linear",
-   "boot_se": 0.015228271519453437,
-   "boot_bias": 0.0031267715097184623,
+   "boot_se": 0.015582730458126672,
+   "boot_bias": 0.0033105583517074044,
    "ci95": [
-    0.3282664065070837,
-    0.38813089760958575
+    0.3285228928481481,
+    0.3901409872877345
    ],
-   "n_equations": 446,
+   "n_equations": 450,
    "chapters": {
     "n_chapters": 53,
     "n_missing_chapter": 0,
@@ -2452,10 +2179,10 @@
      22,
      21,
      21,
+     21,
      19,
      19,
      18,
-     17,
      16,
      15,
      14,
@@ -2502,15 +2229,15 @@
      1,
      1
     ],
-    "n_stratum_chapters": 34
+    "n_stratum_chapters": 36
    },
    "spawn_index": 9
   },
   "Waves+optics": {
-   "beta": 0.34754189967765936,
+   "beta": 0.3478765281291955,
    "status": "ok",
    "near_bound": 0,
-   "n_instances": 1797,
+   "n_instances": 1813,
    "n_ranks": 16,
    "n_retained": 16,
    "n_excluded": 0,
@@ -2542,15 +2269,15 @@
    "n_failed": 0,
    "interval_validity": "approximate_percentile",
    "quantile_method": "linear",
-   "boot_se": 0.017764214677373477,
-   "boot_bias": -0.0012764499375363947,
+   "boot_se": 0.01798449831405441,
+   "boot_bias": -0.0014494016290839684,
    "ci95": [
-    0.31181618532176936,
-    0.3811341992083218
+    0.3121905997573698,
+    0.38220281066504147
    ],
-   "n_equations": 165,
+   "n_equations": 167,
    "chapters": {
-    "n_chapters": 32,
+    "n_chapters": 33,
     "n_missing_chapter": 0,
     "missing_policy": "Every equation in this branch has a chapter identifier.",
     "chapter_sizes": [
@@ -2578,6 +2305,7 @@
      2,
      2,
      2,
+     2,
      1,
      1,
      1,
@@ -2591,11 +2319,11 @@
    },
    "spawn_index": 9
   },
-  "Classical": {
-   "beta": 0.37287541085361625,
+  "Mechanics": {
+   "beta": 0.3685394067745574,
    "status": "ok",
    "near_bound": 0,
-   "n_instances": 1100,
+   "n_instances": 1545,
    "n_ranks": 16,
    "n_retained": 16,
    "n_excluded": 0,
@@ -2627,15 +2355,15 @@
    "n_failed": 0,
    "interval_validity": "approximate_percentile",
    "quantile_method": "linear",
-   "boot_se": 0.02281325987442309,
-   "boot_bias": -0.007690501459776067,
+   "boot_se": 0.0244202738202758,
+   "boot_bias": -0.004578463109094488,
    "ci95": [
-    0.31802824008741565,
-    0.4117245734412049
+    0.31518285237895133,
+    0.4138890301474498
    ],
-   "n_equations": 117,
+   "n_equations": 154,
    "chapters": {
-    "n_chapters": 24,
+    "n_chapters": 34,
     "n_missing_chapter": 0,
     "missing_policy": "Every equation in this branch has a chapter identifier.",
     "chapter_sizes": [
@@ -2643,10 +2371,14 @@
      13,
      12,
      12,
+     11,
      10,
+     9,
      6,
      6,
      6,
+     5,
+     5,
      5,
      4,
      4,
@@ -2657,6 +2389,12 @@
      2,
      2,
      2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -2664,7 +2402,7 @@
      1,
      1
     ],
-    "n_stratum_chapters": 14
+    "n_stratum_chapters": 18
    },
    "spawn_index": 9
   },
@@ -2704,11 +2442,11 @@
    "n_failed": 0,
    "interval_validity": "approximate_percentile",
    "quantile_method": "linear",
-   "boot_se": 0.022391799994070462,
-   "boot_bias": 0.004523345033041859,
+   "boot_se": 0.02210990525402221,
+   "boot_bias": 0.004499161706539911,
    "ci95": [
-    0.36230032383816485,
-    0.4497434514838138
+    0.3622939313358763,
+    0.44828521765855545
    ],
    "n_equations": 96,
    "chapters": {
@@ -2773,11 +2511,11 @@
    "n_failed": 0,
    "interval_validity": "approximate_percentile",
    "quantile_method": "linear",
-   "boot_se": 0.03126946714753923,
-   "boot_bias": 0.003088767587987984,
+   "boot_se": 0.03212611608198858,
+   "boot_bias": 0.003828338370775841,
    "ci95": [
-    0.35531270301336293,
-    0.47288697362472915
+    0.35507578834924464,
+    0.4758497516918035
    ],
    "n_equations": 54,
    "chapters": {
@@ -2800,7 +2538,7 @@
   }
  },
  "chapter_differences": {
-  "critical_value": 3.429089440884637,
+  "critical_value": 2.977614725985045,
   "quantile_method": "linear",
   "centring": "original_estimate",
   "level": 0.95,
@@ -2811,343 +2549,241 @@
   "any_excludes_zero": 0,
   "pairs": [
    {
-    "a": "SR",
-    "b": "QM",
-    "label": "SR - QM",
-    "delta": 0.11221239542102007,
-    "boot_se": 0.05017614540925601,
-    "zero_se": 0,
-    "simultaneous_ci95": [
-     -0.05984609498615187,
-     0.28427088582819204
-    ],
-    "excludes_zero": 0,
-    "individual_percentile_ci95": [
-     -0.035686859193638294,
-     0.15521746956866922
-    ]
-   },
-   {
-    "a": "SR",
-    "b": "EM",
-    "label": "SR - EM",
-    "delta": 0.09192991904023312,
-    "boot_se": 0.04756886717601235,
-    "zero_se": 0,
-    "simultaneous_ci95": [
-     -0.07118798110787464,
-     0.25504781918834085
-    ],
-    "excludes_zero": 0,
-    "individual_percentile_ci95": [
-     -0.05876075192699614,
-     0.11606154895108314
-    ]
-   },
-   {
-    "a": "SR",
-    "b": "Waves+optics",
-    "label": "SR - Waves+optics",
-    "delta": 0.09752667528271713,
-    "boot_se": 0.04859445364114461,
-    "zero_se": 0,
-    "simultaneous_ci95": [
-     -0.06910805258368985,
-     0.2641614031491241
-    ],
-    "excludes_zero": 0,
-    "individual_percentile_ci95": [
-     -0.050727927400293964,
-     0.13293201182157524
-    ]
-   },
-   {
-    "a": "SR",
-    "b": "Classical",
-    "label": "SR - Classical",
-    "delta": 0.07219316410676024,
-    "boot_se": 0.051091258253902844,
-    "zero_se": 0,
-    "simultaneous_ci95": [
-     -0.10300333009320806,
-     0.24738965830672854
-    ],
-    "excludes_zero": 0,
-    "individual_percentile_ci95": [
-     -0.07494082680906544,
-     0.12008754540191464
-    ]
-   },
-   {
-    "a": "SR",
-    "b": "Thermo",
-    "label": "SR - Thermo",
-    "delta": 0.04634221765931956,
-    "boot_se": 0.05138785486222075,
-    "zero_se": 0,
-    "simultaneous_ci95": [
-     -0.12987133283843386,
-     0.22255576815707298
-    ],
-    "excludes_zero": 0,
-    "individual_percentile_ci95": [
-     -0.1146484579380886,
-     0.08297456960799617
-    ]
-   },
-   {
-    "a": "SR",
-    "b": "Fluid+continuum",
-    "label": "SR - Fluid+continuum",
-    "delta": 0.03940076128731068,
-    "boot_se": 0.05574817211786317,
-    "zero_se": 0,
-    "simultaneous_ci95": [
-     -0.15176470707067324,
-     0.2305662296452946
-    ],
-    "excludes_zero": 0,
-    "individual_percentile_ci95": [
-     -0.13289154288982,
-     0.08663278791271228
-    ]
-   },
-   {
     "a": "QM",
     "b": "EM",
     "label": "QM - EM",
-    "delta": -0.02028247638078695,
-    "boot_se": 0.024616874350265817,
+    "delta": -0.02577536232513017,
+    "boot_se": 0.023840893039260933,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.10469594028286733,
-     0.06413098752129343
+     -0.09676435651946788,
+     0.04521363186920754
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.07874623559027122,
-     0.018030390868033302
+     -0.0746714218276178,
+     0.01897788574772204
     ]
    },
    {
     "a": "QM",
     "b": "Waves+optics",
     "label": "QM - Waves+optics",
-    "delta": -0.014685720138302938,
-    "boot_se": 0.026408344904179117,
+    "delta": -0.01997530780536433,
+    "boot_se": 0.025247879788724278,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.10524229680046317,
-     0.07587085652385729
+     -0.09515376646416993,
+     0.05520315085344127
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.0710954459278943,
-     0.032766076306497666
+     -0.06558713228396082,
+     0.03335764185741033
     ]
    },
    {
     "a": "QM",
-    "b": "Classical",
-    "label": "QM - Classical",
-    "delta": -0.04001923131425983,
-    "boot_se": 0.03002131884175314,
+    "b": "Mechanics",
+    "label": "QM - Mechanics",
+    "delta": -0.0406381864507262,
+    "boot_se": 0.030720850490148055,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.14296501875594653,
-     0.06292655612742687
+     -0.13211304326497592,
+     0.05083667036352353
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.09809199926706003,
-     0.02054868616740531
+     -0.0945481402032476,
+     0.025741507574535142
     ]
    },
    {
     "a": "QM",
     "b": "Thermo",
     "label": "QM - Thermo",
-    "delta": -0.06587017776170051,
-    "boot_se": 0.02824376347356671,
+    "delta": -0.07082513697722576,
+    "boot_se": 0.02678150684408727,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.1627205688597513,
-     0.030980213336350287
+     -0.15057014614024927,
+     0.008919872185797761
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.13401068498732333,
-     -0.02344413957296122
+     -0.12794144217580763,
+     -0.02287097082598935
     ]
    },
    {
     "a": "QM",
     "b": "Fluid+continuum",
     "label": "QM - Fluid+continuum",
-    "delta": -0.07281163413370939,
-    "boot_se": 0.036787482802957225,
+    "delta": -0.07776659334923464,
+    "boot_se": 0.03704846422921767,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.19895920297005518,
-     0.053335934702636395
+     -0.18808264601328334,
+     0.032549459314814067
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.15640052129490464,
-     -0.014519382882735053
+     -0.15510699317420706,
+     -0.012403825091940164
     ]
    },
    {
     "a": "EM",
     "b": "Waves+optics",
     "label": "EM - Waves+optics",
-    "delta": 0.005596756242484013,
-    "boot_se": 0.021093948715401507,
+    "delta": 0.00580005451976584,
+    "boot_se": 0.02150389194900289,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.06673628056406135,
-     0.07792979304902937
+     -0.05823025081357641,
+     0.06983035985310809
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.029992588003619834,
-     0.05200746066070268
+     -0.030488779732705272,
+     0.05434350395468019
     ]
    },
    {
     "a": "EM",
-    "b": "Classical",
-    "label": "EM - Classical",
-    "delta": -0.019736754933472878,
-    "boot_se": 0.027186399371652566,
+    "b": "Mechanics",
+    "label": "EM - Mechanics",
+    "delta": -0.01486282412559603,
+    "boot_se": 0.027239136730951973,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.11296134995447943,
-     0.07348784008753367
+     -0.09597047877879876,
+     0.0662448305276067
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.0614671836460729,
-     0.04767245909010235
+     -0.06123546671545871,
+     0.047113371449702166
     ]
    },
    {
     "a": "EM",
     "b": "Thermo",
     "label": "EM - Thermo",
-    "delta": -0.04558770138091356,
-    "boot_se": 0.02525816390618209,
+    "delta": -0.04504977465209559,
+    "boot_se": 0.025563834844202035,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.132200204527736,
-     0.041024801765908905
+     -0.12116902573684117,
+     0.031069476432649998
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.09690947745345929,
-     0.0024659937221666226
+     -0.09692401558993087,
+     0.0030200762088485942
     ]
    },
    {
     "a": "EM",
     "b": "Fluid+continuum",
     "label": "EM - Fluid+continuum",
-    "delta": -0.05252915775292244,
-    "boot_se": 0.03388370709919633,
+    "delta": -0.05199123102410447,
+    "boot_se": 0.034682706161442284,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.1687194199848044,
-     0.06366110447895952
+     -0.15526296762742725,
+     0.05128050557921833
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.12119546262452449,
-     0.008100747079102098
+     -0.12363701075144551,
+     0.008810365731137911
     ]
    },
    {
     "a": "Waves+optics",
-    "b": "Classical",
-    "label": "Waves+optics - Classical",
-    "delta": -0.02533351117595689,
-    "boot_se": 0.028826341868503427,
+    "b": "Mechanics",
+    "label": "Waves+optics - Mechanics",
+    "delta": -0.02066287864536187,
+    "boot_se": 0.029850549871844,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.12418161569657271,
-     0.07351459334465893
+     -0.10954631552251556,
+     0.06822055823179182
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.0743616417555458,
-     0.04139193418848687
+     -0.07731824380583326,
+     0.04054019629580249
     ]
    },
    {
     "a": "Waves+optics",
     "b": "Thermo",
     "label": "Waves+optics - Thermo",
-    "delta": -0.05118445762339757,
-    "boot_se": 0.02863434626319237,
+    "delta": -0.05084982917186143,
+    "boot_se": 0.028312401037027608,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.149374192041145,
-     0.04700527679434985
+     -0.1351532514277091,
+     0.03345359308398624
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.11384606066404825,
-     -0.0026743417913342653
+     -0.11438211768564431,
+     -0.0025095912906891193
     ]
    },
    {
     "a": "Waves+optics",
     "b": "Fluid+continuum",
     "label": "Waves+optics - Fluid+continuum",
-    "delta": -0.05812591399540645,
-    "boot_se": 0.035555130491996975,
+    "delta": -0.05779128554387031,
+    "boot_se": 0.03678874369727525,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.18004763653478867,
-     0.06379580854397576
+     -0.16733399052736658,
+     0.05175141943962598
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.13764445652924864,
-     0.0014773578171309563
+     -0.13943080988234108,
+     0.001909670773354179
     ]
    },
    {
-    "a": "Classical",
+    "a": "Mechanics",
     "b": "Thermo",
-    "label": "Classical - Thermo",
-    "delta": -0.02585094644744068,
-    "boot_se": 0.032196678602208734,
+    "label": "Mechanics - Thermo",
+    "delta": -0.030186950526499556,
+    "boot_se": 0.032900500696729444,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.136256237073831,
-     0.08455434417894962
+     -0.12815196589336236,
+     0.06777806484036326
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.10306017306960648,
-     0.025771145008332608
+     -0.10532837919727614,
+     0.02559168870138208
     ]
    },
    {
-    "a": "Classical",
+    "a": "Mechanics",
     "b": "Fluid+continuum",
-    "label": "Classical - Fluid+continuum",
-    "delta": -0.03279240281944956,
-    "boot_se": 0.03808197643733892,
+    "label": "Mechanics - Fluid+continuum",
+    "delta": -0.03712840689850844,
+    "boot_se": 0.0400337599672389,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.163378906108746,
-     0.09779410046984688
+     -0.15633352011350957,
+     0.08207670631649269
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.12188211370851293,
-     0.026697067024791007
+     -0.12642788345945447,
+     0.030179316317865586
     ]
    },
    {
@@ -3155,770 +2791,36 @@
     "b": "Fluid+continuum",
     "label": "Thermo - Fluid+continuum",
     "delta": -0.006941456372008881,
-    "boot_se": 0.03702844550293919,
+    "boot_se": 0.0380959628711001,
     "zero_se": 0,
     "simultaneous_ci95": [
-     -0.13391530785850989,
-     0.12003239511449212
+     -0.12037655641757605,
+     0.10649364367355829
     ],
     "excludes_zero": 0,
     "individual_percentile_ci95": [
-     -0.08306011364998461,
-     0.060591918112791805
+     -0.0859698273203215,
+     0.059948095165822814
     ]
    }
   ]
  },
  "ablations": {
-  "primary_label_only": {
-   "n": {
-    "SR": 83,
-    "QM": 211,
-    "EM": 296,
-    "Waves+optics": 127,
-    "Classical": 113,
-    "Thermo": 89,
-    "Fluid+continuum": 48
-   },
-   "branches": {
-    "SR": {
-     "beta": 0.44198224760605664,
-     "status": "ok",
-     "near_bound": 0,
-     "n_instances": 1121,
-     "n_ranks": 12,
-     "n_retained": 12,
-     "n_excluded": 0,
-     "excluded_mass": 0.0,
-     "retained_ranks": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-     ],
-     "threshold": null,
-     "n_boot": 10000,
-     "n_finite": 10000,
-     "n_ok": 10000,
-     "n_boundary": 0,
-     "n_degenerate": 0,
-     "n_failed": 0,
-     "interval_validity": "approximate_percentile",
-     "quantile_method": "linear",
-     "boot_se": 0.036766930443340166,
-     "boot_bias": -0.02617641871757581,
-     "ci95": [
-      0.3262567611891411,
-      0.4753065522631693
-     ],
-     "n_equations": 83,
-     "spawn_index": 10
-    },
-    "QM": {
-     "beta": 0.31285940905761334,
-     "status": "ok",
-     "near_bound": 0,
-     "n_instances": 2293,
-     "n_ranks": 16,
-     "n_retained": 16,
-     "n_excluded": 0,
-     "excluded_mass": 0.0,
-     "retained_ranks": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16
-     ],
-     "threshold": null,
-     "n_boot": 10000,
-     "n_finite": 10000,
-     "n_ok": 10000,
-     "n_boundary": 0,
-     "n_degenerate": 0,
-     "n_failed": 0,
-     "interval_validity": "approximate_percentile",
-     "quantile_method": "linear",
-     "boot_se": 0.01631210498358645,
-     "boot_bias": -0.00018150294874763606,
-     "ci95": [
-      0.277919956304121,
-      0.3421399488824037
-     ],
-     "n_equations": 211,
-     "spawn_index": 10
-    },
-    "EM": {
-     "beta": 0.3360808005217085,
-     "status": "ok",
-     "near_bound": 0,
-     "n_instances": 2968,
-     "n_ranks": 17,
-     "n_retained": 17,
-     "n_excluded": 0,
-     "excluded_mass": 0.0,
-     "retained_ranks": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17
-     ],
-     "threshold": null,
-     "n_boot": 10000,
-     "n_finite": 10000,
-     "n_ok": 10000,
-     "n_boundary": 0,
-     "n_degenerate": 0,
-     "n_failed": 0,
-     "interval_validity": "approximate_percentile",
-     "quantile_method": "linear",
-     "boot_se": 0.011425246667906496,
-     "boot_bias": 0.007067857475398509,
-     "ci95": [
-      0.32315181297014983,
-      0.367733331367557
-     ],
-     "n_equations": 296,
-     "spawn_index": 10
-    },
-    "Waves+optics": {
-     "beta": 0.3359957779872528,
-     "status": "ok",
-     "near_bound": 0,
-     "n_instances": 1411,
-     "n_ranks": 16,
-     "n_retained": 16,
-     "n_excluded": 0,
-     "excluded_mass": 0.0,
-     "retained_ranks": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16
-     ],
-     "threshold": null,
-     "n_boot": 10000,
-     "n_finite": 10000,
-     "n_ok": 10000,
-     "n_boundary": 0,
-     "n_degenerate": 0,
-     "n_failed": 0,
-     "interval_validity": "approximate_percentile",
-     "quantile_method": "linear",
-     "boot_se": 0.014517449291449035,
-     "boot_bias": -0.002069576694653741,
-     "ci95": [
-      0.305230173156814,
-      0.36165332518631027
-     ],
-     "n_equations": 127,
-     "spawn_index": 10
-    },
-    "Classical": {
-     "beta": 0.366641788776991,
-     "status": "ok",
-     "near_bound": 0,
-     "n_instances": 1053,
-     "n_ranks": 15,
-     "n_retained": 15,
-     "n_excluded": 0,
-     "excluded_mass": 0.0,
-     "retained_ranks": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15
-     ],
-     "threshold": null,
-     "n_boot": 10000,
-     "n_finite": 10000,
-     "n_ok": 10000,
-     "n_boundary": 0,
-     "n_degenerate": 0,
-     "n_failed": 0,
-     "interval_validity": "approximate_percentile",
-     "quantile_method": "linear",
-     "boot_se": 0.019542363569960444,
-     "boot_bias": -0.017275276623075764,
-     "ci95": [
-      0.3060604797640252,
-      0.38397661479657474
-     ],
-     "n_equations": 113,
-     "spawn_index": 10
-    },
-    "Thermo": {
-     "beta": 0.39241690405732554,
-     "status": "ok",
-     "near_bound": 0,
-     "n_instances": 975,
-     "n_ranks": 16,
-     "n_retained": 16,
-     "n_excluded": 0,
-     "excluded_mass": 0.0,
-     "retained_ranks": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16
-     ],
-     "threshold": null,
-     "n_boot": 10000,
-     "n_finite": 10000,
-     "n_ok": 10000,
-     "n_boundary": 0,
-     "n_degenerate": 0,
-     "n_failed": 0,
-     "interval_validity": "approximate_percentile",
-     "quantile_method": "linear",
-     "boot_se": 0.01742836210901119,
-     "boot_bias": 0.0019646035024247777,
-     "ci95": [
-      0.3614898887659752,
-      0.4294499614478228
-     ],
-     "n_equations": 89,
-     "spawn_index": 10
-    },
-    "Fluid+continuum": {
-     "beta": 0.40461641285130256,
-     "status": "ok",
-     "near_bound": 0,
-     "n_instances": 410,
-     "n_ranks": 14,
-     "n_retained": 14,
-     "n_excluded": 0,
-     "excluded_mass": 0.0,
-     "retained_ranks": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14
-     ],
-     "threshold": null,
-     "n_boot": 10000,
-     "n_finite": 10000,
-     "n_ok": 10000,
-     "n_boundary": 0,
-     "n_degenerate": 0,
-     "n_failed": 0,
-     "interval_validity": "approximate_percentile",
-     "quantile_method": "linear",
-     "boot_se": 0.027444958680757203,
-     "boot_bias": 0.006605259830147092,
-     "ci95": [
-      0.361554673047171,
-      0.4682519944120591
-     ],
-     "n_equations": 48,
-     "spawn_index": 10
-    }
-   },
-   "differences": {
-    "critical_value": 3.5367023950789065,
-    "quantile_method": "linear",
-    "centring": "original_estimate",
-    "level": 0.95,
-    "interval_validity": "approximate_simultaneous",
-    "n_incomplete": 0,
-    "n_complete": 10000,
-    "n_excluding_zero": 0,
-    "any_excludes_zero": 0,
-    "pairs": [
-     {
-      "a": "SR",
-      "b": "QM",
-      "label": "SR - QM",
-      "delta": 0.1291228385484433,
-      "boot_se": 0.040234220977259406,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.013173627145964012,
-       0.27141930424285066
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       0.011519642954992342,
-       0.17202819235649927
-      ]
-     },
-     {
-      "a": "SR",
-      "b": "EM",
-      "label": "SR - EM",
-      "delta": 0.10590144708434812,
-      "boot_se": 0.03841616009379682,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.029965078329117822,
-       0.24176797249781407
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.01757682407485026,
-       0.1364661198779016
-      ]
-     },
-     {
-      "a": "SR",
-      "b": "Waves+optics",
-      "label": "SR - Waves+optics",
-      "delta": 0.10598646961880387,
-      "boot_se": 0.039860213425835005,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.03498724267270317,
-       0.2469601819103109
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.011461684810927795,
-       0.14941832681065798
-      ]
-     },
-     {
-      "a": "SR",
-      "b": "Classical",
-      "label": "SR - Classical",
-      "delta": 0.07534045882906565,
-      "boot_se": 0.04173714792703156,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.07227141220822947,
-       0.22295232986636077
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.02837234806088037,
-       0.14060854165654257
-      ]
-     },
-     {
-      "a": "SR",
-      "b": "Thermo",
-      "label": "SR - Thermo",
-      "delta": 0.0495653435487311,
-      "boot_se": 0.04085006268860217,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.09490917100117166,
-       0.19403985809863386
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.07284920352986661,
-       0.09105979478166656
-      ]
-     },
-     {
-      "a": "SR",
-      "b": "Fluid+continuum",
-      "label": "SR - Fluid+continuum",
-      "delta": 0.03736583475475408,
-      "boot_se": 0.0460005650762545,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.12532447392541832,
-       0.20005614343492648
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.09529440924811025,
-       0.08530850352236423
-      ]
-     },
-     {
-      "a": "QM",
-      "b": "EM",
-      "label": "QM - EM",
-      "delta": -0.023221391464095187,
-      "boot_se": 0.01984905980456058,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.09342160881494904,
-       0.04697882588675867
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.0721604705280566,
-       0.005706352460400226
-      ]
-     },
-     {
-      "a": "QM",
-      "b": "Waves+optics",
-      "label": "QM - Waves+optics",
-      "delta": -0.02313636892963944,
-      "boot_se": 0.021921508893817325,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.10066622193814673,
-       0.05439348407886785
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.06466755284883093,
-       0.020576635757675748
-      ]
-     },
-     {
-      "a": "QM",
-      "b": "Classical",
-      "label": "QM - Classical",
-      "delta": -0.05378237971937766,
-      "boot_se": 0.02540814705865013,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.14364343427622264,
-       0.03607867483746732
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.08624432854442407,
-       0.014926701223643228
-      ]
-     },
-     {
-      "a": "QM",
-      "b": "Thermo",
-      "label": "QM - Thermo",
-      "delta": -0.07955749499971221,
-      "boot_se": 0.02377410053307438,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.16363941329588308,
-       0.004524423296458663
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.1294926078322295,
-       -0.037264563401316834
-      ]
-     },
-     {
-      "a": "QM",
-      "b": "Fluid+continuum",
-      "label": "QM - Fluid+continuum",
-      "delta": -0.09175700379368923,
-      "boot_se": 0.03195808505627734,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.2047832397543607,
-       0.021269232166982247
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.1640633572258479,
-       -0.0387857925584225
-      ]
-     },
-     {
-      "a": "EM",
-      "b": "Waves+optics",
-      "label": "EM - Waves+optics",
-      "delta": 8.502253445574759e-05,
-      "boot_se": 0.01846558873901546,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.06522226938536232,
-       0.06539231445427382
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.02567076472204495,
-       0.046539094192852674
-      ]
-     },
-     {
-      "a": "EM",
-      "b": "Classical",
-      "label": "EM - Classical",
-      "delta": -0.030560988255282473,
-      "boot_se": 0.022646237781984067,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.11065399165835195,
-       0.049532015147787004
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.0470463683199379,
-       0.04329065267875448
-      ]
-     },
-     {
-      "a": "EM",
-      "b": "Thermo",
-      "label": "EM - Thermo",
-      "delta": -0.05633610353561702,
-      "boot_se": 0.020806259126128122,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.1299216500196267,
-       0.01724944294839266
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.09214811250079828,
-       -0.010619419593294346
-      ]
-     },
-     {
-      "a": "EM",
-      "b": "Fluid+continuum",
-      "label": "EM - Fluid+continuum",
-      "delta": -0.06853561232959404,
-      "boot_se": 0.029784846061184866,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.1738757487312431,
-       0.036804524072055006
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.12929464892830286,
-       -0.012684994924770987
-      ]
-     },
-     {
-      "a": "Waves+optics",
-      "b": "Classical",
-      "label": "Waves+optics - Classical",
-      "delta": -0.03064601078973822,
-      "boot_se": 0.024250265783382467,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.11641198386712705,
-       0.055119962287650606
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.06031493754569745,
-       0.03438593769027587
-      ]
-     },
-     {
-      "a": "Waves+optics",
-      "b": "Thermo",
-      "label": "Waves+optics - Thermo",
-      "delta": -0.05642112607007277,
-      "boot_se": 0.022663360747849144,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.1365746883075281,
-       0.023732436167382576
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.10548122960647999,
-       -0.0163947532213002
-      ]
-     },
-     {
-      "a": "Waves+optics",
-      "b": "Fluid+continuum",
-      "label": "Waves+optics - Fluid+continuum",
-      "delta": -0.06862063486404979,
-      "boot_se": 0.03109732642128472,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.178602623698758,
-       0.041361353970658446
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.14043413085736595,
-       -0.020761088152885673
-      ]
-     },
-     {
-      "a": "Classical",
-      "b": "Thermo",
-      "label": "Classical - Thermo",
-      "delta": -0.02577511528033455,
-      "boot_se": 0.026216709835356018,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.1184958157461269,
-       0.0669455851854578
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.09928767097087675,
-       0.003617444849882749
-      ]
-     },
-     {
-      "a": "Classical",
-      "b": "Fluid+continuum",
-      "label": "Classical - Fluid+continuum",
-      "delta": -0.03797462407431157,
-      "boot_se": 0.0337903302393137,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.15748096596219952,
-       0.08153171781357639
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.13069219202554583,
-       0.0009844813604067415
-      ]
-     },
-     {
-      "a": "Thermo",
-      "b": "Fluid+continuum",
-      "label": "Thermo - Fluid+continuum",
-      "delta": -0.01219950879397702,
-      "boot_se": 0.032160972450718216,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.12594329708849886,
-       0.10154427950054482
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.08054893339799339,
-       0.04446733944076128
-      ]
-     }
-    ]
-   }
-  },
   "notation_dropped": {
    "n": {
-    "SR": 87,
-    "QM": 170,
-    "EM": 379,
-    "Waves+optics": 140,
-    "Classical": 108,
+    "QM": 172,
+    "EM": 383,
+    "Waves+optics": 142,
+    "Mechanics": 145,
     "Thermo": 92,
     "Fluid+continuum": 51
    },
    "branches": {
-    "SR": {
-     "beta": 0.4450685749603765,
-     "status": "ok",
-     "near_bound": 0,
-     "n_instances": 1164,
-     "n_ranks": 12,
-     "n_retained": 12,
-     "n_excluded": 0,
-     "excluded_mass": 0.0,
-     "retained_ranks": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-     ],
-     "threshold": null,
-     "n_boot": 10000,
-     "n_finite": 10000,
-     "n_ok": 10000,
-     "n_boundary": 0,
-     "n_degenerate": 0,
-     "n_failed": 0,
-     "interval_validity": "approximate_percentile",
-     "quantile_method": "linear",
-     "boot_se": 0.03691072912153709,
-     "boot_bias": -0.026082010731105998,
-     "ci95": [
-      0.3301266141827484,
-      0.47826961930778356
-     ],
-     "n_equations": 87,
-     "spawn_index": 11
-    },
     "QM": {
-     "beta": 0.3181425812875163,
+     "beta": 0.31341554341098515,
      "status": "ok",
      "near_bound": 0,
-     "n_instances": 1689,
+     "n_instances": 1706,
      "n_ranks": 17,
      "n_retained": 17,
      "n_excluded": 0,
@@ -3951,20 +2853,20 @@
      "n_failed": 0,
      "interval_validity": "approximate_percentile",
      "quantile_method": "linear",
-     "boot_se": 0.014002841139887983,
-     "boot_bias": 0.002242858833545247,
+     "boot_se": 0.013757451464112735,
+     "boot_bias": 0.004178365001980655,
      "ci95": [
-      0.29223263705803537,
-      0.34680845008844924
+      0.2912066605417464,
+      0.3443446638238061
      ],
-     "n_equations": 170,
+     "n_equations": 172,
      "spawn_index": 11
     },
     "EM": {
-     "beta": 0.3548609602685199,
+     "beta": 0.3555345786486038,
      "status": "ok",
      "near_bound": 0,
-     "n_instances": 4023,
+     "n_instances": 4075,
      "n_ranks": 19,
      "n_retained": 19,
      "n_excluded": 0,
@@ -3999,20 +2901,20 @@
      "n_failed": 0,
      "interval_validity": "approximate_percentile",
      "quantile_method": "linear",
-     "boot_se": 0.010414857906807238,
-     "boot_bias": 0.0003760260294083939,
+     "boot_se": 0.010626929327769164,
+     "boot_bias": 0.0002448991466650341,
      "ci95": [
-      0.3361148431946608,
-      0.3766421207788739
+      0.335839080006661,
+      0.3776981258070655
      ],
-     "n_equations": 379,
+     "n_equations": 383,
      "spawn_index": 11
     },
     "Waves+optics": {
-     "beta": 0.37447773770108134,
+     "beta": 0.3751014659091079,
      "status": "ok",
      "near_bound": 0,
-     "n_instances": 1343,
+     "n_instances": 1359,
      "n_ranks": 16,
      "n_retained": 16,
      "n_excluded": 0,
@@ -4044,20 +2946,20 @@
      "n_failed": 0,
      "interval_validity": "approximate_percentile",
      "quantile_method": "linear",
-     "boot_se": 0.016207923208074872,
-     "boot_bias": -0.0059390572967039645,
+     "boot_se": 0.01645163809410935,
+     "boot_bias": -0.005861535848141697,
      "ci95": [
-      0.3362664417124967,
-      0.3992868602782839
+      0.33698197329814866,
+      0.4002964042980183
      ],
-     "n_equations": 140,
+     "n_equations": 142,
      "spawn_index": 11
     },
-    "Classical": {
-     "beta": 0.3730771897944579,
+    "Mechanics": {
+     "beta": 0.37122742847909146,
      "status": "ok",
      "near_bound": 0,
-     "n_instances": 995,
+     "n_instances": 1440,
      "n_ranks": 16,
      "n_retained": 16,
      "n_excluded": 0,
@@ -4089,13 +2991,13 @@
      "n_failed": 0,
      "interval_validity": "approximate_percentile",
      "quantile_method": "linear",
-     "boot_se": 0.01717144940859714,
-     "boot_bias": -0.013973577869582754,
+     "boot_se": 0.017686051914343852,
+     "boot_bias": -0.012969580278989756,
      "ci95": [
-      0.321828471655966,
-      0.38981756454656047
+      0.3201150283608603,
+      0.3901650894361313
      ],
-     "n_equations": 108,
+     "n_equations": 145,
      "spawn_index": 11
     },
     "Thermo": {
@@ -4134,11 +3036,11 @@
      "n_failed": 0,
      "interval_validity": "approximate_percentile",
      "quantile_method": "linear",
-     "boot_se": 0.017282289284644058,
-     "boot_bias": 0.0013781431051168025,
+     "boot_se": 0.017621950620400242,
+     "boot_bias": 0.0014485004334678364,
      "ci95": [
-      0.3650075558225016,
-      0.43273111196007363
+      0.36434420625712505,
+      0.4331487534962633
      ],
      "n_equations": 92,
      "spawn_index": 11
@@ -4177,18 +3079,18 @@
      "n_failed": 0,
      "interval_validity": "approximate_percentile",
      "quantile_method": "linear",
-     "boot_se": 0.028003710394884244,
-     "boot_bias": 0.005158449220617534,
+     "boot_se": 0.028087637813007882,
+     "boot_bias": 0.0049788714688562274,
      "ci95": [
-      0.3579898864637696,
-      0.46711072316859703
+      0.3586197370464676,
+      0.4687666801180608
      ],
      "n_equations": 51,
      "spawn_index": 11
     }
    },
    "differences": {
-    "critical_value": 3.4117227159668886,
+    "critical_value": 3.0939590711232796,
     "quantile_method": "linear",
     "centring": "original_estimate",
     "level": 0.95,
@@ -4199,343 +3101,241 @@
     "any_excludes_zero": 1,
     "pairs": [
      {
-      "a": "SR",
-      "b": "QM",
-      "label": "SR - QM",
-      "delta": 0.12692599367286017,
-      "boot_se": 0.039246116083507275,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.006970872082715046,
-       0.2608228594284354
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       0.0068618446324958966,
-       0.16532056030651696
-      ]
-     },
-     {
-      "a": "SR",
-      "b": "EM",
-      "label": "SR - EM",
-      "delta": 0.09020761469185662,
-      "boot_se": 0.037937192216854286,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.0392235657743874,
-       0.21963879515810064
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.026346743386619378,
-       0.12597457192105224
-      ]
-     },
-     {
-      "a": "SR",
-      "b": "Waves+optics",
-      "label": "SR - Waves+optics",
-      "delta": 0.07059083725929516,
-      "boot_se": 0.04017770919181921,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.06648436586594611,
-       0.20766604038453643
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.040141786866159226,
-       0.11811742731700997
-      ]
-     },
-     {
-      "a": "SR",
-      "b": "Classical",
-      "label": "SR - Classical",
-      "delta": 0.07199138516591858,
-      "boot_se": 0.040660827988978465,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.06673208533410152,
-       0.21071485566593867
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.032251913352726674,
-       0.1303448968415623
-      ]
-     },
-     {
-      "a": "SR",
-      "b": "Thermo",
-      "label": "SR - Thermo",
-      "delta": 0.04845153671508551,
-      "boot_se": 0.04077018840027015,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.0906450411843659,
-       0.1875481146145369
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.07188961368570947,
-       0.09027165218417074
-      ]
-     },
-     {
-      "a": "SR",
-      "b": "Fluid+continuum",
-      "label": "SR - Fluid+continuum",
-      "delta": 0.039577199425363085,
-      "boot_se": 0.04630718281129374,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.11841006808435922,
-       0.1975644669350854
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.09176261388040846,
-       0.09067071449336638
-      ]
-     },
-     {
       "a": "QM",
       "b": "EM",
       "label": "QM - EM",
-      "delta": -0.03671837898100355,
-      "boot_se": 0.017234977820506033,
+      "delta": -0.042119035237618674,
+      "boot_se": 0.01714498232731402,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.09551934432040948,
-       0.02208258635840238
+       -0.09516490883346021,
+       0.010926838358222855
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.0702967564049568,
-       -0.002133784827898703
+       -0.07191642228729088,
+       -0.005413857474344371
       ]
      },
      {
       "a": "QM",
       "b": "Waves+optics",
       "label": "QM - Waves+optics",
-      "delta": -0.05633515641356501,
-      "boot_se": 0.021344246596059865,
+      "delta": -0.06168592249812277,
+      "boot_se": 0.021306518778849134,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.1291558073805414,
-       0.01648549455341136
+       -0.12760741954800153,
+       0.004235574551756008
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.08900418030757949,
-       -0.0055844552308010305
+       -0.09307585902488903,
+       -0.009699321750649846
       ]
      },
      {
       "a": "QM",
-      "b": "Classical",
-      "label": "QM - Classical",
-      "delta": -0.054934608506941596,
-      "boot_se": 0.02212951451112431,
+      "b": "Mechanics",
+      "label": "QM - Mechanics",
+      "delta": -0.057811885068106306,
+      "boot_se": 0.021871564800962032,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.1304343758578633,
-       0.020565158843980108
+       -0.1254816113837034,
+       0.009857841247490798
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.0808799357722212,
-       0.006252734679462313
+       -0.08139975263339706,
+       0.003969998234416011
       ]
      },
      {
       "a": "QM",
       "b": "Thermo",
       "label": "QM - Thermo",
-      "delta": -0.07847445695777466,
-      "boot_se": 0.020481844825559575,
+      "delta": -0.08320149483430583,
+      "boot_se": 0.020383802545433514,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.14835283221404513,
-       -0.008596081701504193
+       -0.14626814562373563,
+       -0.02013484404487602
       ],
       "excludes_zero": 1,
       "individual_percentile_ci95": [
-       -0.11998549848638397,
-       -0.039195563044449155
+       -0.12194791046237569,
+       -0.04168486557407882
       ]
      },
      {
       "a": "QM",
       "b": "Fluid+continuum",
       "label": "QM - Fluid+continuum",
-      "delta": -0.08734879424749709,
-      "boot_se": 0.03129640523342394,
+      "delta": -0.09207583212402826,
+      "boot_se": 0.031108730187760027,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.19412345091047456,
-       0.01942586241548039
+       -0.188324970079575,
+       0.004173305831518481
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.15407524367218473,
-       -0.03180857545422262
+       -0.15576117567567524,
+       -0.03390220780758764
       ]
      },
      {
       "a": "EM",
       "b": "Waves+optics",
       "label": "EM - Waves+optics",
-      "delta": -0.01961677743256146,
-      "boot_se": 0.01847629401268546,
+      "delta": -0.019566887260504096,
+      "boot_se": 0.018595907025564795,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.08265276942252346,
-       0.04341921455740054
+       -0.07710186248801543,
+       0.03796808796700723
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.04829703174026419,
-       0.02451645996468786
+       -0.048695206924199826,
+       0.023241030681230995
       ]
      },
      {
       "a": "EM",
-      "b": "Classical",
-      "label": "EM - Classical",
-      "delta": -0.018216229525938044,
-      "boot_se": 0.020162050504086128,
+      "b": "Mechanics",
+      "label": "EM - Mechanics",
+      "delta": -0.015692849830487632,
+      "boot_se": 0.020233808309544604,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.08700355523120035,
-       0.05057109617932426
+       -0.07829542459317275,
+       0.046909724932197486
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.040323424212533994,
-       0.03972152329336886
+       -0.0401241590068894,
+       0.03876300591752107
       ]
      },
      {
       "a": "EM",
       "b": "Thermo",
       "label": "EM - Thermo",
-      "delta": -0.04175607797677111,
-      "boot_se": 0.019239492128576945,
+      "delta": -0.04108245959668716,
+      "boot_se": 0.019645123564719966,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.10739589031550321,
-       0.023883734361960993
+       -0.1018636678530902,
+       0.019698748659715874
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.08074184761019443,
-       -0.00507205233385366
+       -0.08067764267403493,
+       -0.003978759571584448
       ]
      },
      {
       "a": "EM",
       "b": "Fluid+continuum",
       "label": "EM - Fluid+continuum",
-      "delta": -0.050630415266493534,
-      "boot_se": 0.029955069885179254,
+      "delta": -0.04995679688640958,
+      "boot_se": 0.029612905617406548,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.15282880765213525,
-       0.05156797711914818
+       -0.14157791484370208,
+       0.04166432107088293
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.11525795251349572,
-       0.0017460537699124173
+       -0.1140947204652556,
+       0.0015001288788882817
       ]
      },
      {
       "a": "Waves+optics",
-      "b": "Classical",
-      "label": "Waves+optics - Classical",
-      "delta": 0.0014005479066234172,
-      "boot_se": 0.023491960750119747,
+      "b": "Mechanics",
+      "label": "Waves+optics - Mechanics",
+      "delta": 0.0038740374300164637,
+      "boot_se": 0.02421289330303854,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.07874750822716267,
-       0.0815486040404095
+       -0.07103966344305974,
+       0.07878773830309267
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.03635745015440792,
-       0.05709033203696669
+       -0.03501669140372774,
+       0.058983695653420404
       ]
      },
      {
       "a": "Waves+optics",
       "b": "Thermo",
       "label": "Waves+optics - Thermo",
-      "delta": -0.02213930054420965,
-      "boot_se": 0.023519770072850638,
+      "delta": -0.021515572336183064,
+      "boot_se": 0.023874581717359743,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.10238223437607237,
-       0.05810363328765307
+       -0.09538255100988224,
+       0.052351406337516115
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.07671939327737433,
-       0.015794780646048407
+       -0.07548536409070077,
+       0.01713675505442608
       ]
      },
      {
       "a": "Waves+optics",
       "b": "Fluid+continuum",
       "label": "Waves+optics - Fluid+continuum",
-      "delta": -0.031013637833932073,
-      "boot_se": 0.03203700818712986,
+      "delta": -0.030389909625905487,
+      "boot_se": 0.03252088482544081,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.1403150264175802,
-       0.07828775074971606
+       -0.1310081962325335,
+       0.07022837698072253
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.10696890337528138,
-       0.01787580968044543
+       -0.10694879868564777,
+       0.02092645760561633
       ]
      },
      {
-      "a": "Classical",
+      "a": "Mechanics",
       "b": "Thermo",
-      "label": "Classical - Thermo",
-      "delta": -0.023539848450833067,
-      "boot_se": 0.02432818315311052,
+      "label": "Mechanics - Thermo",
+      "delta": -0.025389609766199528,
+      "boot_se": 0.02523377302971365,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.1065408635525032,
-       0.05946116665083706
+       -0.10346187073014804,
+       0.05268265119774898
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.0885397113254074,
-       0.007736537358543972
+       -0.09078230998014165,
+       0.007707469014167929
       ]
      },
      {
-      "a": "Classical",
+      "a": "Mechanics",
       "b": "Fluid+continuum",
-      "label": "Classical - Fluid+continuum",
-      "delta": -0.03241418574055549,
-      "boot_se": 0.032857915838549,
+      "label": "Mechanics - Fluid+continuum",
+      "delta": -0.03426394705592195,
+      "boot_se": 0.033439062637853956,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.14451628360626134,
-       0.07968791212515036
+       -0.13772303823416976,
+       0.06919514412232584
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.11843365459187806,
-       0.010017000642793053
+       -0.1210772982301116,
+       0.011059972993324755
       ]
      },
      {
@@ -4543,16 +3343,16 @@
       "b": "Fluid+continuum",
       "label": "Thermo - Fluid+continuum",
       "delta": -0.008874337289722423,
-      "boot_se": 0.03302793555510998,
+      "boot_se": 0.03301778307156096,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.12155649528458161,
-       0.10380782070513676
+       -0.11103000673235912,
+       0.09328133215291427
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.07856789070823429,
-       0.05114040068197826
+       -0.07945866030608775,
+       0.04889349562423864
       ]
      }
     ]
@@ -4560,56 +3360,14 @@
   },
   "volume_iii_dropped": {
    "n": {
-    "SR": 83,
     "QM": 43,
-    "EM": 403,
-    "Waves+optics": 146,
-    "Classical": 113,
+    "EM": 407,
+    "Waves+optics": 148,
+    "Mechanics": 147,
     "Thermo": 92,
     "Fluid+continuum": 54
    },
    "branches": {
-    "SR": {
-     "beta": 0.460702392186383,
-     "status": "ok",
-     "near_bound": 0,
-     "n_instances": 1122,
-     "n_ranks": 12,
-     "n_retained": 12,
-     "n_excluded": 0,
-     "excluded_mass": 0.0,
-     "retained_ranks": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-     ],
-     "threshold": null,
-     "n_boot": 10000,
-     "n_finite": 10000,
-     "n_ok": 10000,
-     "n_boundary": 0,
-     "n_degenerate": 0,
-     "n_failed": 0,
-     "interval_validity": "approximate_percentile",
-     "quantile_method": "linear",
-     "boot_se": 0.04348405433681546,
-     "boot_bias": -0.04558313630949462,
-     "ci95": [
-      0.31067750503456726,
-      0.47976144932893444
-     ],
-     "n_equations": 83,
-     "spawn_index": 12
-    },
     "QM": {
      "beta": 0.3769909511026411,
      "status": "ok",
@@ -4643,20 +3401,20 @@
      "n_failed": 0,
      "interval_validity": "approximate_percentile",
      "quantile_method": "linear",
-     "boot_se": 0.024488173010482197,
-     "boot_bias": 0.010454620879224219,
+     "boot_se": 0.02470286890189667,
+     "boot_bias": 0.010285912723518587,
      "ci95": [
-      0.34132775915625174,
-      0.4361404121413394
+      0.33961133589641174,
+      0.4361056164354792
      ],
      "n_equations": 43,
      "spawn_index": 12
     },
     "EM": {
-     "beta": 0.34194313714305674,
+     "beta": 0.3425301326277803,
      "status": "ok",
      "near_bound": 0,
-     "n_instances": 4480,
+     "n_instances": 4532,
      "n_ranks": 18,
      "n_retained": 18,
      "n_excluded": 0,
@@ -4690,20 +3448,20 @@
      "n_failed": 0,
      "interval_validity": "approximate_percentile",
      "quantile_method": "linear",
-     "boot_se": 0.009953840471551205,
-     "boot_bias": 0.005565647145291175,
+     "boot_se": 0.009971457907891999,
+     "boot_bias": 0.0056243126337692795,
      "ci95": [
-      0.33007545748007683,
-      0.3689384781880207
+      0.33060991159529435,
+      0.36985470443067536
      ],
-     "n_equations": 403,
+     "n_equations": 407,
      "spawn_index": 12
     },
     "Waves+optics": {
-     "beta": 0.34331531673936166,
+     "beta": 0.3436844261544519,
      "status": "ok",
      "near_bound": 0,
-     "n_instances": 1656,
+     "n_instances": 1672,
      "n_ranks": 16,
      "n_retained": 16,
      "n_excluded": 0,
@@ -4735,20 +3493,20 @@
      "n_failed": 0,
      "interval_validity": "approximate_percentile",
      "quantile_method": "linear",
-     "boot_se": 0.014573039993342895,
-     "boot_bias": -0.0032893491072440995,
+     "boot_se": 0.01459733186290901,
+     "boot_bias": -0.003514246194112336,
      "ci95": [
-      0.31135449878406235,
-      0.36721073971802237
+      0.31088371149644933,
+      0.36744420870296357
      ],
-     "n_equations": 146,
+     "n_equations": 148,
      "spawn_index": 12
     },
-    "Classical": {
-     "beta": 0.3688353541609609,
+    "Mechanics": {
+     "beta": 0.3698495560971064,
      "status": "ok",
      "near_bound": 0,
-     "n_instances": 1055,
+     "n_instances": 1464,
      "n_ranks": 16,
      "n_retained": 16,
      "n_excluded": 0,
@@ -4780,13 +3538,13 @@
      "n_failed": 0,
      "interval_validity": "approximate_percentile",
      "quantile_method": "linear",
-     "boot_se": 0.01751642539065069,
-     "boot_bias": -0.017574575803314285,
+     "boot_se": 0.018277108094864266,
+     "boot_bias": -0.016007078611862735,
      "ci95": [
-      0.3112731142792904,
-      0.38071214722052543
+      0.31222828720943424,
+      0.38445077864717664
      ],
-     "n_equations": 113,
+     "n_equations": 147,
      "spawn_index": 12
     },
     "Thermo": {
@@ -4825,11 +3583,11 @@
      "n_failed": 0,
      "interval_validity": "approximate_percentile",
      "quantile_method": "linear",
-     "boot_se": 0.017380371216205528,
-     "boot_bias": 0.0016383482938284177,
+     "boot_se": 0.01727548933181178,
+     "boot_bias": 0.0015268187107254638,
      "ci95": [
-      0.3625705374371591,
-      0.4309824719368379
+      0.3626667619294961,
+      0.4310761150947232
      ],
      "n_equations": 92,
      "spawn_index": 12
@@ -4868,18 +3626,18 @@
      "n_failed": 0,
      "interval_validity": "approximate_percentile",
      "quantile_method": "linear",
-     "boot_se": 0.025033375644476875,
-     "boot_bias": 0.0010216494006505261,
+     "boot_se": 0.024323233220394255,
+     "boot_bias": 0.0004603636162263114,
      "ci95": [
-      0.3598782039070665,
-      0.4582854151742152
+      0.3601126703949625,
+      0.45570583447247787
      ],
      "n_equations": 54,
      "spawn_index": 12
     }
    },
    "differences": {
-    "critical_value": 3.7340539322538704,
+    "critical_value": 3.2921037103489397,
     "quantile_method": "linear",
     "centring": "original_estimate",
     "level": 0.95,
@@ -4890,156 +3648,54 @@
     "any_excludes_zero": 0,
     "pairs": [
      {
-      "a": "SR",
-      "b": "QM",
-      "label": "SR - QM",
-      "delta": 0.0837114410837419,
-      "boot_se": 0.05013471211307507,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.1034942778245018,
-       0.2709171599919856
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.08763101096740289,
-       0.10969509048273311
-      ]
-     },
-     {
-      "a": "SR",
-      "b": "EM",
-      "label": "SR - EM",
-      "delta": 0.11875925504332624,
-      "boot_se": 0.044451078574773394,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.04722346970173211,
-       0.28474197978838456
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.03846434232401658,
-       0.13451904495787817
-      ]
-     },
-     {
-      "a": "SR",
-      "b": "Waves+optics",
-      "label": "SR - Waves+optics",
-      "delta": 0.11738707544702132,
-      "boot_se": 0.045910902591380476,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.054046710907647344,
-       0.28882086180169
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.033972692115086,
-       0.14861451892844152
-      ]
-     },
-     {
-      "a": "SR",
-      "b": "Classical",
-      "label": "SR - Classical",
-      "delta": 0.09186703802542207,
-      "boot_se": 0.047076569026637566,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.0839194096655147,
-       0.26765348571635883
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.04681226792814745,
-       0.14154886497437552
-      ]
-     },
-     {
-      "a": "SR",
-      "b": "Thermo",
-      "label": "SR - Thermo",
-      "delta": 0.06643271048052829,
-      "boot_se": 0.04698251780584328,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.10900254487956831,
-       0.2418679658406249
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.0921973406053061,
-       0.09389019774427984
-      ]
-     },
-     {
-      "a": "SR",
-      "b": "Fluid+continuum",
-      "label": "SR - Fluid+continuum",
-      "delta": 0.05503457851331717,
-      "boot_se": 0.05013134676209046,
-      "zero_se": 0,
-      "simultaneous_ci95": [
-       -0.13215857399284905,
-       0.2422277310194834
-      ],
-      "excludes_zero": 0,
-      "individual_percentile_ci95": [
-       -0.10561377954868525,
-       0.09202392390215344
-      ]
-     },
-     {
       "a": "QM",
       "b": "EM",
       "label": "QM - EM",
-      "delta": 0.03504781395958434,
-      "boot_se": 0.026207718180719604,
+      "delta": 0.034460818474860766,
+      "boot_se": 0.026451676303939645,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.06281321916853294,
-       0.13290884708770162
+       -0.05262084323028807,
+       0.1215424801800096
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.009603338084834916,
-       0.09162262895409798
+       -0.011641254040097672,
+       0.09093153937357473
       ]
      },
      {
       "a": "QM",
       "b": "Waves+optics",
       "label": "QM - Waves+optics",
-      "delta": 0.033675634363279416,
-      "boot_se": 0.028348833480774927,
+      "delta": 0.0333065249481892,
+      "boot_se": 0.02858226884597677,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.07218043877041838,
-       0.13953170749697721
+       -0.06078926836984183,
+       0.12740231826622023
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.00678464533299312,
-       0.10324004538774027
+       -0.007593967081196839,
+       0.10358146915448364
       ]
      },
      {
       "a": "QM",
-      "b": "Classical",
-      "label": "QM - Classical",
-      "delta": 0.008155596941680165,
-      "boot_se": 0.029883124112499274,
+      "b": "Mechanics",
+      "label": "QM - Mechanics",
+      "delta": 0.007141395005534679,
+      "boot_se": 0.030822354359202088,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.1034296001586282,
-       0.11974079404198854
+       -0.09432899214208433,
+       0.10861178215315369
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.01959350598503429,
-       0.09835064840999584
+       -0.025065956757212356,
+       0.09674585586751522
       ]
      },
      {
@@ -5047,16 +3703,16 @@
       "b": "Thermo",
       "label": "QM - Thermo",
       "delta": -0.01727873060321361,
-      "boot_se": 0.02822058650585117,
+      "boot_se": 0.02816722153492712,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.12265592261589768,
-       0.08809846140947046
+       -0.11000814512856774,
+       0.07545068392214052
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.06320239455871299,
-       0.04711999789481216
+       -0.06435264497536694,
+       0.04710034279183742
       ]
      },
      {
@@ -5064,169 +3720,169 @@
       "b": "Fluid+continuum",
       "label": "QM - Fluid+continuum",
       "delta": -0.028676862570424733,
-      "boot_se": 0.0352455514460838,
+      "boot_se": 0.03475042156917119,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.16028565254213004,
-       0.10293192740128057
+       -0.14307885435448303,
+       0.08572512921363358
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.08887685071061951,
-       0.04972551801615483
+       -0.08710583671618545,
+       0.04907302015519047
       ]
      },
      {
       "a": "EM",
       "b": "Waves+optics",
       "label": "EM - Waves+optics",
-      "delta": -0.0013721795963049233,
-      "boot_se": 0.01705793314533632,
+      "delta": -0.0011542935266715681,
+      "boot_se": 0.017071219495652386,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.06506742193377164,
-       0.0623230627411618
+       -0.05735451856848994,
+       0.055045931515146806
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.02433214572560696,
-       0.04181392621425382
+       -0.024064157971917695,
+       0.042257076470678764
       ]
      },
      {
       "a": "EM",
-      "b": "Classical",
-      "label": "EM - Classical",
-      "delta": -0.026892217017904174,
-      "boot_se": 0.02019420834188763,
+      "b": "Mechanics",
+      "label": "EM - Mechanics",
+      "delta": -0.027319423469326087,
+      "boot_se": 0.02056190460243613,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.1022984800856836,
-       0.04851404604987525
+       -0.09501134590284702,
+       0.04037249896419484
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.039505561179837945,
-       0.04100449953977408
+       -0.041352003155953325,
+       0.03978355290688346
       ]
      },
      {
       "a": "EM",
       "b": "Thermo",
       "label": "EM - Thermo",
-      "delta": -0.05232654456279795,
-      "boot_se": 0.01852737986661525,
+      "delta": -0.051739549078074376,
+      "boot_se": 0.01873614573029305,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.1215087802080938,
-       0.016855691082497903
+       -0.11342088395441058,
+       0.00994178579826182
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.08511736444796217,
-       -0.011598470173343426
+       -0.08525088745076038,
+       -0.011435084852395564
       ]
      },
      {
       "a": "EM",
       "b": "Fluid+continuum",
       "label": "EM - Fluid+continuum",
-      "delta": -0.06372467653000907,
-      "boot_se": 0.026894758673626527,
+      "delta": -0.0631376810452855,
+      "boot_se": 0.026243698544692277,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.16415115591228308,
-       0.036701802852264945
+       -0.149534658397546,
+       0.023259296306975014
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.11400647906156806,
-       -0.008321540216210007
+       -0.11068663500373387,
+       -0.007993693965110361
       ]
      },
      {
       "a": "Waves+optics",
-      "b": "Classical",
-      "label": "Waves+optics - Classical",
-      "delta": -0.02552003742159925,
-      "boot_se": 0.022801560040636274,
+      "b": "Mechanics",
+      "label": "Waves+optics - Mechanics",
+      "delta": -0.02616512994265452,
+      "boot_se": 0.02333222627000187,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.11066229235285985,
-       0.059622217509661346
+       -0.10297723861682867,
+       0.05064697873151963
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.05331663736907674,
-       0.03601548088795209
+       -0.056666846293791935,
+       0.03501711859403487
       ]
      },
      {
       "a": "Waves+optics",
       "b": "Thermo",
       "label": "Waves+optics - Thermo",
-      "delta": -0.050954364966493026,
-      "boot_se": 0.022656724811938516,
+      "delta": -0.05058525555140281,
+      "boot_se": 0.022452205543730466,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.1355557973425059,
-       0.033647067409519824
+       -0.12450024472743491,
+       0.023329733624629298
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.10099666362098872,
-       -0.01237457122676662
+       -0.10066242620723775,
+       -0.011776475285381898
       ]
      },
      {
       "a": "Waves+optics",
       "b": "Fluid+continuum",
       "label": "Waves+optics - Fluid+continuum",
-      "delta": -0.06235249693370415,
-      "boot_se": 0.02879301780359076,
+      "delta": -0.06198338751861393,
+      "boot_se": 0.028092255832907774,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.16986717828465792,
-       0.04516218441724963
+       -0.15446600717820125,
+       0.0304992321409734
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.1256387463484162,
-       -0.011686089912652301
+       -0.12197504896677895,
+       -0.012206816562294796
       ]
      },
      {
-      "a": "Classical",
+      "a": "Mechanics",
       "b": "Thermo",
-      "label": "Classical - Thermo",
-      "delta": -0.025434327544893776,
-      "boot_se": 0.0245915868394294,
+      "label": "Mechanics - Thermo",
+      "delta": -0.02442012560874829,
+      "boot_se": 0.025063188983637776,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.11726063908302765,
-       0.0663919839932401
+       -0.10693074305495888,
+       0.0580904918374623
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.09590141408145617,
-       0.001035857892992417
+       -0.09468500990635731,
+       0.004266098919649809
       ]
      },
      {
-      "a": "Classical",
+      "a": "Mechanics",
       "b": "Fluid+continuum",
-      "label": "Classical - Fluid+continuum",
-      "delta": -0.0368324595121049,
-      "boot_se": 0.030725988929643542,
+      "label": "Mechanics - Fluid+continuum",
+      "delta": -0.03581825757595941,
+      "boot_se": 0.030457343860452322,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.15156495929722924,
-       0.07790004027301946
+       -0.13608699230632798,
+       0.06445047715440917
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.11832954663680954,
-       0.0021169564358713565
+       -0.11601922759917009,
+       0.003441796578858645
       ]
      },
      {
@@ -5234,16 +3890,16 @@
       "b": "Fluid+continuum",
       "label": "Thermo - Fluid+continuum",
       "delta": -0.011398131967211123,
-      "boot_se": 0.03073950768561018,
+      "boot_se": 0.02997618879052094,
       "zero_se": 0,
       "simultaneous_ci95": [
-       -0.12618111151621186,
-       0.10338484758178963
+       -0.1100828543066054,
+       0.08728659037218316
       ],
       "excludes_zero": 0,
       "individual_percentile_ci95": [
-       -0.0724393412021431,
-       0.04776293767064974
+       -0.07049259659569254,
+       0.0463251609903873
       ]
      }
     ]
@@ -5291,11 +3947,11 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.013407885184151983,
-    "boot_bias": 0.0027648241994244205,
+    "boot_se": 0.01345111225444237,
+    "boot_bias": 0.002658558075071482,
     "ci95": [
-     0.3189232888751016,
-     0.3715783998988256
+     0.31932437122829965,
+     0.3710403935031843
     ],
     "n_equations": 100,
     "spawn_index": 1
@@ -5339,11 +3995,11 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.013612503642001452,
-    "boot_bias": 0.0030197021920195244,
+    "boot_se": 0.013752098266498062,
+    "boot_bias": 0.0025666748163901687,
     "ci95": [
-     0.30848255045369033,
-     0.3621562314497176
+     0.30792679627101094,
+     0.36185840385778767
     ],
     "n_equations": 100,
     "spawn_index": 13
@@ -5388,11 +4044,11 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.015231792028025973,
-    "boot_bias": -0.001663472682862821,
+    "boot_se": 0.015182898619416104,
+    "boot_bias": -0.0018037954594091743,
     "ci95": [
-     0.28368094254773857,
-     0.34480828574387645
+     0.2840862746482775,
+     0.34395228455023213
     ],
     "n_equations": 76,
     "spawn_index": 3
@@ -5434,11 +4090,11 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.015201527717108759,
-    "boot_bias": -0.001843764349709398,
+    "boot_se": 0.015301619442329259,
+    "boot_bias": -0.001622571695878483,
     "ci95": [
-     0.2837842327600374,
-     0.3441151613060131
+     0.28359030918099215,
+     0.34422721616243646
     ],
     "n_equations": 76,
     "spawn_index": 14
@@ -5491,11 +4147,11 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.009908665331196088,
-    "boot_bias": 0.003976429822426741,
+    "boot_se": 0.01005056345287076,
+    "boot_bias": 0.00410698421995509,
     "ci95": [
-     0.2514084320909299,
-     0.29076780998399865
+     0.2516014615538716,
+     0.2912711775389724
     ],
     "n_equations": 70,
     "spawn_index": 4
@@ -5545,11 +4201,11 @@
     "n_failed": 0,
     "interval_validity": "approximate_percentile",
     "quantile_method": "linear",
-    "boot_se": 0.010817717464397107,
-    "boot_bias": 0.004659966389805814,
+    "boot_se": 0.010790512550238284,
+    "boot_bias": 0.004516532803351514,
     "ci95": [
-     0.24338506173887858,
-     0.28576108255558424
+     0.24332483920643427,
+     0.2851507223920025
     ],
     "n_equations": 70,
     "spawn_index": 15
@@ -5558,76 +4214,17 @@
   }
  },
  "ei_sample10": {
-  "seed": 20260930,
+  "seed": 8888,
   "n_draws": 2000,
   "sample_size": 10,
   "n_finite": 2000,
   "n_degenerate_or_failed": 0,
-  "median": 0.2449995645562822,
-  "p16": 0.23070942213931042,
-  "p84": 0.25973073325620205,
-  "max": 0.30457095910774895
+  "median": 0.2451885190987963,
+  "p16": 0.23097478049731346,
+  "p84": 0.2598041118987099,
+  "max": 0.31962852972144107
  },
  "rank_curves": {
-  "SR": {
-   "rank": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ],
-   "frequency": [
-    0.27835051546391754,
-    0.14690721649484537,
-    0.11855670103092783,
-    0.11168384879725086,
-    0.09536082474226804,
-    0.08075601374570447,
-    0.07302405498281787,
-    0.05756013745704467,
-    0.03178694158075601,
-    0.003436426116838488,
-    0.001718213058419244,
-    0.000859106529209622
-   ],
-   "retained": [
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1
-   ],
-   "model": [
-    0.3609493092729277,
-    0.23128921860635387,
-    0.14820558252706983,
-    0.09496722253003757,
-    0.060853128480652136,
-    0.03899348793433951,
-    0.02498626018494534,
-    0.0160107041227257,
-    0.010259344319960168,
-    0.006573986070112964,
-    0.00421248098340529,
-    0.002699274967469815
-   ],
-   "beta": 0.4450685749603765
-  },
   "QM": {
    "rank": [
     1,
@@ -5649,23 +4246,23 @@
     17
    ],
    "frequency": [
-    0.29363529871144084,
-    0.2225693088637251,
-    0.09254197579070675,
-    0.0843420538852011,
-    0.07575165950800468,
-    0.049980476376415464,
-    0.03982819211245607,
-    0.034752049980476374,
-    0.03162827020695041,
-    0.02967590784849668,
-    0.01210464662241312,
-    0.011714174150722375,
-    0.01015228426395939,
-    0.008590394377196407,
-    0.0011714174150722373,
-    0.0007809449433814916,
-    0.0007809449433814916
+    0.2932505818463926,
+    0.22226532195500387,
+    0.09309542280837858,
+    0.08378588052754073,
+    0.07525213343677269,
+    0.05120248254460822,
+    0.0395655546935609,
+    0.03529868114817688,
+    0.031419705197827774,
+    0.02948021722265322,
+    0.012024825446082235,
+    0.011636927851047323,
+    0.01008533747090768,
+    0.008533747090768037,
+    0.0011636927851047323,
+    0.0011636927851047323,
+    0.0007757951900698216
    ],
    "retained": [
     1,
@@ -5687,25 +4284,25 @@
     1
    ],
    "model": [
-    0.28411758723894,
-    0.20367630888251695,
-    0.14601010519323743,
-    0.1046707441602219,
-    0.07503566050140797,
-    0.05379106064502656,
-    0.03856137449823115,
-    0.027643619318190867,
-    0.019816972267005382,
-    0.014206258063061823,
-    0.01018408692483911,
-    0.007300699876933362,
-    0.0052336767239343695,
-    0.003751883040309015,
-    0.002689624730504264,
-    0.0019281201234738695,
-    0.0013822178121658956
+    0.2806305463935061,
+    0.20217583769902656,
+    0.14565438393861524,
+    0.10493439672113546,
+    0.07559832610235216,
+    0.0544636181086127,
+    0.039237452076184405,
+    0.028268001629282228,
+    0.02036523458662885,
+    0.014671811089001794,
+    0.010570074197558715,
+    0.007615042741768152,
+    0.005486137076724499,
+    0.003952400668682623,
+    0.0028474445365352895,
+    0.0020513963710433064,
+    0.0014778960633418093
    ],
-   "beta": 0.3328561795393564
+   "beta": 0.3279012203238312
   },
   "EM": {
    "rank": [
@@ -5730,25 +4327,25 @@
     19
    ],
    "frequency": [
-    0.31666666666666665,
-    0.23132530120481928,
-    0.10080321285140562,
-    0.09779116465863454,
-    0.06887550200803212,
-    0.06706827309236948,
-    0.029317269076305223,
-    0.029317269076305223,
-    0.016265060240963854,
-    0.01144578313253012,
-    0.010240963855421687,
-    0.005421686746987952,
-    0.004819277108433735,
-    0.004216867469879518,
-    0.0022088353413654616,
-    0.001606425702811245,
-    0.0012048192771084338,
-    0.0012048192771084338,
-    0.00020080321285140563
+    0.31776629570747217,
+    0.23072337042925278,
+    0.1003577106518283,
+    0.0967806041335453,
+    0.06875993640699524,
+    0.06697138314785374,
+    0.030802861685214625,
+    0.02901430842607313,
+    0.01609697933227345,
+    0.01192368839427663,
+    0.010135135135135136,
+    0.005365659777424483,
+    0.0047694753577106515,
+    0.0041732909379968205,
+    0.0021860095389507153,
+    0.001589825119236884,
+    0.0011923688394276629,
+    0.0011923688394276629,
+    0.0001987281399046105
    ],
    "retained": [
     1,
@@ -5772,27 +4369,27 @@
     1
    ],
    "model": [
-    0.2978833688531438,
-    0.20925704450292243,
-    0.14699884334826951,
-    0.10326371567112187,
-    0.07254067264286287,
-    0.050958356023504736,
-    0.03579721491421476,
-    0.02514681978797374,
-    0.017665132523975266,
-    0.012409398473474066,
-    0.00871735155479076,
-    0.006123763234152837,
-    0.004301819871811069,
-    0.0030219414928227017,
-    0.0021228528060610935,
-    0.0014912611799085733,
-    0.0010475808310179701,
-    0.0007359043555224729,
-    0.0005169579324496597
+    0.2982579091133801,
+    0.20940747528268247,
+    0.14702540775741005,
+    0.10322683322098351,
+    0.07247576632750874,
+    0.05088538067921568,
+    0.03572672767843364,
+    0.02508380704971923,
+    0.017611391162682875,
+    0.012364993004062196,
+    0.008681486350406848,
+    0.006095288952249318,
+    0.004279514579858952,
+    0.003004655756716325,
+    0.002109574823943259,
+    0.0014811367085455418,
+    0.0010399090492085466,
+    0.000730122225981257,
+    0.0005126202770112831
    ],
-   "beta": 0.3531386559201434
+   "beta": 0.35367658264896135
   },
   "Waves+optics": {
    "rank": [
@@ -5814,22 +4411,22 @@
     16
    ],
    "frequency": [
-    0.3199777406789093,
-    0.2109070673344463,
-    0.09348914858096828,
-    0.08736783528102393,
-    0.06900389538119088,
-    0.06566499721758487,
-    0.041736227045075125,
-    0.035058430717863104,
-    0.022815804117974403,
-    0.016138007790762382,
-    0.012799109627156371,
-    0.011129660545353366,
-    0.01001669449081803,
-    0.001669449081803005,
-    0.0011129660545353367,
-    0.0011129660545353367
+    0.31936017650303367,
+    0.20959735245449532,
+    0.09321566464423607,
+    0.08769994484280198,
+    0.07115278543849972,
+    0.06508549365692223,
+    0.04247104247104247,
+    0.03474903474903475,
+    0.022614451185879757,
+    0.015995587424158852,
+    0.013237727523441808,
+    0.011031439602868174,
+    0.009928295642581356,
+    0.001654715940430226,
+    0.0011031439602868175,
+    0.0011031439602868175
    ],
    "retained": [
     1,
@@ -5850,26 +4447,26 @@
     1
    ],
    "model": [
-    0.29471110253884863,
-    0.20819052861718043,
-    0.14707045588887355,
-    0.10389386654151643,
-    0.07339295604755808,
-    0.0518464292138585,
-    0.03662547970524312,
-    0.02587305980332807,
-    0.01827730937516597,
-    0.012911501018235152,
-    0.009120973723320453,
-    0.006443260279653659,
-    0.004551663483605441,
-    0.0032153971077978627,
-    0.002271428588267553,
-    0.0016045880675474768
+    0.29494228375646686,
+    0.20828413075221625,
+    0.14708735068664128,
+    0.10387103738475664,
+    0.07335227915261788,
+    0.05180035736962024,
+    0.036580690533657485,
+    0.02583277390097723,
+    0.018242744947775245,
+    0.012882772268486033,
+    0.00909763425387981,
+    0.006424622534066872,
+    0.004536978906097179,
+    0.003203951280440548,
+    0.0022625857470135566,
+    0.0015978065252867952
    ],
-   "beta": 0.34754189967765936
+   "beta": 0.3478765281291955
   },
-  "Classical": {
+  "Mechanics": {
    "rank": [
     1,
     2,
@@ -5889,22 +4486,22 @@
     16
    ],
    "frequency": [
-    0.3890909090909091,
-    0.21727272727272728,
-    0.07454545454545454,
-    0.06909090909090909,
-    0.06636363636363636,
-    0.05545454545454546,
-    0.03,
-    0.026363636363636363,
-    0.023636363636363636,
-    0.014545454545454545,
-    0.013636363636363636,
-    0.01090909090909091,
-    0.006363636363636364,
-    0.0009090909090909091,
-    0.0009090909090909091,
-    0.0009090909090909091
+    0.3592233009708738,
+    0.18446601941747573,
+    0.09967637540453074,
+    0.07896440129449839,
+    0.06925566343042071,
+    0.05372168284789644,
+    0.04724919093851133,
+    0.036245954692556634,
+    0.021359223300970873,
+    0.018770226537216828,
+    0.010355987055016181,
+    0.009708737864077669,
+    0.007766990291262136,
+    0.001941747572815534,
+    0.0006472491909385113,
+    0.0006472491909385113
    ],
    "retained": [
     1,
@@ -5925,24 +4522,24 @@
     1
    ],
    "model": [
-    0.31204919990895824,
-    0.21492421046998605,
-    0.1480292731390553,
-    0.10195531558850197,
-    0.07022182948224241,
-    0.04836535797442265,
-    0.0333116905275956,
-    0.022943461441826515,
-    0.01580233289260733,
-    0.01088387318896638,
-    0.007496278960742479,
-    0.005163069918366721,
-    0.0035560697676201487,
-    0.002449246745080361,
-    0.0016869212389782136,
-    0.0011618687550495937
+    0.3091056863313463,
+    0.21382198832617844,
+    0.14791006672957455,
+    0.10231589375445321,
+    0.07077640045901876,
+    0.048959146796461066,
+    0.033867193577121014,
+    0.02342742624904352,
+    0.01620578036395507,
+    0.011210250516335495,
+    0.007754622968883071,
+    0.005364213520643612,
+    0.0037106622476063824,
+    0.0025668281590251105,
+    0.0017755878488305737,
+    0.0012282521515239238
    ],
-   "beta": 0.37287541085361625
+   "beta": 0.3685394067745574
   },
   "Thermo": {
    "rank": [
@@ -6087,5 +4684,5 @@
    "beta": 0.4056678136730658
   }
  },
- "runtime_s": 54.98322010040283
+ "runtime_s": 42.55387997627258
 }
