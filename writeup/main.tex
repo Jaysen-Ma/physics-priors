@@ -78,33 +78,33 @@ The Feynman classification covers six branches of physics, namely mechanics, ele
 
 \section{Variation in operator-frequency decay rates}\label{sec:decay}
 
-The exponential decay rate $\beta$ summarises how strongly operator use is concentrated among the most frequent types. We estimate $\beta$ for each collection by fitting the log frequencies and quantify uncertainty by resampling whole expressions. We use these estimates to revisit the lower decay rate reported for inflationary potentials and to compare decay rates across seven physics branches.
+Constantin et al.~\citep{constantin2026} observed that ranked operator frequencies decline more slowly in inflationary potentials than in collections drawn from several areas of physics. We revisit this observation using the formula catalogue described in Section~\ref{sec:data}. We first introduce a direct estimate of the exponential decay rate $\beta$ and use it to reproduce the comparison across the Feynman benchmark, the Wikipedia equations and the inflationary potentials. We then examine how the gap changes under different conventions for physical constants. To explore whether the focus on a single concept matters, we compare the inflationary potentials with collections of univariate probability distributions and proposed $f(R)$ models. Finally, we estimate $\beta$ separately for seven branches of physics to examine how much variation is visible when equations are grouped by subject.
 
 \subsection{Estimating the decay rate}\label{sec:methods}
 
 \subsubsection{Ranking operator frequencies}
 
-For each collection, we add up the occurrences of each operator type across all its expressions and rank the operator types by their total counts. Rank $r=1$ corresponds to the most frequent operator type, rank $r=2$ to the next most frequent, and so on.
-
-We write $\mathcal{D}_i$ for the set of expressions in collection $i$. Let $n_{i,r}$ be the operator count at rank $r$, and let $R_i$ be the number of operator types observed in $\mathcal{D}_i$. The observed frequency at rank $r$ is
+Let $\mathcal{D}_i$ denote the set of expressions in collection $i$. We count the occurrences of each operator type across all expressions in $\mathcal{D}_i$, following the counting conventions in Section~\ref{sec:expression-selection}. We then rank the observed operator types by their total counts, with rank $r=1$ assigned to the most frequent type. If $n_{i,r}$ is the count at rank $r$ and $R_i$ is the number of observed operator types, the frequency at that rank is
 \[
 f_{i,r}=\frac{n_{i,r}}{\sum_{s=1}^{R_i}n_{i,s}}
 \qquad r=1,\ldots,R_i
 \]
 
-We construct the ranking separately for each collection. Both the number of observed operator types and the operator occupying a given rank can therefore vary across collections. Two collections can show a similar decline in frequency with rank even if they use different operators most often.
+We construct this ranking separately for each collection. The operator at a given rank can therefore differ between collections, as can the number of observed ranks. Two collections can have similar ranked frequencies even when their most common operators differ.
 
 \subsubsection{Fitting the exponential law}
 
-For each collection $\mathcal{D}_i$, we model the frequency at rank $r$ as
+For each collection $\mathcal{D}_i$, we model the frequency at rank $r$ by a normalised exponential law with decay rate $\beta_i$
 \begin{equation}
-p_{i,r}(\beta_i)=\frac{e^{-\beta_i r}}{\sum_{s=1}^{R_i}e^{-\beta_i s}}
+p_{i,r}(\beta_i)
+=\frac{\exp(-\beta_i r)}
+{\sum_{s=1}^{R_i}\exp(-\beta_i s)}
 \label{eq:law}
 \end{equation}
 
-As $\beta_i$ approaches zero, the fitted frequencies approach a uniform distribution over the observed operator types. Each step down the ranking multiplies the fitted frequency by $e^{-\beta_i}$. A larger decay rate therefore means that operator usage is more concentrated among the most frequent types.
+The decay rate has a direct interpretation. Moving down one rank multiplies the fitted frequency by $e^{-\beta_i}$. As $\beta_i$ approaches zero, all observed operator types approach the same fitted frequency. A larger $\beta_i$ gives a steeper decline, with more occurrences concentrated among the first few operator types.
 
-We estimate the decay rate by least squares on the log frequencies.
+We estimate $\beta_i$ by minimising the sum of squared differences between the observed and fitted log frequencies
 \begin{equation}
 \hat{\beta}_i
 =
@@ -114,17 +114,17 @@ We estimate the decay rate by least squares on the log frequencies.
 \label{eq:logls}
 \end{equation}
 
-Each observed rank receives equal weight. For example, a fitted frequency equal to half the observed frequency contributes the same squared error at a common rank as it does at a rare rank. This gives a direct, one-parameter fit to the observed frequencies.
+Each observed rank contributes one term to the fit. Using log frequencies means that the same proportional discrepancy contributes the same squared error anywhere in the ranking. For example, underestimating an operator's frequency by a factor of two carries the same penalty at the first rank as at the last.
 
-Appendix~\ref{app:zipf-limit} shows how the exponential law arises as a limit of the Zipf--Mandelbrot distribution, a generalisation of Zipf's law used to describe word frequencies~\citep{mandelbrot1953}. As the rank shift $b$ and exponent $\alpha$ grow with $\alpha/b$ approaching $\beta_i>0$, the Zipf--Mandelbrot curve approaches the exponential curve over the observed ranks. The appendix also compares both fits for the collections in Figure~\ref{fig:main}.
+The exponential law also arises as a limit of the Zipf--Mandelbrot distribution, a generalisation of Zipf's law used to describe ranked word frequencies~\citep{mandelbrot1953}. Appendix~\ref{app:zipf-limit} derives this limit as the rank shift $b$ and exponent $\alpha$ grow with $\alpha/b$ approaching $\beta_i$. It also compares fits of both laws to the physics collections and the univariate distribution collection.
 
 \subsubsection{Estimating uncertainty}
 
-We estimate the uncertainty in $\hat{\beta}_i$ by resampling whole expressions~\citep{efron1979}. For a collection $\mathcal{D}_i$ containing $N_i$ expressions, we draw $N_i$ expressions with replacement. An expression may appear several times in a resample or be absent, and all its operator occurrences stay together whenever it is drawn. In each of \bootN{} resamples, we recount the operators, rebuild the ranking, and refit the decay rate. We take the 2.5th and 97.5th percentiles of the resulting estimates as the limits of the nominal 95\% bootstrap interval.
+We estimate uncertainty in $\hat{\beta}_i$ by bootstrapping whole expressions~\citep{efron1979}. For a collection $\mathcal{D}_i$ containing $N_i$ expressions, we draw $N_i$ expressions with replacement. Each selected expression contributes all its operator occurrences each time it is drawn. We then recount the operators, rank them again and refit $\beta_i$, allowing both the ordering and the number of observed operator types to change. We repeat this procedure 10,000 times and use the 2.5th and 97.5th percentiles of the fitted decay rates as the endpoints of the nominal 95\% bootstrap interval.
 
 \subsection{Revisiting the inflationary gap}\label{sec:ei}
 
-Constantin et al. identified four possible factors behind the lower decay rate of \textit{Encyclopaedia Inflationaris}. These were the conventions for physical constants and the amplitude prefactor, the collection's focus on a single physical quantity, its inclusion of hypothetical models, and the possibility that $\beta$ varies with energy scale~\citep{constantin2026}. We first check whether the gap persists under the direct fit described in Section~\ref{sec:methods}. We then examine the constant conventions and use a modified-gravity collection to consider the next two factors together. The energy-scale proposal motivates the branch comparison in Section~\ref{sec:results}.
+Constantin et al. identified four possible factors behind the lower decay rate of \textit{Encyclopaedia Inflationaris}. These were the conventions for physical constants and the amplitude prefactor, the collection's focus on a single physical quantity, its inclusion of hypothetical models, and the possibility that $\beta$ varies with energy scale~\citep{constantin2026}. We first check whether the gap persists under the direct fit described in Section~\ref{sec:methods}. We then examine the constant conventions. To explore the focus on a single concept, we consider univariate distributions as an example from established mathematics. We also compare the inflationary potentials with proposed $f(R)$ gravity models, which share both the narrow physical focus and the use of hypothetical models. The energy-scale proposal motivates the branch comparison in Section~\ref{sec:results}.
 
 \subsubsection{Recovery of the decay-rate gap}
 
@@ -174,9 +174,15 @@ Expanded Wikipedia & 76 & $c=\hbar=1$ & $0.3144\ [0.284,0.344]$ & $0.3145\ [0.28
 
 The Feynman--inflation gap changes from $0.075$ to $0.072$. Using the same resampled expressions for the two versions of each collection, we obtain a nominal 95\% bootstrap interval of $[-0.011,0.007]$ for the change in the gap. The tested conventions leave most of the gap intact.
 
+\subsubsection{Comparison with univariate distributions}\label{sec:univariate}
+
+The inflationary collection contains many expressions for a single physical quantity, the inflaton potential. To explore whether a similarly slow decline in operator frequencies occurs in another collection with a narrow focus, we consider an established mathematical concept, the probability distribution of a single random variable. The \nLeemis{} formulas drawn from Leemis and McQueston~\citep{leemis2008} give the probability density or mass function for different univariate distributions.
+
+For these formulas we obtain $\hat{\beta}=\betaLeemis$, with a nominal 95\% bootstrap interval of $[\loLeemis,\hiLeemis]$ (Figure~\ref{fig:main}). The estimate is close to the $\hat{\beta}=\betaEI$ obtained for the inflationary potentials. A similarly slow decline thus occurs in a collection centred on an established concept. Moving from physics to probability also changes the subject, so this comparison alone cannot establish how much the narrow focus contributes to the inflationary gap.
+
 \subsubsection{Comparison with modified gravity}\label{sec:fr}
 
-\textit{Encyclopaedia Inflationaris} collects proposed potentials for single-field slow-roll inflation. We have yet to find a sufficiently large collection centred on a single established physical concept. The 37 proposed functions in the $f(R)$ collection provide a comparison centred on a single physical quantity within a hypothetical framework. The two collections thus share a narrow physical focus and the inclusion of proposed models, allowing us to examine these factors together.
+Within physics, we have yet to find a sufficiently large collection centred on a single established physical concept. The $f(R)$ collection offers a comparison within a hypothetical framework. Its \nfR{} expressions are proposed forms for the curvature function that determines the gravitational action, each written as a function of the Ricci scalar $R$~\citep{sotiriou2010}. Like the proposed potentials for single-field slow-roll inflation, these models offer different forms for a single physical quantity. The two collections therefore share both a narrow physical focus and the inclusion of hypothetical models.
 
 The full $f(R)$ collection gives $\hat{\beta}=0.270$, with a nominal 95\% bootstrap interval of $[0.265,0.348]$. The point estimate is close to that of the inflationary potentials, and the interval spans both the inflationary and Feynman point estimates (Figure~\ref{fig:main}).
 
@@ -184,22 +190,20 @@ Sixteen of the 37 functions are variants of one template. Retaining each variant
 
 \subsubsection{Energy scale and variation across branches}
 
-The fourth factor concerns whether the decay rate varies with energy scale. Characteristic energy scales are one aspect of how the phenomena studied in different branches of physics vary. This motivates a broader question that we can examine with the expanded Feynman collection. In Section~\ref{sec:results}, we ask whether fitted decay rates vary across physics branches.
+The fourth factor concerns whether the decay rate varies with energy scale. Characteristic energy scales are one aspect of how the phenomena studied in different branches of physics vary. In Section~\ref{sec:results}, we use the branch-labelled collections to examine the broader question of whether fitted decay rates vary across physics branches.
 
 \subsection{Variation across physics branches}\label{sec:results}
 
 We compare fitted operator-frequency decay rates across seven physics branches. For mechanics, electromagnetism, waves and optics, thermodynamics and kinetic theory, and quantum mechanics, we use all expressions in the expanded Feynman collection that carry the relevant label. This includes expressions with multiple labels. For fluid and continuum mechanics, we use a single collection of 90 expressions comprising 47 Feynman formulas, 18 Wikipedia formulas, and 25 formulas curated from additional sources. The accompanying data record the sources and assumptions for the additions, which cover topics including compressible flow, capillarity, and continuum mechanics. The astrophysics and cosmology fit uses 137 expressions from the collection curated for that branch.
 
-The fitted rates range from $0.292$ for astrophysics and cosmology to $0.399$ for thermodynamics and kinetic theory. The estimate for fluid and continuum mechanics is $0.360$, between electromagnetism ($0.354$) and mechanics ($0.369$). The estimates for quantum mechanics and for waves and optics are $0.328$ and $0.348$, respectively.
+Figure~\ref{fig:main} gives the fitted decay rates for all seven branches. We obtain $0.292$ for astrophysics and cosmology, $0.328$ for quantum mechanics, $0.348$ for waves and optics, and $0.354$ for electromagnetism. The estimates are $0.360$ for fluid and continuum mechanics, $0.369$ for mechanics, and $0.399$ for thermodynamics and kinetic theory.
 
-The nominal 95\% bootstrap interval for fluid and continuum mechanics, $[0.327,0.394]$, overlaps those for the other five branches drawn from Feynman. The interval for astrophysics and cosmology, $[0.268,0.317]$, overlaps those for quantum mechanics, waves and optics, and mechanics. It is separated from the intervals for electromagnetism, thermodynamics and kinetic theory, and fluid and continuum mechanics.
+Astrophysics and cosmology has the lowest point estimate. Its nominal 95\% bootstrap interval, $[0.268,0.317]$, overlaps those for quantum mechanics, waves and optics, and mechanics. It is separated from the intervals for electromagnetism, thermodynamics and kinetic theory, and fluid and continuum mechanics.
 
 \begin{figure}[!tb]\centering
 \includegraphics[width=0.94\linewidth]{beta_by_branch.pdf}
-\caption{Fitted decay rates and nominal individual 95\% bootstrap intervals for seven physics branches and the comparison collections. The fluid estimate uses the merged collection. The reduced $f(R)$ fit retains the square-root variant from the 16-member family. Parentheses give the number of expressions in each fit.}\label{fig:main}
+\caption{Fitted decay rates and nominal individual 95\% bootstrap intervals for seven physics branches, single-concept collections, and mixed-branch collections. The fluid estimate uses the merged collection. The reduced $f(R)$ fit retains the square-root variant from the 16-member family. Parentheses give the number of expressions in each fit.}\label{fig:main}
 \end{figure}
-
-For the univariate distribution collection, the same fit gives $\hat{\beta}=\betaLeemis$ with a nominal 95\% bootstrap interval of $[\loLeemis,\hiLeemis]$.
 
 We treat the branch comparisons as descriptive. The bootstrap intervals summarise uncertainty in the individual fits. How often differences at least this large would arise under a shared decay rate remains an open question for formal hypothesis testing. The observed variation motivates the next section, where we test whether adapting a pooled prior to a known physics branch gives higher prior probabilities to held-out equation forms from that branch.
 
@@ -453,7 +457,7 @@ The scaling of both parameters matters: if $b$ increases while $\alpha$ is held 
 
 \subsection{Comparison of fitted rank laws}\label{app:rank-law-fits}
 
-We fit both laws to the operator counts underlying Figure~\ref{fig:main} and to those of the univariate distributions. For each collection, we normalise the observed counts and minimise the sum of squared differences between observed and fitted log frequencies over the same ranks, as in Eq.~\eqref{eq:logls}. We fit the Zipf--Mandelbrot law in terms of $s=\alpha/(1+b)$ and $\kappa=1/(1+b)$. With $x=r-1$, the unnormalised log weight at rank $r$ is $-s\log(1+\kappa x)/\kappa$. We impose the numerical bound $0\leq b\leq10^6$ to report finite parameters for curves near the exponential limit.
+We fit both laws to the operator counts underlying Figure~\ref{fig:main}. For each collection, we normalise the observed counts and minimise the sum of squared differences between observed and fitted log frequencies over the same ranks, as in Eq.~\eqref{eq:logls}. We fit the Zipf--Mandelbrot law in terms of $s=\alpha/(1+b)$ and $\kappa=1/(1+b)$. With $x=r-1$, the unnormalised log weight at rank $r$ is $-s\log(1+\kappa x)/\kappa$. We impose the numerical bound $0\leq b\leq10^6$ to report finite parameters for curves near the exponential limit.
 
 The Zipf--Mandelbrot fit reaches the shift bound for all seven physics branches, expanded Feynman, and Wikipedia (Table~\ref{tab:rank-law-fits}). In these collections, the fitted curves are visually indistinguishable from the exponential curves. The AI Feynman benchmark and the inflationary potentials give smaller shifts with little change in the in-sample root-mean-square log error. The largest difference occurs in the full $f(R)$ collection, where the error decreases from $0.559$ to $0.283$. The reduction remains visible when we retain one representative of the 16-member family. Figure~\ref{fig:rank-laws} shows the observed counts and both fitted curves, obtained by multiplying the fitted probabilities by the total operator count of each collection.
 
@@ -462,7 +466,7 @@ Both laws also describe the decline in operator frequency across the \nLeemis{} 
 \begin{figure}[p]
 \centering
 \includegraphics[width=\linewidth,height=0.92\textheight,keepaspectratio]{rank_laws_comparison.pdf}
-\caption{Observed operator counts and both fitted rank laws for the 13 physics series in Figure~\ref{fig:main} and the univariate distributions. The first two rows show the seven physics branches, the third shows the single-branch collections, and the fourth shows the three mixed-branch collections followed by the mathematical comparison.}
+\caption{Observed operator counts and both fitted rank laws for the 14 series in Figure~\ref{fig:main}. The first two rows show the seven physics branches, the third shows the single-concept physics collections, and the fourth shows the three mixed-branch collections followed by the mathematical comparison.}
 \label{fig:rank-laws}
 \end{figure}
 
