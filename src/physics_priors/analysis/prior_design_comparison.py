@@ -121,9 +121,13 @@ def reproduce(root, output):
     return summary
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path(".scratch/prior-design-comparison"))
     args = parser.parse_args()
     require_checkout()
     print(json.dumps(reproduce(ROOT, args.output), indent=2))
+
+
+if __name__ == "__main__":
+    main()

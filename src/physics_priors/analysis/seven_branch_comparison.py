@@ -13,7 +13,6 @@ import warnings
 
 import numpy as np
 
-from physics_priors.analysis.multilabel_comparison import KATZ_WARNINGS
 from physics_priors.paths import ROOT, code_hashes, require_checkout
 from physics_priors.priors import model
 from physics_priors.priors.history_katz import fit_and_score, history_events, numeric_prefix
@@ -21,6 +20,11 @@ from physics_priors.priors.history_katz import fit_and_score, history_events, nu
 
 FOLDS = ROOT / 'data/priors/seven_branch_folds.json'
 RESULTS = ROOT / 'results/prior_scoring'
+KATZ_WARNINGS = {
+    'divide by zero encountered in scalar divide',
+    'invalid value encountered in scalar multiply',
+    'invalid value encountered in scalar divide',
+}
 FIELDS = ('id', 'group', 'fold', 'branch', 'source', 'training', 'pooled', 'adapted')
 TOLERANCE = 1e-12
 MODEL_FILES = ('priors/encoding.py', 'priors/model.py',

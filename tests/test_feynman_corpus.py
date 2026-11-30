@@ -28,6 +28,15 @@ class FeynmanCorpusTests(unittest.TestCase):
         self.assertEqual(sum(bool(row["branches"]) for row in by_formula), 967)
         self.assertEqual(sum(len(row["branches"]) > 1 for row in by_formula), 179)
 
+    def test_prior_roster_uses_all_catalogue_memberships(self):
+        labels = json.loads(feynman.LABELS.read_text())
+        by_id = {row["id"]: row["branches"] for row in
+                 [*labels["records"], *labels["benchmark_variants"]]}
+        roster = json.loads((ROOT / "data/priors/seven_branch_folds.json").read_text())
+        for row in roster["rows"]:
+            if row["source"] == "Feynman":
+                self.assertCountEqual(row["tags"], by_id[row["id"]], row["id"])
+
     def test_corpus_keeps_chapter_provenance_without_chapter_labels(self):
         for corpus in ("feynman", "feynman_lectures_v1", "feynman_lectures_v2", "feynman_lectures_v3"):
             records = json.loads((CATALOG_DIR / f"{corpus}.json").read_text())["records"]
