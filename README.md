@@ -23,7 +23,7 @@ Variation in operator use motivates asking whether adapting a symbolic regressio
 
 We compare a pooled Katz prior with a branch-dependent prior trained on the same equations. At the common primary setting, the branch-dependent prior assigns **1.59 times** as much probability to held-out equation forms in random six-fold cross-validation, on a geometric-average basis, with gains in **7 of 7** branches. On a retrospective holdout of 182 equations, with training formulas screened for physical dependencies on the targets, the ratio is **1.45**, with gains in **6 of 7** branches. [Full comparison across context lengths, training weights and mixture shares](results/prior_scoring/design_comparison/comparison_grid.csv)
 
-![Fitted exponential decay rates for seven physics branches and six comparison series, with individual bootstrap intervals](writeup/figures/beta_by_branch.png)
+![Fitted exponential decay rates for seven physics branches and the single-concept and mixed-branch collections, with individual bootstrap intervals](writeup/figures/beta_by_branch.png)
 
 *The bars show nominal 95% bootstrap intervals for individual fits. The seven branches include astrophysics and cosmology and the combined fluid and continuum mechanics collection.*
 

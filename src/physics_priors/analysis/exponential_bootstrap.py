@@ -337,13 +337,16 @@ def plot_branches() -> None:
     """Redraw the manuscript comparison using the saved branch and collection estimates."""
     refs = json.loads((OUT / "branch_plot_reference.json").read_text())
     fluid = json.loads((OUT / "fluid_branch.json").read_text())
+    corpora = json.loads((OUT / "summary.json").read_text())["corpora"]["none"]
     if fluid["roster_sha256"] != sha256(FLUID_ROSTER):
         raise ValueError("Fluid roster changed. Refit with --fluid-branch-only before redrawing the branch figure.")
     groups = (
         ("Seven physics branches", "#2a546f", "o", [
             *refs["branches"], {"label": "Fluid and continuum mechanics", **fluid},
         ]),
-        ("Single-branch collections", "#a15034", "s", refs["single_branch_collections"]),
+        ("Single-concept collections", "#a15034", "s", [
+            *refs["single_branch_collections"], {"label": "Univariate distributions", **corpora["leemis"]},
+        ]),
         ("Mixed-branch collections", "#555e68", "D", refs["mixed_branch_collections"]),
     )
     fig, ax = plt.subplots(figsize=(7.8, 5.7))
