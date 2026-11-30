@@ -133,4 +133,4 @@ From the repository root, run
 latexmk -cd -pdf -interaction=nonstopmode -halt-on-error writeup/main.tex
 ```
 
-This rebuilds [the manuscript PDF](../writeup/main.pdf) with pdfLaTeX and BibTeX. The ICLR 2027 layout and bibliography files are included in `writeup/`. A minimal TeX Live installation also needs the template dependencies `eso-pic`, `fancyhdr`, `natbib` and the Times, Helvetica and Courier fonts. [Official ICLR template](https://iclr.cc/Conferences/2027/AuthorGuidelines)
+This rebuilds [the manuscript PDF](../writeup/main.pdf) with pdfLaTeX and BibTeX. The ICLR 2027 layout and bibliography files are included in [writeup/template](../writeup/template/). A minimal TeX Live installation also needs the template dependencies `eso-pic`, `fancyhdr`, `natbib` and the Times, Helvetica and Courier fonts. [Official ICLR template](https://iclr.cc/Conferences/2027/AuthorGuidelines)
