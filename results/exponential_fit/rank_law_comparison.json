@@ -501,5 +501,48 @@
         }
       }
     ]
+  },
+  "mathematical_comparison": {
+    "label": "Univariate distributions",
+    "n_equations": 61,
+    "counts": [
+      364,
+      131,
+      117,
+      102,
+      70,
+      68,
+      46,
+      36,
+      27,
+      17,
+      17,
+      12,
+      10,
+      7,
+      6,
+      5,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "catalogue_sha256": "83b1204002d9df74c03851e10a3434547f22acdac93f44b2ee470fe814677f93",
+    "exponential": {
+      "beta": 0.2692400792785818,
+      "log_rmse": 0.2748881841850588
+    },
+    "zipf_mandelbrot": {
+      "alpha": 15.35218501945844,
+      "offset": 46.277751934449675,
+      "offset_bound_reached": false,
+      "curvature": 0.02115159793102037,
+      "first_rank_slope": 0.32472324489421905,
+      "log_rmse": 0.2498263658615499
+    }
   }
 }

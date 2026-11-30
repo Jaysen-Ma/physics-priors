@@ -70,7 +70,7 @@ The saved decay-rate figures and data under `results/exponential_fit/` use the C
 
 The manuscript's main branch figure includes a merged fluid sample of 90 expressions. The [fluid roster](../data/fluid_branch.csv) gives the catalogue IDs for the Feynman and Wikipedia expressions, plus the transcriptions, sources, and variable and constant classifications for the 25 additions. Refit this branch alone with `physics-priors-fit --fluid-branch-only`. The command updates the [fluid decay-rate estimate](../results/exponential_fit/fluid_branch.json) and redraws the figure using the [saved comparison estimates](../results/exponential_fit/branch_plot_reference.json).
 
-To fit both rank laws for Appendix B, run the comparison on the [operator counts behind the main decay-rate figure](../results/exponential_fit/figure2_rank_counts.json).
+To fit both rank laws for Appendix B, run the comparison on the [operator counts behind the main decay-rate figure](../results/exponential_fit/figure2_rank_counts.json) and the [catalogued univariate distributions](../data/catalog/leemis.json).
 
 ```bash
 .venv/bin/python -m physics_priors.analysis.rank_law_comparison

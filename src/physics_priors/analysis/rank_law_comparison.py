@@ -1,4 +1,4 @@
-"""Fit and plot both rank laws on the count series underlying the main decay-rate figure."""
+"""Fit and plot both rank laws for the physics collections and the univariate distributions."""
 
 from functools import cache
 from hashlib import sha256
@@ -12,6 +12,8 @@ from matplotlib.ticker import LogLocator, MaxNLocator, NullLocator
 from scipy.optimize import minimize_scalar
 from scipy.special import logsumexp
 
+from physics_priors.catalog import CATALOG_DIR, record_as_entry, scatter_records
+from physics_priors.metalaw import rank_counts
 from physics_priors.exponential_fit import BOUNDS, fit_exponential
 from physics_priors.paths import ROOT, require_checkout
 
@@ -116,10 +118,19 @@ def figure2_fits():
             'zipf_mandelbrot_max_offset': MAX_OFFSET, 'collections': groups}
 
 
-def plot_fits(groups, output):
+def univariate_distribution_fit():
+    records = scatter_records('leemis')
+    counts = sorted(rank_counts([record_as_entry(record) for record in records]).values(),
+                    reverse=True)
+    return {'label': 'Univariate distributions', 'n_equations': len(records), 'counts': counts,
+            'catalogue_sha256': sha256((CATALOG_DIR / 'leemis.json').read_bytes()).hexdigest(),
+            **fit_models(counts)}
+
+
+def plot_fits(groups, mathematical, output):
     branches = groups['branches']
     rows = [branches[:4], branches[4:],
-            groups['single_branch_collections'], groups['mixed_branch_collections']]
+            groups['single_branch_collections'], [*groups['mixed_branch_collections'], mathematical]]
     fig = plt.figure(figsize=(7.6, 9.4))
     # Each panel spans two grid columns, so rows with three panels can be centred.
     layout = fig.add_gridspec(len(rows), 8, left=0.105, right=0.985, bottom=0.075, top=0.925,
@@ -169,10 +180,12 @@ def main():
     require_checkout()
     result = figure2_fits()
     groups = result['collections']
-    plot_fits(groups, FIGURES / 'rank_laws_comparison.pdf')
+    mathematical = univariate_distribution_fit()
+    result['mathematical_comparison'] = mathematical
+    plot_fits(groups, mathematical, FIGURES / 'rank_laws_comparison.pdf')
     (RESULTS / 'rank_law_comparison.json').write_text(
         json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    print(f"Fit both rank laws to all {sum(map(len, groups.values()))} reference count series.")
+    print(f"Fit both rank laws to {sum(map(len, groups.values()))} physics series and the univariate distributions.")
 
 
 if __name__ == '__main__':
