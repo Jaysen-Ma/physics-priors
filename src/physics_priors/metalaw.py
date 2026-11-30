@@ -4,8 +4,7 @@ Ferreira 2024 (arXiv:2408.11065).
 The counting convention is not stated exhaustively in the paper, so it was
 reverse-engineered from the authors' own released corpus
 (github.com/andrei-const/physics-formulae-patterns) and validated against the
-per-formula complexity column they publish. `load_corpus` takes their
-nullary columns as given; only operators are recounted.
+per-formula complexity column they publish.
 
 Convention, as recovered:
   * An expression is a tree. Complexity is the total node count.
@@ -21,12 +20,10 @@ Convention, as recovered:
 from __future__ import annotations
 
 import ast
-import csv
 import math
 import re
 from collections import Counter
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Iterable
 
 import numpy as np
@@ -42,8 +39,6 @@ COLLAPSED_POWERS = (2, 3, 4)
 NULLARY_VARIABLE = "variable"
 NULLARY_NUMBER = "number"
 NULLARY_CONSTANT = "constant"
-NULLARY_PARAMETER = "parameter"
-NULLARY = (NULLARY_VARIABLE, NULLARY_NUMBER, NULLARY_CONSTANT, NULLARY_PARAMETER)
 
 
 def _split_equation(expr: str) -> list[str]:
@@ -77,8 +72,6 @@ def count_operators(expr: str, variables: set[str] | None = None) -> Counter:
 
     Symbolic names land in `variable` if listed in `variables`, else `constant`.
     Pass `variables=None` to keep every symbolic name under its own key.
-    Encyclopaedia Inflationaris supplies its own nullary classification, so
-    `load_corpus` does not guess it from the formula text.
     """
     counts: Counter = Counter()
 
@@ -634,53 +627,12 @@ def set_hbar_to_one(expr: str) -> str:
     return ast.unparse(_drop_ones(walk(tree))).replace(" ", "")
 
 
-# ili_zipf.py: beta ~ Uniform(beta_min, beta_max) for the exponential model.
-BETA_PRIOR_LO = 0.1
-BETA_PRIOR_HI = 1.0
-
-
 def _positive_rank_counts(counts):
     obs = np.sort(np.asarray(list(counts), dtype=float))[::-1]
     obs = obs[obs > 0]
     if obs.size < 2 or not np.isfinite(obs.sum()) or obs.sum() <= 0:
         raise ValueError("beta needs at least two positive ranks")
     return obs
-
-
-def beta_posterior(counts, n_grid: int = 2001):
-    """Posterior of β for the normalised exponential under a uniform prior.
-
-    The prior is Uniform(0.1, 1), the range in the authors' `ili_zipf.py`.
-    The likelihood is multinomial: rank r has probability proportional to
-    e^{-β r}, over the ranks with a positive count. Returns
-    (mean, std, 16th percentile, 84th percentile).
-    """
-    obs = _positive_rank_counts(counts)
-    freq = obs / obs.sum()
-    rank = np.arange(1, obs.size + 1)
-    beta = np.linspace(BETA_PRIOR_LO, BETA_PRIOR_HI, n_grid)
-    logp = -beta[:, None] * rank[None, :]
-    logp -= np.logaddexp.reduce(logp, axis=1, keepdims=True)
-    loglik = obs.sum() * (freq[None, :] * logp).sum(axis=1)
-    loglik -= loglik.max()
-    weight = np.exp(loglik)
-    weight /= weight.sum()
-    mean = float((weight * beta).sum())
-    var = float((weight * (beta - mean) ** 2).sum())
-    cdf = np.cumsum(weight)
-    lo = float(beta[min(np.searchsorted(cdf, 0.16), beta.size - 1)])
-    hi = float(beta[min(np.searchsorted(cdf, 0.84), beta.size - 1)])
-    return mean, float(np.sqrt(var)), lo, hi
-
-
-def fit_beta(counts) -> tuple[float, float]:
-    """β as the posterior mean under Uniform(0.1, 1).
-
-    Returns (mean, posterior standard deviation). The 16% and 84% points
-    of the same posterior are `beta_posterior`.
-    """
-    mean, std, _, _ = beta_posterior(counts)
-    return mean, std
 
 
 def _log_residuals(beta: float, obs: np.ndarray) -> np.ndarray:
@@ -759,58 +711,6 @@ class EIEntry:
                 + self.n_variables + self.n_numbers + self.n_constants)
 
 
-# column index of (name, formula, n_variables, n_numbers, n_constants, complexity)
-CORPUS_COLUMNS = {
-    "inflation": (0, 2, 3, 4, 5, 6),
-    "feynman": (0, 3, 4, 5, 6, 7),
-    "wiki": (0, 2, 3, 4, 5, 6),
-}
-
-
-def load_corpus(csv_path: str | Path, corpus: str) -> list[EIEntry]:
-    """Load any of the three released corpora. Only `inflation` needs repairs.
-
-    Nullary counts are the CSV columns, not a guess from the formula
-    (`p` in LFI is a variable; `A` in RCHI is a constant).
-    """
-    ci_name, ci_formula, ci_var, ci_num, ci_const, ci_k = CORPUS_COLUMNS[corpus]
-    rows = [r for r in csv.reader(open(csv_path), delimiter=";")
-            if any(c.strip() for c in r)][1:]
-    entries = []
-    for row in rows:
-        name = row[ci_name].strip() or "(unnamed)"
-        formula = row[ci_formula]
-        if not formula.strip():
-            continue  # trailing column-totals row (Wikipedia corpus has one)
-        if corpus == "inflation":
-            formula = EI_BRACKET_REPAIRS.get(name, formula)
-        counts = count_operators(formula)
-        operators = Counter({k: v for k, v in counts.items()
-                             if not k.startswith("name:") and k != NULLARY_NUMBER})
-        entries.append(EIEntry(
-            name=name, formula=formula,
-            n_variables=int(row[ci_var]), n_numbers=int(row[ci_num]),
-            n_constants=int(row[ci_const]), complexity_declared=int(row[ci_k]),
-            operator_counts=operators,
-            repaired=corpus == "inflation" and name in EI_BRACKET_REPAIRS))
-    return entries
-
-
-def _nullary_rank(name: str) -> bool:
-    return name in NULLARY or name.startswith("parameter_")
-
-
-def arity_shares(entries: list[EIEntry]) -> dict[str, float]:
-    """Fraction of operator instances that are nullary, unary and binary."""
-    total = rank_counts(entries)
-    nullary = sum(v for k, v in total.items() if _nullary_rank(k))
-    binary = sum(v for k, v in total.items() if k in BINARY.values())
-    unary = sum(total.values()) - nullary - binary
-    n = sum(total.values())
-    return {"nullary": nullary / n, "unary": unary / n, "binary": binary / n,
-            "n_instances": n}
-
-
 def rank_counts(entries: list[EIEntry]) -> Counter:
     """Aggregate to the ranked operator-instance counts the paper fits beta to."""
     total = Counter()
@@ -822,42 +722,8 @@ def rank_counts(entries: list[EIEntry]) -> Counter:
     return total
 
 
-# --- Estimators -------------------------------------------------------------
-# The default fit is log least squares (fit_beta_logls): one residual per rank,
-# log f_r − log p_r(β), with p the normalised exponential. Shared-versus-separate
-# tests use the same residuals (logls_compare). The multinomial MLE remains
-# available as fit_beta_mle but is not the reported estimator.
-MLE_BOUNDS = (0.0, 5.0)
 BOOTSTRAP_REPS = 2000
 BOOTSTRAP_SEED = RANDOM_SEED
-
-
-def _mle_from_sorted(obs: np.ndarray) -> float:
-    from scipy.optimize import minimize_scalar
-    rank = np.arange(1, obs.size + 1, dtype=float)
-    n = obs.sum()
-    rbar = float((obs * rank).sum() / n)
-
-    def nll(beta):
-        lp = -beta * rank
-        return beta * rbar + np.logaddexp.reduce(lp)  # per-instance −loglik
-    res = minimize_scalar(nll, bounds=MLE_BOUNDS, method="bounded",
-                          options={"xatol": 1e-10})
-    return float(res.x)
-
-
-def fit_beta_mle(counts) -> float:
-    """Multinomial MLE of β on the ranked positive counts (any order in)."""
-    return _mle_from_sorted(_positive_rank_counts(counts))
-
-
-def fisher_sigma(beta: float, n_ranks: int, n_instances: float) -> float:
-    """1/sqrt(Fisher information): N Var_p(r) for the truncated exponential."""
-    rank = np.arange(1, n_ranks + 1, dtype=float)
-    lp = -beta * rank
-    p = np.exp(lp - np.logaddexp.reduce(lp))
-    var = float((p * rank ** 2).sum() - (p * rank).sum() ** 2)
-    return float(1.0 / np.sqrt(n_instances * var)) if var > 0 else float("nan")
 
 
 def _count_matrix(entries: list) -> np.ndarray:
@@ -898,11 +764,3 @@ def beta_with_errors(entries: list, reps: int = BOOTSTRAP_REPS,
                    boot_p16=float(np.percentile(bs, 16)),
                    boot_p84=float(np.percentile(bs, 84)), reps=int(bs.size), seed=seed)
     return out
-
-
-def counts_with_fisher(rank_ordered_counts) -> dict:
-    """For aggregate-only data (e.g. published rank counts): MLE and Fisher error only."""
-    obs = _positive_rank_counts(rank_ordered_counts)
-    beta = _mle_from_sorted(obs)
-    return {"beta": beta, "fisher_sigma": fisher_sigma(beta, obs.size, obs.sum()),
-            "n_instances": int(obs.sum()), "n_ranks": int(obs.size)}

@@ -951,8 +951,7 @@ _VFMI_CSV = (
     "3*b/(1-a)*((1+((2-a)/2*sqrt(3)*b)*x/c)**(2*(1-a)/(2-a))-1))"
 )
 # Martin table / ASPIC, CSV `c` spelling. Applied before rename_ei_c.
-# Status stays original; original_formula is the CSV string. Not used by
-# metalaw.load_corpus (Result 1 still reads the released CSV).
+# The original_formula field preserves the released CSV string.
 _EI_FORMULA_PATCHES = {
     # Table + ASPIC rchisr: AI x / (16 π² √6), not A/π²·16·√6.
     "RCHI": (

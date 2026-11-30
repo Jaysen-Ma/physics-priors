@@ -4,7 +4,6 @@
 Primary fit: unweighted least squares of log frequency against a normalised
 exponential, retaining every positive-count operator rank.
 Uncertainty: 10,000 equation-level bootstrap replicates using the project seed.
-Branch differences: pairwise contrasts between the Feynman subjects with centred simultaneous nominal 95% intervals.
 
 Run from the repository root:
 
@@ -52,9 +51,7 @@ from physics_priors.exponential_fit import (  # noqa: E402
     QUANTILE_METHOD,
     bootstrap_type_matrix,
     fit_from_type_counts,
-    simultaneous_intervals,
     summarise_bootstrap,
-    stratified_cluster_weights,
 )
 
 OUT = ROOT / "results" / "exponential_fit"
@@ -62,7 +59,6 @@ FIG = ROOT / "writeup" / "figures"
 GEN = ROOT / "writeup" / "generated"
 FLUID_ROSTER = ROOT / "data" / "fluid_branch.csv"
 ORDER = FY.ORDER
-THRESHOLDS = [("none", None)]
 CORPORA = (
     ("feynman", "Feynman benchmark"),
     ("feynman_all", "Feynman benchmark + Lectures"),
@@ -88,51 +84,11 @@ def matrix_from_entries(entries) -> np.ndarray:
     return np.array([[counts.get(key, 0) for key in keys] for counts in per], dtype=float)
 
 
-def chapter_key(record, meta) -> tuple[str, int] | None:
-    if meta.get("volume") and meta.get("chapter"):
-        return (str(meta["volume"]), int(meta["chapter"]))
-    return FY.chapter_from_url(record.source_url)
-
-
-def clusters_for(rows, indices: np.ndarray) -> tuple[list[np.ndarray], dict]:
-    """Cluster equations by source chapter.
-
-    Equations with no volume/chapter on the catalog record and no chapter in
-    the source URL are placed together in one cluster. They are not treated
-    as separate independent chapters.
-    """
-    grouped: dict[tuple[str, int], list[int]] = {}
-    missing: list[int] = []
-    for local, global_index in enumerate(indices):
-        record, _branch, meta = rows[int(global_index)]
-        key = chapter_key(record, meta)
-        if key is None:
-            missing.append(local)
-        else:
-            grouped.setdefault(key, []).append(local)
-    clusters = [np.asarray(members, dtype=int) for members in grouped.values()]
-    if missing:
-        clusters.append(np.asarray(missing, dtype=int))
-    info = {
-        "n_chapters": len(grouped),
-        "n_missing_chapter": len(missing),
-        "missing_policy": (
-            "Equations without a chapter identifier share one cluster. "
-            "They are not treated as independent chapters."
-            if missing else
-            "Every equation in this branch has a chapter identifier."
-        ),
-        "chapter_sizes": sorted((len(members) for members in grouped.values()), reverse=True),
-    }
-    return clusters, info
-
-
-def fit_group(matrix, threshold, n_boot, rng, clusters=None):
-    fit, betas, statuses = bootstrap_type_matrix(
-        matrix, n_boot=n_boot, threshold=threshold, clusters=clusters, rng=rng)
+def fit_group(matrix, n_boot, rng):
+    fit, betas, statuses = bootstrap_type_matrix(matrix, n_boot=n_boot, rng=rng)
     summary = summarise_bootstrap(fit, betas, statuses)
     summary["n_equations"] = int(matrix.shape[0])
-    return summary, betas, np.asarray(statuses, dtype=str)
+    return summary
 
 
 def fit_fluid_branch() -> dict:
@@ -166,48 +122,12 @@ def fit_fluid_branch() -> dict:
             n_numbers=counts.pop(M.NULLARY_NUMBER, 0), n_constants=counts.pop(M.NULLARY_CONSTANT, 0),
             complexity_declared=instances, operator_counts=counts, repaired=False,
         ))
-    summary, _, _ = fit_group(
-        matrix_from_entries(entries), PRIMARY_THRESHOLD, 10000, np.random.default_rng(RANDOM_SEED),
+    summary = fit_group(
+        matrix_from_entries(entries), 10000, np.random.default_rng(RANDOM_SEED),
     )
     return {**summary, "seed": RANDOM_SEED,
             "source_counts": dict(Counter(row["source"] for row in roster)),
             "roster_sha256": sha256(FLUID_ROSTER)}
-
-
-def difference_block(order, summaries: dict[str, dict], draws: dict[str, np.ndarray]) -> dict:
-    names = []
-    hats = []
-    columns = []
-    for i, left in enumerate(order):
-        for right in order[i + 1:]:
-            names.append({"a": left, "b": right, "label": f"{left} - {right}"})
-            beta_a = summaries[left]["beta"]
-            beta_b = summaries[right]["beta"]
-            if beta_a is None or beta_b is None:
-                hats.append(np.nan)
-                columns.append(np.full(next(iter(draws.values())).shape, np.nan))
-            else:
-                hats.append(beta_a - beta_b)
-                columns.append(draws[left] - draws[right])
-    result = simultaneous_intervals(np.asarray(hats, dtype=float), np.column_stack(columns))
-    rows = []
-    for meta, interval, individual in zip(
-            names, result["intervals"], result["individual_percentile_ci95"]):
-        rows.append({**meta, **interval, "individual_percentile_ci95": individual})
-    n_exclude = sum(1 for row in rows if row["excludes_zero"])
-    validity = result["interval_validity"]
-    return {
-        "critical_value": result["critical_value"],
-        "quantile_method": result["quantile_method"],
-        "centring": result["centring"],
-        "level": result["level"],
-        "interval_validity": validity,
-        "n_incomplete": result["n_incomplete"],
-        "n_complete": result["n_complete"],
-        "n_excluding_zero": n_exclude,
-        "any_excludes_zero": None if validity == "unresolved" else bool(n_exclude),
-        "pairs": rows,
-    }
 
 
 def json_ready(value):
@@ -317,7 +237,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--boot", type=int, default=10000)
     parser.add_argument("--branch-plot-only", action="store_true",
-                        help="Redraw the branch and comparison figure from saved summary.json without refitting")
+                        help="Redraw the branch and collection figure from saved results without refitting")
     parser.add_argument("--fluid-branch-only", action="store_true",
                         help="Refit only the merged fluid branch and redraw the manuscript comparison figure")
     args = parser.parse_args()
@@ -352,134 +272,46 @@ def main() -> int:
         spawn_index += 1
         return np.random.default_rng(child), spawn_index
 
-    draws = {}
-    statuses = {}
-
-    def store(name, summary, beta_draws, status_draws):
-        summary = dict(summary)
-        summary["spawn_index"] = summary.pop("_spawn", None)
-        draws[name] = np.asarray(beta_draws, dtype=float)
-        statuses[name] = np.asarray([{"ok": 0, "boundary": 1, "degenerate": 2, "failed": 3}[s] for s in status_draws], dtype=np.uint8)
+    def one(name, matrix):
+        rng, index = generator()
+        print(f"fit {name} n={matrix.shape[0]}", flush=True)
+        summary = fit_group(matrix, n_boot, rng)
+        summary["spawn_index"] = index
         return summary
 
-    def one(name, matrix, threshold, clusters=None):
-        rng, index = generator()
-        print(f"fit {name} threshold={threshold} n={matrix.shape[0]}", flush=True)
-        summary, beta_draws, status_draws = fit_group(matrix, threshold, n_boot, rng, clusters)
-        summary["_spawn"] = index
-        return store(name, summary, beta_draws, status_draws)
-
-    corpora = {label: {} for label, _value in THRESHOLDS}
-    corpus_matrices = {}
+    corpora = {"none": {}}
     for key, _label in CORPORA:
         if key == "feynman_all":
-            corpus_matrices[key] = full_matrix
+            matrix = full_matrix
         else:
-            corpus_matrices[key] = matrix_from_entries(
-                [record_as_entry(record) for record in scatter_records(key)])
-    for label, threshold in THRESHOLDS:
-        for key, _name in CORPORA:
-            corpora[label][key] = one(f"corpus__{key}__{label}", corpus_matrices[key], threshold)
+            matrix = matrix_from_entries([record_as_entry(record) for record in scatter_records(key)])
+        corpora["none"][key] = one(key, matrix)
 
-    def joint_branches(prefix, grouped, threshold, suffix=""):
-        rng, index = generator()
-        eligible = np.unique(np.concatenate(list(grouped.values())))
-        probabilities = np.full(eligible.size, 1 / eligible.size)
-        positions = {key: np.searchsorted(eligible, indices) for key, indices in grouped.items()}
-        matrices = {key: full_matrix[indices] for key, indices in grouped.items()}
-        betas = {key: np.full(n_boot, np.nan) for key in grouped}
-        statuses = {key: [] for key in grouped}
-        for b in range(n_boot):
-            # One multiplicity per expression, shared by every branch carrying it.
-            weights = rng.multinomial(eligible.size, probabilities)
-            for key, matrix in matrices.items():
-                fit = fit_from_type_counts(weights[positions[key]] @ matrix, threshold)
-                betas[key][b] = np.nan if fit.beta is None else fit.beta
-                statuses[key].append(fit.status)
-        summaries = {}
+    rng, index = generator()
+    probabilities = np.full(labelled.size, 1 / labelled.size)
+    positions = {key: np.searchsorted(labelled, indices) for key, indices in groups.items()}
+    matrices = {key: full_matrix[indices] for key, indices in groups.items()}
+    betas = {key: np.full(n_boot, np.nan) for key in groups}
+    statuses = {key: [] for key in groups}
+    for replicate in range(n_boot):
+        # One multiplicity per expression, shared by every branch carrying it.
+        weights = rng.multinomial(labelled.size, probabilities)
         for key, matrix in matrices.items():
-            original = fit_from_type_counts(matrix.sum(axis=0), threshold)
-            summary = summarise_bootstrap(original, betas[key], statuses[key])
-            summary.update(n_equations=len(matrix), _spawn=index)
-            summaries[key] = store(f"{prefix}__{key}{suffix}", summary, betas[key], statuses[key])
-        return summaries, betas
+            fit = fit_from_type_counts(weights[positions[key]] @ matrix, PRIMARY_THRESHOLD)
+            betas[key][replicate] = np.nan if fit.beta is None else fit.beta
+            statuses[key].append(fit.status)
 
-    branches, branch_draws = {}, {}
-    for label, threshold in THRESHOLDS:
-        branches[label], branch_draws[label] = joint_branches("branch", groups, threshold, suffix=f"__{label}")
-    differences = {
-        label: difference_block(ORDER, branches[label], branch_draws[label])
-        for label, _value in THRESHOLDS
-    }
+    branches = {"none": {}}
+    for key, matrix in matrices.items():
+        original = fit_from_type_counts(matrix.sum(axis=0), PRIMARY_THRESHOLD)
+        summary = summarise_bootstrap(original, betas[key], statuses[key])
+        summary.update(n_equations=len(matrix), spawn_index=index)
+        branches["none"][key] = summary
 
-    corpus_order = ["feynman", "inflation", "fr"]
-    corpus_differences = difference_block(corpus_order, corpora["none"], {key: draws[f"corpus__{key}__none"] for key in corpus_order})
-    pooled = one("pooled_all", full_matrix, PRIMARY_THRESHOLD)
-    # A source chapter can occur in more than one branch. Resample it once
-    # and apply its multiplicity to every branch containing its equations.
-    chapter_info = {}
-    chapter_boot, chapter_draws = {}, {}
-    chapter_rows = {}
-    for idx in labelled:
-        record, _labels, meta = rows[int(idx)]
-        key = chapter_key(record, meta)
-        if key is None:
-            raise ValueError("Chapter resampling requires source chapter identifiers")
-        chapter_rows.setdefault(key, []).append(int(idx))
-    cluster_keys = list(chapter_rows)
-    clusters = [np.asarray(chapter_rows[key], dtype=int) for key in cluster_keys]
-    memberships = {key: set(groups[key].tolist()) for key in ORDER}
-    strata_by_branch = {key: [] for key in ORDER}
-    shared = []
-    for c, indices in enumerate(clusters):
-        counts = {key: sum(int(i) in memberships[key] for i in indices) for key in ORDER}
-        dominant = max(ORDER, key=lambda key: counts[key])
-        strata_by_branch[dominant].append(c)
-        if sum(n > 0 for n in counts.values()) > 1:
-            shared.append({"chapter": cluster_keys[c], "branch_counts": counts})
-    strata = [np.asarray(ids) for ids in strata_by_branch.values() if ids]
-    chapter_rng, chapter_spawn = generator()
-    raw = {key: np.full(n_boot, np.nan) for key in ORDER}
-    raw_status = {key: np.full(n_boot, "failed", dtype=object) for key in ORDER}
-    for b in range(n_boot):
-        weights = stratified_cluster_weights(clusters, strata, len(rows), chapter_rng)
-        for key in ORDER:
-            fit = fit_from_type_counts(weights[groups[key]] @ full_matrix[groups[key]], PRIMARY_THRESHOLD)
-            raw[key][b] = np.nan if fit.beta is None else fit.beta
-            raw_status[key][b] = fit.status
-    for key in ORDER:
-        _, info = clusters_for(rows, groups[key])
-        info["n_stratum_chapters"] = len(strata_by_branch[key])
-        chapter_info[key] = info
-        original = fit_from_type_counts(full_matrix[groups[key]].sum(axis=0), PRIMARY_THRESHOLD)
-        summary = summarise_bootstrap(original, raw[key], raw_status[key])
-        summary.update(n_equations=len(groups[key]), chapters=info, _spawn=chapter_spawn)
-        chapter_boot[key] = store(f"chapter__{key}", summary, raw[key], raw_status[key])
-        chapter_draws[key] = raw[key]
-    chapter_differences = difference_block(ORDER, chapter_boot, chapter_draws)
-    chapter_design = {
-        "method": "joint stratified source-chapter bootstrap",
-        "strata": "Each chapter belongs to the branch containing most of its retained equations; ties use ORDER. Resample the observed number of chapters within each stratum.",
-        "shared_chapters": shared,
-        "stratum_chapter_counts": {key: len(ids) for key, ids in strata_by_branch.items()},
-        "dependence": "All equations in a selected chapter receive the same multiplicity across branches."
-    }
-
-    # Keep the published random streams for the remaining sensitivity and unit fits.
-    generator()  # Stream previously used by the single-label sensitivity check.
-    scenarios = {
-        "notation_dropped": FY.groups_of(rows, branches=ORDER, drop=lambda meta: meta["notation"]),
-        "volume_iii_dropped": FY.groups_of(rows, branches=ORDER, drop=lambda meta: meta["volume"] == "III"),
-    }
-    ablations = {}
-    for name, grouped in scenarios.items():
-        summaries, local_draws = joint_branches(f"ablation__{name}", grouped, PRIMARY_THRESHOLD)
-        present = [key for key in ORDER if key in summaries]
-        ablations[name] = {
-            "n": {key: int(len(grouped[key])) for key in present},
-            "branches": summaries,
-            "differences": difference_block(present, summaries, local_draws) if len(present) >= 2 else None,
-        }
+    # The constant-convention fits use the original streams numbered 13–15.
+    skipped = 5
+    seed_seq.spawn(skipped)
+    spawn_index += skipped
 
     units = {}
     for key in ("feynman", "wiki"):
@@ -490,7 +322,7 @@ def main() -> int:
             "c1_hbar1": one(
                 f"units__{key}__c1",
                 matrix_from_entries([entry_from_formula(record, formula) for record, formula in zip(records_c, rewritten)]),
-                PRIMARY_THRESHOLD),
+            ),
             "n_changed": int(sum(formula != record.formula for record, formula in zip(records_c, rewritten))),
         }
     inflation_records = scatter_records("inflation")
@@ -500,33 +332,8 @@ def main() -> int:
         "M1": one(
             "units__inflation__M1",
             matrix_from_entries([entry_from_formula(record, formula) for record, formula in zip(inflation_records, rewritten)]),
-            PRIMARY_THRESHOLD),
+        ),
         "n_changed": int(sum(formula != record.formula for record, formula in zip(inflation_records, rewritten))),
-    }
-
-    inflation_matrix = corpus_matrices["inflation"]
-    subset_rng = np.random.default_rng(RANDOM_SEED)
-    subset_betas = []
-    subset_status = []
-    for _draw in range(2000):
-        take = subset_rng.choice(inflation_matrix.shape[0], size=10, replace=False)
-        fit = fit_from_type_counts(inflation_matrix[take].sum(axis=0), PRIMARY_THRESHOLD)
-        subset_betas.append(np.nan if fit.beta is None else fit.beta)
-        subset_status.append(fit.status)
-    subset_betas = np.asarray(subset_betas, dtype=float)
-    draws["ei_sample10"] = subset_betas
-    statuses["ei_sample10"] = np.asarray([{"ok": 0, "boundary": 1, "degenerate": 2, "failed": 3}[v] for v in subset_status], dtype=np.uint8)
-    finite_subsets = subset_betas[np.isfinite(subset_betas)]
-    ei_sample = {
-        "seed": RANDOM_SEED,
-        "n_draws": 2000,
-        "sample_size": 10,
-        "n_finite": int(finite_subsets.size),
-        "n_degenerate_or_failed": int(subset_betas.size - finite_subsets.size),
-        "median": float(np.median(finite_subsets)) if finite_subsets.size else None,
-        "p16": float(np.quantile(finite_subsets, 0.16)) if finite_subsets.size else None,
-        "p84": float(np.quantile(finite_subsets, 0.84)) if finite_subsets.size else None,
-        "max": float(finite_subsets.max()) if finite_subsets.size else None,
     }
 
     rank_curves = {}
@@ -584,21 +391,14 @@ def main() -> int:
         "seed_sequence": "numpy.random.SeedSequence spawn order recorded as spawn_index",
         "n_boot": n_boot,
         "primary_threshold": PRIMARY_THRESHOLD,
-        "thresholds": {label: value for label, value in THRESHOLDS},
+        "thresholds": {"none": PRIMARY_THRESHOLD},
         "bounds": list(BOUNDS),
         "bound_tol": 1e-4,
         "quantile_method": QUANTILE_METHOD,
-        "centring": "original_estimate",
         "resampling_unit": "equation",
-        "chapter_resampling_unit": "source chapter",
         "overlap": {
             "feynman_benchmark_inside_feynman_all": True,
-            "formal_difference": (
-                "No difference interval is reported between the Feynman benchmark and the "
-                "expanded Feynman corpus, because the benchmark equations are part of the "
-                "expanded corpus. Each formula has one bootstrap multiplicity across all of its "
-                "branches. Chapter resampling shares one multiplicity across all formulas in a chapter."
-            ),
+            "branch_resampling": "Each formula has one bootstrap multiplicity across all of its branches.",
         },
         "provenance": {
             "fit_module_sha256": sha256(code_path),
@@ -613,30 +413,18 @@ def main() -> int:
         "n_lectures_added": int(sum(1 for _r, _b, meta in rows if meta["source"] != "benchmark")),
         "n_labelled": int(len(labelled)),
         "corpora": corpora,
-        "corpus_differences": corpus_differences,
         "branches": branches,
-        "differences": differences,
-        "pooled": pooled,
-        "chapter_info": chapter_info,
-        "chapter_design": chapter_design,
-        "chapter_bootstrap": chapter_boot,
-        "chapter_differences": chapter_differences,
-        "ablations": ablations,
         "units": units,
-        "ei_sample10": ei_sample,
         "rank_curves": rank_curves,
         "runtime_s": time.time() - t0,
     }
     safe = json_ready(payload)
     (OUT / "summary.json").write_text(json.dumps(safe, indent=1) + "\n")
-    np.savez_compressed(OUT / "draws.npz", **{key: value for key, value in draws.items()},
-                        **{f"status__{key}": value for key, value in statuses.items()})
     if n_boot == 10000:
         (OUT / "fluid_branch.json").write_text(json.dumps(fit_fluid_branch(), indent=2) + "\n")
         write_tex(safe)
         plot_branches()
-    print(f"done in {time.time() - t0:.0f}s  primary exclusions "
-          f"{safe['differences']['none']['n_excluding_zero']}", flush=True)
+    print(f"done in {time.time() - t0:.0f}s", flush=True)
     return 0
 
 

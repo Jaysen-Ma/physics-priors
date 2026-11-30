@@ -56,7 +56,7 @@ After rebuilding the source catalogues, refresh the browser’s per-expression s
 
 ## Fit and plot the decay rates
 
-The full analysis regenerates saved results and write-up figures. Use a separate checkout if you want to keep the saved files for comparison.
+The decay-rate command refits the catalogue and Feynman branch summaries, the constant-convention checks and the merged fluid sample. It writes those summaries and the manuscript's generated decay-rate values, then redraws Figure 1 using the saved reference estimates described below. Use a separate checkout to compare with the published files.
 
 ```bash
 .venv/bin/physics-priors-fit
@@ -70,9 +70,9 @@ To redraw the paper’s branch and collection figure from the saved estimates, r
 .venv/bin/physics-priors-fit --branch-plot-only
 ```
 
-The saved decay-rate figures and data under `results/exponential_fit/` use the Codex labels. Within each bootstrap replicate, a formula receives one resampling count shared across all of its branches.
+Figure 1 combines the [saved reference estimates](../results/exponential_fit/branch_plot_reference.json), including astrophysics and cosmology and the reduced $f(R)$ collection, with the [merged fluid estimate](../results/exponential_fit/fluid_branch.json) and the [univariate distribution fit](../results/exponential_fit/summary.json). Within each replicate of the Feynman branch bootstrap, a formula receives one resampling count shared across all of its branches.
 
-The manuscript's main branch figure includes a merged fluid sample of 90 expressions. The [fluid roster](../data/fluid_branch.csv) gives the catalogue IDs for the Feynman and Wikipedia expressions, plus the transcriptions, sources, and variable and constant classifications for the 25 additions. Refit this branch alone with `physics-priors-fit --fluid-branch-only`. The command updates the [fluid decay-rate estimate](../results/exponential_fit/fluid_branch.json) and redraws the figure using the [saved physics comparison estimates](../results/exponential_fit/branch_plot_reference.json) and the [bootstrap fit for the univariate distributions](../results/exponential_fit/summary.json).
+The [90-expression fluid roster](../data/fluid_branch.csv) gives the catalogue IDs for the Feynman and Wikipedia expressions, plus the transcriptions, sources, and variable and constant classifications for the 25 additions. Refit this branch alone and redraw Figure 1 with `physics-priors-fit --fluid-branch-only`.
 
 To fit both rank laws for Appendix B, run the comparison on the [operator counts behind the main decay-rate figure](../results/exponential_fit/figure2_rank_counts.json) and the [catalogued univariate distributions](../data/catalog/leemis.json).
 
