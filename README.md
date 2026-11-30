@@ -18,13 +18,17 @@ We created a public formula catalogue for searching expressions, tracing their s
 
 We estimate exponential decay rates and nominal 95% bootstrap intervals for the collections and branches. The $f(R)$ collection has a fitted rate close to that of the inflationary potentials, and the cause of the gap remains open. The Feynman estimates suggest that the decay rate varies across branches of physics.
 
+![Fitted exponential decay rates for seven physics branches and the single-concept and mixed-branch collections, with individual bootstrap intervals](writeup/figures/beta_by_branch.png)
+
+*The bars show nominal 95% bootstrap intervals for individual fits. The seven branches include astrophysics and cosmology and the combined fluid and continuum mechanics collection.*
+
 Variation in operator use motivates asking whether adapting a symbolic regression prior to a specific branch gives more probability to the functional forms of equations from that branch. We use Codex to assign labels from each Feynman expression and its source context. Of the 1,016 expressions, 967 have a label in at least one of the six Feynman branches and 179 have multiple labels. [Branch labels](data/catalog/feynman_branches.json)
 
 We compare a pooled Katz prior with a branch-dependent prior trained on the same equations. At the setting that maximises the geometric mean of the two evaluation ratios, the branch-dependent prior assigns **2.63 times** as much probability to the held-out forms in random six-fold cross-validation and **1.50 times** as much on the retrospective holdout of 182 equations, on a geometric-average basis across equations. All seven branches improve at this setting. Across the 1,260 combinations of context length, training weight and mixture share, the overall ratio exceeds one in **100%** of settings in cross-validation and **94.8%** on the holdout. [Full comparison across context lengths, training weights and mixture shares](results/prior_scoring/design_comparison/comparison_grid.csv)
 
-![Fitted exponential decay rates for seven physics branches and the single-concept and mixed-branch collections, with individual bootstrap intervals](writeup/figures/beta_by_branch.png)
+![Branch-dependent versus pooled prior probability by branch in both evaluations, and the percentage of grid settings that favour branch adaptation](writeup/figures/prior_comparison.png)
 
-*The bars show nominal 95% bootstrap intervals for individual fits. The seven branches include astrophysics and cosmology and the combined fluid and continuum mechanics collection.*
+*The left panel compares the two evaluations at the best shared setting. The right panel shows how often the gain persists across the full grid.* [Vector figure](writeup/figures/prior_comparison.pdf)
 
 ## Explore and reproduce
 

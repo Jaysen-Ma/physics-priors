@@ -194,7 +194,14 @@ At each grid setting we report $R$ and the number of branches with $R_b>1$. We c
 \subsection{Results}
 Across the 1,260 combinations of context length, training weight and mixture share, the overall probability ratio exceeds one at 100\% of settings in random six-fold cross-validation and 94.8\% in the retrospective discovery holdout. All seven branch ratios exceed one together at 99.0\% of settings in cross-validation and 58.3\% in the holdout.
 
-To report one setting for both designs, we select the combination that maximises the geometric mean of their two overall ratios, giving each design equal weight. The best shared setting has ten context slots, a fivefold training weight for formulas in the target branch and a 70\% share for the branch-weighted prior. At this setting, the branch-dependent prior assigns 2.63 times as much probability as the pooled prior to held-out equation forms in cross-validation and 1.50 times as much in the retrospective holdout, on a geometric-average basis across equations. All seven branch ratios exceed one in both evaluations.
+To report one setting for both designs, we select the combination that maximises the geometric mean of their two overall ratios, giving each design equal weight. The best shared setting has ten context slots, a fivefold training weight for formulas in the target branch and a 70\% share for the branch-weighted prior. At this setting, the branch-dependent prior assigns 2.63 times as much probability as the pooled prior to held-out equation forms in cross-validation and 1.50 times as much in the retrospective holdout, on a geometric-average basis across equations. Figure~\ref{fig:prior-comparison} shows that all seven branch ratios exceed one in both evaluations.
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=\linewidth]{figures/prior_comparison.pdf}
+\caption{Branch-dependent and pooled priors compared on held-out equation forms. The left panel shows geometric-mean probability ratios at the best shared setting. The dashed line marks equal probability. The right panel shows the percentage of grid settings that improve the overall ratio and the percentage that improve all seven branch ratios.}
+\label{fig:prior-comparison}
+\end{figure}
 
 Cross-validation fits the priors on 907--909 formulas per fold and evaluates all 1,090 equations in turn. The retrospective holdout fits them on 510 formulas and evaluates 182 targets. The smaller gain in the holdout could reflect which laws were tested, how many training examples were available, or which formulas the dependency review excluded. Appendix~\ref{app:prior-ablation} reports both evaluations at every grid setting.
 

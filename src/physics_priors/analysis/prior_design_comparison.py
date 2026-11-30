@@ -44,8 +44,8 @@ def random_grid(root):
         for wi, w in enumerate(WEIGHTS[1:], start=1):
             for ai, share in enumerate(SHARES):
                 values = means[hi, wi, ai]
-                grid[h, w, share] = math.exp(values[-1]), int(np.sum(values[:-1] > 0))
-    return grid
+                grid[h, w, share] = math.exp(values[-1]), int(np.sum(values[:-1] > 0)), *np.exp(values[:-1])
+    return grid, branches
 
 
 def appendix_table(history, grid):
@@ -71,14 +71,15 @@ def appendix_table(history, grid):
     return "\n".join(lines)
 
 
-def reproduce(root, output):
-    random = random_grid(root)
-    fixed, _, _ = discovery_holdout.calculate(root)
-    if fixed.keys() != random.keys():
-        raise ValueError("The designs must report the same grid of settings.")
+def reproduce(root, output, *, figure_dir=None):
+    random, branches = random_grid(root)
+    fixed, fixed_branches, _ = discovery_holdout.calculate(root)
+    if fixed.keys() != random.keys() or branches != fixed_branches:
+        raise ValueError("The designs must report the same grid and branch order.")
     grid = {}
-    for key, (ratio, count) in random.items():
+    for key, values in random.items():
         h, w, share = key
+        ratio, count = values[:2]
         discovery_ratio, discovery_count = fixed[key][:2]
         grid[key] = dict(history=h, weight=w, share=share, cv_ratio=ratio, cv_branches=count,
                          discovery_ratio=discovery_ratio, discovery_branches=discovery_count)
@@ -95,15 +96,21 @@ def reproduce(root, output):
         summary[design] = dict(overall_above_one=sum(r[f"{design}_ratio"] > 1 for r in grid.values()),
                                all_branches_above_one=sum(r[f"{design}_branches"] == 7 for r in grid.values()))
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    if figure_dir is not None:
+        from physics_priors.analysis.prior_comparison_plot import plot_comparison
+
+        key = best["history"], best["weight"], best["share"]
+        plot_comparison(figure_dir, branches, random[key][2:], fixed[key][2:], summary)
     return summary
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path(".scratch/prior-design-comparison"))
+    parser.add_argument("--figure-dir", type=Path, help="Also write the prior-comparison figure as PDF and PNG here.")
     args = parser.parse_args()
     require_checkout()
-    print(json.dumps(reproduce(ROOT, args.output), indent=2))
+    print(json.dumps(reproduce(ROOT, args.output, figure_dir=args.figure_dir), indent=2))
 
 
 if __name__ == "__main__":

@@ -84,12 +84,12 @@ This regenerates the [fit parameters and log errors](../results/exponential_fit/
 
 ## Reproduce the SBI intervals
 
-Use a separate Python 3.12 environment for the simulation-based inference comparison in Appendix C.1.
+The main analyses and CI use `requirements.txt`, which pins NumPy 2.5.2. The simulation-based inference comparison in Appendix C.1 uses NumPy 2.5.3 and CPU PyTorch. Install the package’s `sbi` extra in a separate Python 3.12 environment to reproduce that comparison.
 
 ```bash
 python3.12 -m venv .venv-sbi
 .venv-sbi/bin/python -m pip install 'torch==2.14.0' --index-url https://download.pytorch.org/whl/cpu
-.venv-sbi/bin/python -m pip install -r requirements-sbi.txt -e .
+.venv-sbi/bin/python -m pip install -e '.[sbi]'
 .venv-sbi/bin/python -m pip check
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv-sbi/bin/physics-priors-sbi-intervals --workers 4
 ```
@@ -102,13 +102,13 @@ Each run writes a summary and a posterior density grid for each collection to `r
 
 Both evaluations use the same roster of 1,090 equations, the same branch labels and the same Katz scorer. In random six-fold cross-validation, each equation appears in one test fold across all its labels. Each fit uses every equation in the other five folds. In the retrospective holdout, a review of physical dependencies leaves 510 training equations and 182 test equations. The public catalogue’s training, test and exclusion tags refer to this second design. [Formula roster](../data/priors/seven_branch_folds.json) · [Random folds](../data/priors/random_sixfold.json) · [Discovery assignments and exclusion reasons](../data/catalog/prior_split.json)
 
-To regenerate the paired grid and the fourteen tables in Appendix E from the saved whole-tree log probabilities, run
+To regenerate the paired grid, the fourteen tables in Appendix E and the prior-comparison figure from the saved whole-tree log probabilities, run
 
 ```bash
-OPENBLAS_NUM_THREADS=1 .venv/bin/python -m physics_priors.analysis.prior_design_comparison
+OPENBLAS_NUM_THREADS=1 .venv/bin/physics-priors-compare --figure-dir writeup/figures
 ```
 
-The command verifies the archived scores and assignments and writes `comparison_grid.csv`, `summary.json` and `prior_grid_tables.tex` under `.scratch/prior-design-comparison/`. At each of 90 weight–share combinations per context length, the CSV gives the equation-weighted ratio and number of improving branches for each design. The summary identifies the shared setting that maximises the geometric mean of the two overall ratios. The tables round ratios to two decimal places. For an equation with multiple labels, its contribution to the overall result is the mean of its label-specific log ratios. [Full-precision grid](../results/prior_scoring/design_comparison/comparison_grid.csv) · [Appendix tables](../writeup/generated/prior_grid_tables.tex)
+The command verifies the archived scores and assignments and writes `comparison_grid.csv`, `summary.json` and `prior_grid_tables.tex` under `.scratch/prior-design-comparison/`. The figure is written as both PDF and PNG to the directory selected with `--figure-dir`. At each of 90 weight–share combinations per context length, the CSV gives the equation-weighted ratio and number of improving branches for each design. The summary identifies the shared setting that maximises the geometric mean of the two overall ratios. The tables round ratios to two decimal places. For an equation with multiple labels, its contribution to the overall result is the mean of its label-specific log ratios. [Full-precision grid](../results/prior_scoring/design_comparison/comparison_grid.csv) · [Appendix tables](../writeup/generated/prior_grid_tables.tex)
 
 To refit either design from its published training and test assignments, run
 
