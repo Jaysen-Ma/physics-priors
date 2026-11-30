@@ -16,7 +16,7 @@ writes copies without formula text.
 Records that are one of the 100 AI-Feynman benchmark expressions
 (``feynman.json``) carry ``benchmark_overlap`` so they are not counted twice.
 
-Run: .venv/bin/python scripts/catalog/build_feynman_lectures_catalog.py [--counts-only DIR]
+Run: .venv/bin/python -m physics_priors.catalog_tools.build_feynman_lectures_catalog [--counts-only DIR]
 """
 from __future__ import annotations
 

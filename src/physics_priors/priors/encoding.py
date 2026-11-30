@@ -70,32 +70,3 @@ def prefix_labels(tree):
             yield from visit(child)
 
     return list(visit(tree))
-
-
-def tree_events(prefix):
-    """Yield side, shallow context, token and deeper context for each tree node."""
-    operators = (*BINARY, *UNARY)
-    nodes = iter(prefix)
-
-    def visit(label, ancestors, depth, sibling=None):
-        word = label if label in operators else 'x'
-        if sibling is None:
-            side, context = 'left', ancestors[-2:]
-            ancestor = ancestors[-3] if len(ancestors) >= 3 else 'None'
-        else:
-            sibling_type = sibling if sibling in operators else 'x'
-            if word == sibling_type == 'x' and label != sibling:
-                word = 'y'
-            side, context = 'right', (ancestors[-1], sibling_type)
-            ancestor = ancestors[-2]
-        yield (side, context, (min(depth, 4), ancestor)), word
-        if label in operators:
-            left = next(nodes)
-            yield from visit(left, (*ancestors, label), depth + 1)
-            if label in BINARY:
-                yield from visit(next(nodes), (*ancestors, label), depth + 1, left)
-
-    events = list(visit(next(nodes), ('None', 'None'), 0))
-    if next(nodes, None) is not None:
-        raise ValueError(f'Invalid prefix tree: {prefix}')
-    return events

@@ -18,7 +18,9 @@ This folder holds the formula catalogue and the data used by the analyses. Each 
 | [catalog/index.html](catalog/index.html) | The browser interface for the formula catalogue. |
 | [catalog/expression-beta.json](catalog/expression-beta.json) | Derived decay-rate and complexity values for the catalogue plots. |
 | [wiki_branches.json](wiki_branches.json) | Curated branch labels applied when rebuilding the Wikipedia catalogue. |
-| [catalog/feynman_branches.json](catalog/feynman_branches.json) | Primary and applicable branch labels for all 1,016 retained Feynman expressions. |
+| [catalog/feynman_branches.json](catalog/feynman_branches.json) | Applicable branch labels for all 1,016 retained Feynman expressions. |
+| [priors/seven_branch_folds.json](priors/seven_branch_folds.json) | Frozen formula IDs, expressions, labels and trees for the 1,090-equation prior comparison. |
+| [priors/random_sixfold.json](priors/random_sixfold.json) | The six test folds for random cross-validation. |
 | [catalog/prior_split.json](catalog/prior_split.json) | Training and test IDs, formula-specific reasons for training exclusions, and the SHA-256 fingerprint of the fitted study protocol. |
 | [feynman_lectures_fixes.csv](feynman_lectures_fixes.csv) | Manual corrections applied when the three lecture catalogs are built. |
 

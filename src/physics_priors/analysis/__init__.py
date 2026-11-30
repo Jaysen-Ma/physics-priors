@@ -1,1 +1,1 @@
-"""Operator-frequency fits and interval calibration."""
+"""Operator-frequency fits and branch-dependent prior comparisons."""

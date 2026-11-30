@@ -22,19 +22,18 @@ The [data guide](../data/README.md) describes the catalogue files, record format
 
 Then open [the local formula catalogue](http://127.0.0.1:8766/).
 
-## Build the catalogs
+## Build the catalogues
 
-The checked-in catalogs are the inputs for the analyses below. To rebuild them, prepare the released CSV fixtures using the [development guide](development.md) and run the builders in this order.
+The checked-in catalogues are the inputs for the analyses below. To rebuild them, prepare the released CSV fixtures using the [development guide](development.md) and run the builders in this order.
 
 ```bash
 .venv/bin/physics-priors-catalog --seed
-.venv/bin/python scripts/catalog/build_feynman_lectures_catalog.py --inputs /path/to/lecture-extraction
-.venv/bin/python scripts/catalog/build_fr_catalog.py
-.venv/bin/python scripts/catalog/build_leemis_catalog.py
-.venv/bin/physics-priors-catalog --refresh-expression-beta
+.venv/bin/python -m physics_priors.catalog_tools.build_feynman_lectures_catalog --inputs /path/to/lecture-extraction
+.venv/bin/python -m physics_priors.catalog_tools.build_fr_catalog
+.venv/bin/python -m physics_priors.catalog_tools.build_leemis_catalog
 ```
 
-The Lectures builder needs the archived `rows_I.json`, `rows_II.json`, and `rows_III.json` extractions. It looks in `.scratch/feynman_v1/` when `--inputs` is omitted. The three extraction files are local, and the existing catalogs are sufficient to reproduce the analyses from a fresh checkout.
+The Lectures builder needs the archived `rows_I.json`, `rows_II.json`, and `rows_III.json` extractions. It looks in `.scratch/feynman_v1/` when `--inputs` is omitted. The three extraction files are local, and the existing catalogues are sufficient to reproduce the analyses from a fresh checkout.
 
 The astrophysics catalogue builds from the [checked-in formula table and sources](../data/astrophysics/README.md).
 
@@ -49,6 +48,12 @@ The fluid additions catalogue builds from the [fluid roster](../data/fluid_branc
 .venv/bin/python -m physics_priors.catalog_tools.build_fluid_catalog --check
 ```
 
+After rebuilding the source catalogues, refresh the browser’s per-expression statistics.
+
+```bash
+.venv/bin/physics-priors-catalog --refresh-expression-beta
+```
+
 ## Fit and plot the decay rates
 
 The full analysis regenerates saved results and write-up figures. Use a separate checkout if you want to keep the saved files for comparison.
@@ -59,11 +64,10 @@ The full analysis regenerates saved results and write-up figures. Use a separate
 
 This fits the exponential decay rates by log least squares and uses 10,000 whole-equation bootstrap replicates for the individual intervals. The summary's `units` block includes the results and intervals for the constant-convention checks. It compares the original formulas with the operator counts after setting `c = ħ = 1` in the Feynman benchmark and Wikipedia and `M = 1` in Encyclopaedia Inflationaris.
 
-To redraw plots from the saved summary or run the separate interval-calibration check, use these commands.
+To redraw the paper’s branch and collection figure from the saved estimates, run
 
 ```bash
-.venv/bin/physics-priors-fit --corpus-plot-only --branch-plot-only
-.venv/bin/physics-priors-calibrate
+.venv/bin/physics-priors-fit --branch-plot-only
 ```
 
 The saved decay-rate figures and data under `results/exponential_fit/` use the Codex labels. Within each bootstrap replicate, a formula receives one resampling count shared across all of its branches.
@@ -104,21 +108,20 @@ To regenerate the paired grid and the fourteen tables in Appendix E from the sav
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m physics_priors.analysis.prior_design_comparison
 ```
 
-The command verifies the archived scores and assignments and writes `comparison_grid.csv`, `summary.json` and `prior_grid_tables.tex` under `.scratch/prior-design-comparison/`. At each of 90 weight–share combinations per context length, the CSV gives the equation-weighted ratio and number of improving branches for each design. The tables round ratios to two decimal places. For an equation with multiple labels, its contribution to the overall result is the mean of its label-specific log ratios. [Full-precision grid](../results/prior_scoring/design_comparison/comparison_grid.csv) · [Appendix tables](../writeup/generated/prior_grid_tables.tex)
+The command verifies the archived scores and assignments and writes `comparison_grid.csv`, `summary.json` and `prior_grid_tables.tex` under `.scratch/prior-design-comparison/`. At each of 90 weight–share combinations per context length, the CSV gives the equation-weighted ratio and number of improving branches for each design. The summary identifies the shared setting that maximises the geometric mean of the two overall ratios. The tables round ratios to two decimal places. For an equation with multiple labels, its contribution to the overall result is the mean of its label-specific log ratios. [Full-precision grid](../results/prior_scoring/design_comparison/comparison_grid.csv) · [Appendix tables](../writeup/generated/prior_grid_tables.tex)
 
-To refit the random baseline from the frozen split, run
+To refit either design from its published training and test assignments, run
 
 ```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m physics_priors.analysis.random_sixfold fit --workers 4
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/physics-priors-refit sixfold --workers 4
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/physics-priors-refit holdout --workers 4
 ```
 
-The default output is `.scratch/random-sixfold/`. Rerunning the command verifies completed context-length checkpoints and resumes outstanding fits. The final `scores.csv.gz` contains one row per held-out equation, label and context length. The receipt records the score archive and protocol hashes. [Random six-fold scores](../results/prior_scoring/random_sixfold/scores.csv.gz) · [Fit protocol and software versions](../results/prior_scoring/random_sixfold/protocol.json) · [Fixed-holdout scores](../results/prior_scoring/fixed_holdout/scores.csv.gz)
+The holdout fit trains on the 510 reviewed training IDs and scores the 182 targets under each applicable branch. The six-fold fit uses the other five folds for each test fold. Both commands read the checked-in formula roster, verify its tree encodings and write to a design-specific directory under `.scratch/refits/`. Each context length has a checkpoint. Running the same command again verifies the checkpoints and resumes the fit. Before publishing `scores.csv.gz` in that directory, the command checks every pooled and weighted log probability against the archived score with an absolute tolerance of `1e-12`. The receipt records the largest difference. [Six-fold scores](../results/prior_scoring/random_sixfold/scores.csv.gz) · [Six-fold fit protocol](../results/prior_scoring/random_sixfold/protocol.json) · [Holdout scores](../results/prior_scoring/fixed_holdout/scores.csv.gz)
 
 To inspect the fixed holdout separately, run `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m physics_priors.analysis.discovery_holdout`. This writes the seven individual branch ratios for each setting in `.scratch/discovery-holdout-tables/grid.csv`.
 
-### Earlier six-fold comparison
-
-The six-fold grid was used for model development. The archived fold assignments are in the [formula roster](../data/priors/seven_branch_folds.json). Run `physics-priors-compare-seven-branches --numeric-leaves --ablation --workers 4` to reproduce the [earlier six-fold grid](../results/prior_scoring/expanded_fluid_numeric_grid.csv).
+The roster file retains the exact bytes identified by the published fit protocol. Its historical group and fold fields are unused. The six test folds come from `data/priors/random_sixfold.json`, and the retrospective assignments come from `data/catalog/prior_split.json`.
 
 The comparison uses the Katz back-off and Good–Turing implementation from [Bartlett and Desmond's Katz repository, pinned revision](https://github.com/DeaglanBartlett/katz/tree/71544a6feafb3162713fcd67a95c24d6616eeb85). The required modules and their [MIT license](../src/physics_priors/priors/_katz/LICENSE) are included with the package.
 

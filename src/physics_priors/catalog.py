@@ -10,7 +10,7 @@ Source URLs, by corpus:
   wiki      — per-equation Wikipedia page once identified; until then the named-equations list
   inflation — one PDF for every model, arXiv:1303.3787; locator is the model acronym
   feynman_lectures_v1/v2/v3 — Feynman Lectures chapter HTML, one link per equation
-              ((c) Caltech; shown with source links; scripts/catalog/build_feynman_lectures_catalog.py)
+              ((c) Caltech; shown with source links; physics_priors.catalog_tools.build_feynman_lectures_catalog)
 """
 from __future__ import annotations
 
@@ -1194,7 +1194,7 @@ def load_feynman() -> list[FormulaRecord]:
     path = feynman_path()
     if not path.exists():
         raise FileNotFoundError(
-            f"{path} missing; run `python catalog.py --seed` with the "
+            f"{path} missing; run `physics-priors-catalog --seed` with the "
             "released CSV cloned under .scratch/")
     return load_catalog(path)
 
@@ -1203,7 +1203,7 @@ def load_wiki() -> list[FormulaRecord]:
     path = wiki_path()
     if not path.exists():
         raise FileNotFoundError(
-            f"{path} missing; run `python catalog.py --seed` with the "
+            f"{path} missing; run `physics-priors-catalog --seed` with the "
             "released CSV cloned under .scratch/")
     return load_catalog(path)
 
@@ -1212,7 +1212,7 @@ def load_inflation() -> list[FormulaRecord]:
     path = inflation_path()
     if not path.exists():
         raise FileNotFoundError(
-            f"{path} missing; run `python catalog.py --seed` with the "
+            f"{path} missing; run `physics-priors-catalog --seed` with the "
             "released CSV cloned under .scratch/")
     return load_catalog(path)
 

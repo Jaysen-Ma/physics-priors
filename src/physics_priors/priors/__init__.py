@@ -1,1 +1,1 @@
-"""Expression structure priors for the Feynman catalogue."""
+"""Katz priors for the physics formula catalogue."""
