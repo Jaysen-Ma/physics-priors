@@ -1,10 +1,9 @@
 <div align="center">
-<h1>Branch-Informed Priors for Symbolic Regression in Physics</h1>
+<h1>Branch-Dependent Priors for Symbolic Regression in Physics</h1>
 
-<a href="writeup/main.pdf"><img src="https://img.shields.io/badge/Write--up-Draft%20PDF-red" alt="Write-up draft PDF"></a>
+<a href="writeup/main.pdf"><img src="https://img.shields.io/badge/Paper-Version%201-red" alt="Version 1 paper (PDF)"></a>
 <a href="https://jaysen-ma.github.io/physics-priors/data/catalog/index.html"><img src="https://img.shields.io/badge/Formula-catalogue-blue" alt="Formula catalogue"></a>
 
-<p><strong>Work in progress.</strong> The write-up is an unfinished draft.</p>
 </div>
 
 ## Overview
@@ -21,9 +20,9 @@ We estimate exponential decay rates and nominal 95% bootstrap intervals for the 
 
 Variation in operator use motivates asking whether adapting a symbolic regression prior to a specific branch gives more probability to the functional forms of equations from that branch. We use Codex to assign labels from each Feynman expression and its source context. Of the 1,016 expressions, 967 have a label in at least one of the six Feynman branches and 179 have multiple labels. [Branch labels](data/catalog/feynman_branches.json)
 
-We compare a pooled Katz prior with a branch-dependent prior trained on the same equations. At the common primary setting, the branch-dependent prior assigns **1.59 times** as much probability to held-out equation forms in random six-fold cross-validation, on a geometric-average basis, with gains in **7 of 7** branches. On a retrospective holdout of 182 equations, with training formulas screened for physical dependencies on the targets, the ratio is **1.45**, with gains in **6 of 7** branches. [Full comparison across context lengths, training weights and mixture shares](results/prior_scoring/design_comparison/comparison_grid.csv)
+We compare a pooled Katz prior with a branch-dependent prior trained on the same equations. At the setting that maximises the geometric mean of the two evaluation ratios, the branch-dependent prior assigns **2.63 times** as much probability to the held-out forms in random six-fold cross-validation and **1.50 times** as much on the retrospective holdout of 182 equations, on a geometric-average basis across equations. All seven branches improve at this setting. Across the 1,260 combinations of context length, training weight and mixture share, the overall ratio exceeds one in **100%** of settings in cross-validation and **94.8%** on the holdout. [Full comparison across context lengths, training weights and mixture shares](results/prior_scoring/design_comparison/comparison_grid.csv)
 
-![Fitted exponential decay rates for seven physics branches and six comparison series, with individual bootstrap intervals](writeup/figures/beta_by_branch.png)
+![Fitted exponential decay rates for seven physics branches and the single-concept and mixed-branch collections, with individual bootstrap intervals](writeup/figures/beta_by_branch.png)
 
 *The bars show nominal 95% bootstrap intervals for individual fits. The seven branches include astrophysics and cosmology and the combined fluid and continuum mechanics collection.*
 

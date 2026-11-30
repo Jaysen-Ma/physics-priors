@@ -69,6 +69,8 @@ def random_grid(root):
 def appendix_table(history, grid):
     lines = [
         r"\begin{table}[!htbp]\centering\small",
+        rf"\caption{{Context length {history}. Random six-fold cross-validation (CV) and the retrospective discovery holdout. Each entry gives the overall probability ratio and, in parentheses, the number of improving branches out of seven.}}",
+        rf"\label{{tab:katz-grid-h{history}}}",
         r"\setlength{\tabcolsep}{4pt}",
         r"\begin{tabular}{@{}rl*{9}{r}@{}}\toprule",
         r" & & \multicolumn{9}{c}{Training weight $w$} \\",
@@ -83,9 +85,7 @@ def appendix_table(history, grid):
                 row = grid[history, w, share]
                 cells.append(f"{row[f'{design}_ratio']:.2f} ({row[f'{design}_branches']})")
             lines.append(" & ".join([f"{share:.1f}" if design == "cv" else "", label, *cells]) + r" \\")
-    lines.extend([r"\bottomrule\end{tabular}",
-                  rf"\caption{{Context length {history}. Random six-fold cross-validation (CV) and the retrospective discovery holdout. Each entry gives the overall probability ratio and, in parentheses, the number of improving branches out of seven.}}",
-                  rf"\label{{tab:katz-grid-h{history}}}", r"\end{table}", ""])
+    lines.extend([r"\bottomrule\end{tabular}", r"\end{table}", ""])
     return "\n".join(lines)
 
 
