@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build ``data/catalog/leemis.json`` from ``leemis_appendix.py``.
 
-Run: .venv/bin/python scripts/catalog/build_leemis_catalog.py
+Run: .venv/bin/python -m physics_priors.catalog_tools.build_leemis_catalog
 """
 from __future__ import annotations
 

@@ -5,11 +5,14 @@ import math
 
 import numpy as np
 
-from . import model
-from .encoding import BINARY, normalized_tree, prefix_labels
+from ._katz.back_off import BackOff, NormalisedBackOff
+from .encoding import BINARY, UNARY, normalized_tree, prefix_labels
 
 
 NUMBER = 'a'
+OPERATORS = (*UNARY, *BINARY)
+VOCABULARY = ('x', *OPERATORS, NUMBER)
+UNIFORM_MASS = 0.001
 
 
 def numeric_prefix(formula, frozen_prefix):
@@ -29,16 +32,16 @@ def numeric_prefix(formula, frozen_prefix):
 
 
 def node_word(token):
-    if token in model.OPERATORS or token == NUMBER:
+    if token in OPERATORS or token == NUMBER:
         return token
     return 'x'
 
 
-def history_events(prefix, size, use_depth):
+def history_events(prefix, size):
     """Extend the context while preserving the original tree tokens."""
     nodes = iter(prefix)
 
-    def visit(token, lineage, depth, sibling=None):
+    def visit(token, lineage, sibling=None):
         right = sibling is not None
         word = node_word(token)
         history = lineage
@@ -48,36 +51,33 @@ def history_events(prefix, size, use_depth):
             if word == sibling_word == 'x' and token != sibling:
                 word = 'y'
         context = history[-size:]
-        if use_depth:
-            context = (f'depth-{min(depth, 4)}', *context)
         yield ('right' if right else 'left'), context, word
-        if token in model.OPERATORS:
+        if token in OPERATORS:
             left = next(nodes)
             children_lineage = (*lineage, token)
-            yield from visit(left, children_lineage, depth + 1)
+            yield from visit(left, children_lineage)
             if token in BINARY:
-                yield from visit(next(nodes), children_lineage, depth + 1, left)
+                yield from visit(next(nodes), children_lineage, left)
 
-    yield from visit(next(nodes), ('None',) * size, 0)
+    yield from visit(next(nodes), ('None',) * size)
     if next(nodes, None) is not None:
         raise ValueError(f'Invalid prefix tree: {prefix}')
 
 
-def fit_and_score(training, held_out, events, *, numeric_leaves=False):
+def fit_and_score(training, held_out, events):
     """Fit one side-specific model and score each complete held-out tree."""
     samples = {'left': [], 'right': []}
     for ident in training:
         for side, context, word in events[ident]:
             samples[side].append((*context, word))
-    backoffs = {side: model.BackOff(phrases) for side, phrases in samples.items()}
+    backoffs = {side: BackOff(phrases) for side, phrases in samples.items()}
     for raw in backoffs.values():
         raw.get_pbo = cache(raw.get_pbo)
         raw.get_alpha = cache(raw.get_alpha)
-    vocabulary = (*model.VOCABULARY, NUMBER) if numeric_leaves else model.VOCABULARY
-    words = (*vocabulary, 'y')
+    words = (*VOCABULARY, 'y')
     normalized = {
-        'left': model.NormalisedBackOff(backoffs['left'], vocabulary),
-        'right': model.NormalisedBackOff(backoffs['right'], words, follows={'y': 'x'}),
+        'left': NormalisedBackOff(backoffs['left'], VOCABULARY),
+        'right': NormalisedBackOff(backoffs['right'], words, follows={'y': 'x'}),
     }
 
     @cache
@@ -88,8 +88,10 @@ def fit_and_score(training, held_out, events, *, numeric_leaves=False):
         uniform = legal / legal.sum()
         if not probs.any():
             probs = uniform
-        probs = (1.0 - model.UNIFORM_MASS) * probs + model.UNIFORM_MASS * uniform
-        model.check_table(probs[None, :], legal[None, :])
+        probs = (1.0 - UNIFORM_MASS) * probs + UNIFORM_MASS * uniform
+        if (not np.isfinite(probs).all() or (probs[legal] <= 0).any()
+                or (probs[~legal] != 0).any() or not math.isclose(probs.sum(), 1., abs_tol=1e-12, rel_tol=0)):
+            raise ValueError('A fitted prior has invalid probabilities or grammar support.')
         logs = np.log(probs, where=legal, out=np.full_like(probs, -np.inf))
         return dict(zip(words, logs, strict=True))
 

@@ -1,13 +1,13 @@
 {
   "settings": 1260,
-  "primary": {
-    "history": 1,
-    "weight": 10,
-    "share": 0.6,
-    "cv_ratio": 1.5879730321649237,
+  "best_shared": {
+    "history": 10,
+    "weight": 5,
+    "share": 0.7,
+    "cv_ratio": 2.6341351126122943,
     "cv_branches": 7,
-    "discovery_ratio": 1.4529877041710717,
-    "discovery_branches": 6
+    "discovery_ratio": 1.5038745851270015,
+    "discovery_branches": 7
   },
   "cv": {
     "overall_above_one": 1260,

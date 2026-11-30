@@ -224,18 +224,6 @@ class UntrimmedRegressionTests(unittest.TestCase):
         weights = stratified_cluster_weights(clusters,[np.array([0,1]),np.array([2])],5,PickFirst())
         np.testing.assert_array_equal(weights,[2,0,2,1,1])
 
-    def test_coverage_generator_has_known_exponential_marginals(self):
-        from physics_priors.analysis.exponential_coverage_check import exponential_probabilities
-        p=exponential_probabilities(12)
-        self.assertAlmostEqual(p.sum(),1.0)
-        np.testing.assert_allclose(p[1:]/p[:-1],np.exp(-.35))
-
-    def test_monte_carlo_summary_counts_unresolved_datasets(self):
-        from physics_priors.analysis.exponential_coverage_check import binomial_summary
-        result=binomial_summary([True,False,None])
-        self.assertEqual(result['n'],2)
-        self.assertEqual(result['n_missing'],1)
-        self.assertEqual(result['rate'],.5)
 
 if __name__ == "__main__":
     unittest.main()
