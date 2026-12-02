@@ -703,12 +703,6 @@ class EIEntry:
     n_constants: int
     complexity_declared: int
     operator_counts: Counter   # non-nullary only
-    repaired: bool
-
-    @property
-    def complexity_recomputed(self) -> int:
-        return (sum(self.operator_counts.values())
-                + self.n_variables + self.n_numbers + self.n_constants)
 
 
 def rank_counts(entries: list[EIEntry]) -> Counter:

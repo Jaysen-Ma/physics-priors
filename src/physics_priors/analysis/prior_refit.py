@@ -18,13 +18,14 @@ import numpy as np
 import scipy
 
 from physics_priors import RANDOM_SEED
-from physics_priors.analysis.prior_scores import HISTORIES, N_FOLDS, WEIGHTS, digest, holdout_roles, read_fits, read_json
+from physics_priors.analysis.prior_scores import (
+    HISTORIES, N_FOLDS, WEIGHTS, digest, holdout_roles, load_formula_roster, read_fits, read_json,
+)
 from physics_priors.priors._katz.back_off import BackOff
 from physics_priors.paths import ROOT, code_hashes, require_checkout
 from physics_priors.priors.history_katz import fit_and_score, history_events, numeric_prefix
 
 
-ROSTER = ROOT / "data/priors/seven_branch_folds.json"
 ARCHIVED_PROTOCOL = ROOT / "results/prior_scoring/random_sixfold/protocol.json"
 KATZ_WARNINGS = {
     "divide by zero encountered in scalar divide",
@@ -77,14 +78,17 @@ def freeze(path, data):
 
 
 def prepare(output, design):
-    source = read_json(ROSTER)
+    receipt = read_json(RESULTS / "random_sixfold/receipt.json")
+    if digest(ARCHIVED_PROTOCOL) != receipt["protocol_sha256"]:
+        raise ValueError("Random six-fold protocol differs from its archived receipt.")
+    roster_hash = receipt["reproduction_roster_sha256"]
+    source = load_formula_roster(ROOT, roster_hash)
     rows, branches = source["rows"], source["branches"]
     ids = [row["id"] for row in rows]
     split = read_json(SPLITS[design])
     reference = read_json(ARCHIVED_PROTOCOL)
-    roster_hash = digest(ROSTER)
-    if roster_hash != reference["roster_sha256"] or len(ids) != len(set(ids)):
-        raise ValueError("Formula roster differs from the archived evaluation.")
+    if len(ids) != len(set(ids)):
+        raise ValueError("Formula roster contains repeated formula IDs.")
     if design == "sixfold":
         held = assign_folds(rows, RANDOM_SEED)
         if (digest(SPLITS[design]) != reference["split_sha256"]
@@ -94,9 +98,6 @@ def prepare(output, design):
         for test in held:
             test_set = set(test)
             folds.append({"test": test, "train": [i for i in ids if i not in test_set]})
-        receipt = read_json(RESULTS / "random_sixfold/receipt.json")
-        if digest(ARCHIVED_PROTOCOL) != receipt["protocol_sha256"]:
-            raise ValueError("Random six-fold protocol differs from its archived receipt.")
         scores_hash = receipt["scores_sha256"]
     else:
         recorded = read_json(RESULTS / "fixed_holdout/summary.json")["fit"]

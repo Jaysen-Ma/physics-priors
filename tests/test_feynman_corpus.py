@@ -8,7 +8,7 @@ import unittest
 from physics_priors.analysis.exponential_bootstrap import matrix_from_entries
 from physics_priors.catalog import CATALOG_DIR, record_as_entry
 from physics_priors.catalog_tools import feynman
-from physics_priors.exponential_fit import fit_from_type_counts
+from physics_priors.exponential_fit import fit_exponential
 from physics_priors.paths import ROOT
 
 
@@ -32,7 +32,7 @@ class FeynmanCorpusTests(unittest.TestCase):
         labels = json.loads(feynman.LABELS.read_text())
         by_id = {row["id"]: row["branches"] for row in
                  [*labels["records"], *labels["benchmark_variants"]]}
-        roster = json.loads((ROOT / "data/priors/seven_branch_folds.json").read_text())
+        roster = json.loads((ROOT / "data/priors/formula_roster.json").read_text())
         for row in roster["rows"]:
             if row["source"] == "Feynman":
                 self.assertCountEqual(row["tags"], by_id[row["id"]], row["id"])
@@ -77,5 +77,5 @@ class FeynmanCorpusTests(unittest.TestCase):
         want = {"QM": 0.3279, "EM": 0.3537, "Waves+optics": 0.3479, "Mechanics": 0.3685,
                 "Thermo": 0.399, "Fluid+continuum": 0.406}
         for k, b in want.items():
-            result = fit_from_type_counts(counts[self.groups[k]].sum(axis=0))
+            result = fit_exponential(counts[self.groups[k]].sum(axis=0))
             self.assertAlmostEqual(result.beta, b, places=3, msg=k)

@@ -8,8 +8,7 @@ import re
 
 # The extraction encodes LaTeX decorations in identifiers (x' -> xp, <c> -> avgc,
 # \bar{x} -> xbar, \varkappa, multi-letter subscripts, zeta(3/2) -> zeta3o2).
-# metalaw's default renderer does not know these, so the page showed them as
-# italic letter strings (e.g. "varkappa", "lHopitalsrule"). This maps them back.
+# Restore those decorations when rendering the catalogue formulas.
 GREEK = ("alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa varkappa lambda mu nu xi "
          "pi varpi rho varrho sigma varsigma tau upsilon phi varphi chi psi omega").split()
 GREEK_CAP = "Gamma Delta Theta Lambda Xi Pi Sigma Upsilon Phi Psi Omega".split()

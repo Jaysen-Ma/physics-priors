@@ -1,5 +1,6 @@
 {
   "protocol_sha256": "f50d4262dcaae1526097096d721657d9436b379d031e020e930a57d123a5c508",
   "scores_sha256": "d18cbd359cfc849731547b8862051aa2b3c2fc9b0e3cc86ce2434a484fc9f4d0",
-  "warnings_by_history": {}
+  "warnings_by_history": {},
+  "reproduction_roster_sha256": "971731468df032ed896d4d61a984e8fe85a924be7179631aba2e8d20a1eef5c6"
 }

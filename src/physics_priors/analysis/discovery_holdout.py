@@ -10,12 +10,15 @@ from statistics import fmean, median
 import numpy as np
 
 from physics_priors.paths import ROOT, require_checkout
-from physics_priors.analysis.prior_scores import HISTORIES, WEIGHTS, aggregate, digest, holdout_roles, read_fits
+from physics_priors.analysis.prior_scores import (
+    HISTORIES, WEIGHTS, aggregate, digest, holdout_roles, load_formula_roster, read_fits, read_json,
+)
 
 
 def calculate(root):
     split = json.loads((root / "data/catalog/prior_split.json").read_bytes())
-    catalogue = json.loads((root / "data/priors/seven_branch_folds.json").read_bytes())
+    receipt = read_json(root / "results/prior_scoring/random_sixfold/receipt.json")
+    catalogue = load_formula_roster(root, receipt["reproduction_roster_sha256"])
     branches = catalogue["branches"]
     directory = root / "results/prior_scoring/fixed_holdout"
     reference = json.loads((directory / "summary.json").read_bytes())

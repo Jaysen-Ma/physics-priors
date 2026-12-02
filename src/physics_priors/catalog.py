@@ -86,7 +86,7 @@ FEYNMAN_CHAPTER_URL = (
     "https://www.feynmanlectures.caltech.edu/{volume}_{chapter:02d}.html"
 )
 
-# Independent-study slices. `released` is the paper's n=100, IDs notwithstanding.
+# The released policy selects the relevant upstream subset for each collection.
 Policy = Callable[["FormulaRecord"], bool]
 POLICIES: dict[str, Policy] = {
     "released": lambda r: r.in_released,
@@ -229,7 +229,7 @@ def entry_from_formula(record: FormulaRecord, formula: str) -> M.EIEntry:
             n_variables=record.n_variables, n_numbers=record.n_numbers,
             n_constants=record.n_constants,
             complexity_declared=record.complexity,
-            operator_counts=ops, repaired=False)
+            operator_counts=ops)
     payload = _view_payload(record, formula)
     counts = M.count_operators(formula)
     ops = Counter(
@@ -242,7 +242,7 @@ def entry_from_formula(record: FormulaRecord, formula: str) -> M.EIEntry:
         n_numbers=payload["n_numbers"],
         n_constants=payload["n_constants"],
         complexity_declared=payload["complexity"],
-        operator_counts=ops, repaired=False)
+        operator_counts=ops)
 
 
 def _unit_views(record: FormulaRecord) -> dict:
@@ -1225,10 +1225,8 @@ SCATTER_CORPORA = (
 )
 
 
-# Feynman Lectures Vol. I-III catalogs. Shown on the Formulas page of the catalogue
-# (corpus button "Feynman Lectures"); not in the per-expression scatter, which keeps
-# the five corpora above. The branch test pools them with the
-# 100 benchmark expressions after deduplication.
+# The catalogue groups the three lecture volumes. The Feynman branch plots
+# combine their formulas with the benchmark after deduplication.
 FEYNMAN_LECTURES = ("feynman_lectures_v1", "feynman_lectures_v2", "feynman_lectures_v3")
 
 
@@ -1362,7 +1360,7 @@ def _motzkin_entry(formula: str, name: str) -> M.EIEntry:
         name=name, formula=formula,
         n_variables=n_variables, n_numbers=n_numbers, n_constants=n_constants,
         complexity_declared=complexity,
-        operator_counts=operators, repaired=False)
+        operator_counts=operators)
 
 
 def random_model_scatter(sizes: list[int]) -> dict:
