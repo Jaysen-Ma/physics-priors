@@ -91,6 +91,43 @@ def fit_group(matrix, n_boot, rng):
     return summary
 
 
+def paired_convention_gap(unit_matrices, n_boot):
+    """Reproduce the paired change in the Feynman–inflation decay-rate gap."""
+    # These spawn keys reproduce the original Appendix C.2 calculation.
+    spawn_keys = {"feynman": 0, "inflation": 3}
+    changes = {}
+    for collection, key in spawn_keys.items():
+        before, after = unit_matrices[collection]
+        if before.shape[0] != after.shape[0]:
+            raise ValueError(f"Paired convention fits need the same equations for {collection}.")
+        stream = np.random.SeedSequence(RANDOM_SEED, spawn_key=(key,))
+        before_fit, before_draws, _ = bootstrap_type_matrix(
+            before, n_boot=n_boot, rng=np.random.default_rng(stream),
+        )
+        after_fit, after_draws, _ = bootstrap_type_matrix(
+            after, n_boot=n_boot, rng=np.random.default_rng(stream),
+        )
+        delta = after_draws - before_draws
+        if before_fit.beta is None or after_fit.beta is None or not np.isfinite(delta).all():
+            raise ValueError(f"Paired convention fit failed for {collection}.")
+        changes[collection] = before_fit.beta, after_fit.beta, delta
+
+    feynman_before, feynman_after, feynman_delta = changes["feynman"]
+    inflation_before, inflation_after, inflation_delta = changes["inflation"]
+    gap_before = feynman_before - inflation_before
+    gap_after = feynman_after - inflation_after
+    return {
+        "gap_as_written": gap_before,
+        "gap_after_substitutions": gap_after,
+        "gap_change": gap_after - gap_before,
+        "gap_change_ci95": np.quantile(
+            feynman_delta - inflation_delta, [0.025, 0.975], method=QUANTILE_METHOD,
+        ).tolist(),
+        "n_boot": n_boot,
+        "seed_spawn_keys": spawn_keys,
+    }
+
+
 def fit_fluid_branch() -> dict:
     """Fit the reviewed fluid collection with the manuscript's counting convention."""
     feynman = {r.id: r for r in load_feynman() + load_feynman_lectures()}
@@ -314,27 +351,36 @@ def main() -> int:
     spawn_index += skipped
 
     units = {}
+    unit_matrices = {}
     for key in ("feynman", "wiki"):
         records_c = scatter_records(key)
         rewritten = [rewrite_units(record, "c1_hbar1") for record in records_c]
+        simplified = matrix_from_entries([
+            entry_from_formula(record, formula) for record, formula in zip(records_c, rewritten, strict=True)
+        ])
+        if key == "feynman":
+            unit_matrices[key] = (matrix_from_entries([record_as_entry(record) for record in records_c]), simplified)
         units[key] = {
             "as_written": corpora["none"][key],
-            "c1_hbar1": one(
-                f"units__{key}__c1",
-                matrix_from_entries([entry_from_formula(record, formula) for record, formula in zip(records_c, rewritten)]),
-            ),
+            "c1_hbar1": one(f"units__{key}__c1", simplified),
             "n_changed": int(sum(formula != record.formula for record, formula in zip(records_c, rewritten))),
         }
     inflation_records = scatter_records("inflation")
     rewritten = [M.set_names_to_one(record.formula, ("M",)) for record in inflation_records]
+    simplified = matrix_from_entries([
+        entry_from_formula(record, formula) for record, formula in zip(inflation_records, rewritten, strict=True)
+    ])
+    unit_matrices["inflation"] = (
+        matrix_from_entries([record_as_entry(record) for record in inflation_records]), simplified,
+    )
     units["inflation"] = {
         "as_written": corpora["none"]["inflation"],
-        "M1": one(
-            "units__inflation__M1",
-            matrix_from_entries([entry_from_formula(record, formula) for record, formula in zip(inflation_records, rewritten)]),
-        ),
+        "M1": one("units__inflation__M1", simplified),
         "n_changed": int(sum(formula != record.formula for record, formula in zip(inflation_records, rewritten))),
     }
+
+    print("fit paired change in the Feynman–inflation gap", flush=True)
+    gap = paired_convention_gap(unit_matrices, n_boot)
 
     rank_curves = {}
     for key in ORDER:
@@ -415,6 +461,7 @@ def main() -> int:
         "corpora": corpora,
         "branches": branches,
         "units": units,
+        "constant_convention_gap": gap,
         "rank_curves": rank_curves,
         "runtime_s": time.time() - t0,
     }

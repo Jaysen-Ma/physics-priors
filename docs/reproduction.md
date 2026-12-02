@@ -56,7 +56,7 @@ After rebuilding the source catalogues, refresh the browser’s per-expression s
 
 ## Fit and plot the decay rates
 
-The decay-rate command refits the catalogue and Feynman branch summaries, the constant-convention checks and the merged fluid sample. It writes those summaries and the manuscript's generated decay-rate values, then redraws Figure 1 using the saved reference estimates described below. Use a separate checkout to compare with the published files.
+The decay-rate command refits the catalogue and Feynman branch summaries, the constant-convention checks and the merged fluid sample. It writes those summaries and the manuscript's generated decay-rate values, then redraws Figure 1 using the saved reference estimates described below. The `constant_convention_gap` section of [the fit summary](../results/exponential_fit/summary.json) reports the paired bootstrap interval from Appendix C.2. Each Feynman resample and each inflation resample is reused before and after substituting constants. Use a separate checkout to compare with the published files.
 
 ```bash
 .venv/bin/physics-priors-fit

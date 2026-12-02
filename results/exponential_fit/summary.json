@@ -19,18 +19,18 @@
   "branch_resampling": "Each formula has one bootstrap multiplicity across all of its branches."
  },
  "provenance": {
-  "fit_module_sha256": "da91770854a02036864af5c137578b10bef2980af1fb6acb9bf9f62944eeb1f2",
+  "fit_module_sha256": "0e009ce72db3adadd19bf6da886b0605b165aa125b061a8b93f7656955d7f2f2",
   "code_sha256": {
    "src/physics_priors/__init__.py": "00eaede03067bd4a97afc7fa17c25e8977353cd8771e11f892ea0b4622d18f2c",
-   "src/physics_priors/exponential_fit.py": "da91770854a02036864af5c137578b10bef2980af1fb6acb9bf9f62944eeb1f2",
-   "src/physics_priors/metalaw.py": "a99dbf2b07241e05f2ce46631d663a59498a73520ef8e3f7b1c800710c639536",
-   "src/physics_priors/catalog.py": "ca55a6d4c4606fc7d648d004a208ea889dd2e55b79470a01f30ceef1db2d187f",
+   "src/physics_priors/exponential_fit.py": "0e009ce72db3adadd19bf6da886b0605b165aa125b061a8b93f7656955d7f2f2",
+   "src/physics_priors/metalaw.py": "aecd305b1c78dce8fa7de0d98cce80f43fd8ce8caae0029e72ae3777b1a3700d",
+   "src/physics_priors/catalog.py": "6578dc40d6b326439ad07ce485a4062385fac16e1caaeb9fa703e6d2fd5d103b",
    "src/physics_priors/paths.py": "272b93ef14bf6adc34d629cd8296bd20ec37e2a5ca10581281524cdd3246ecbf",
-   "src/physics_priors/analysis/exponential_bootstrap.py": "c13bbaf5378345cfee1a429c42401154f3c285ba62c1212abadb8833e45b8c9a",
-   "src/physics_priors/catalog_tools/feynman.py": "e59f67e803364a7fc432d32e157a4ca068b1908aef18451a9a0949b344ff29ac",
-   "src/physics_priors/catalog_tools/build_feynman_lectures_catalog.py": "2a139bd60c81bee91889fa39a437768c67f72d4b419ba21dabaf48f8ab394071"
+   "src/physics_priors/analysis/exponential_bootstrap.py": "5bcd18e2300dd64833e5a74b1b6140eaefbcfc9b07a6731c07e04744249eca90",
+   "src/physics_priors/catalog_tools/feynman.py": "ec789ee73b392c95ba597293879af8512c47d3840af616f057b0ac7100eddcc3",
+   "src/physics_priors/catalog_tools/build_feynman_lectures_catalog.py": "ab5b43fcf42f5105d64ec108ae0b5cceebec2ca43f7d5f1afa1f6c9b714b171f"
   },
-  "git_head": "7fd95b8bb67235b446c2a737bd05c966b8f64f77",
+  "git_head": null,
   "versions": {
    "python": "3.12.3",
    "numpy": "2.5.2",
@@ -958,6 +958,20 @@
    "n_changed": 70
   }
  },
+ "constant_convention_gap": {
+  "gap_as_written": 0.07484124643439205,
+  "gap_after_substitutions": 0.0722842410048572,
+  "gap_change": -0.002557005429534853,
+  "gap_change_ci95": [
+   -0.010888471398998673,
+   0.007051784994062003
+  ],
+  "n_boot": 10000,
+  "seed_spawn_keys": {
+   "feynman": 0,
+   "inflation": 3
+  }
+ },
  "rank_curves": {
   "QM": {
    "rank": [
@@ -1418,5 +1432,5 @@
    "beta": 0.4056678136730658
   }
  },
- "runtime_s": 42.55387997627258
+ "runtime_s": 23.107358932495117
 }

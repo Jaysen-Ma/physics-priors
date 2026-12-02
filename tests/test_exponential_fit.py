@@ -3,6 +3,7 @@ import unittest
 
 import numpy as np
 
+from physics_priors.analysis.exponential_bootstrap import paired_convention_gap
 from physics_priors.exponential_fit import (
     BOOTSTRAP_SEED,
     STATUS_DEGENERATE,
@@ -89,6 +90,16 @@ class TailExclusionTests(unittest.TestCase):
 
 
 class BootstrapRuleTests(unittest.TestCase):
+    def test_paired_conventions_give_exactly_zero_change_for_identical_inputs(self):
+        feynman = np.array([[12, 5, 2], [4, 9, 2], [17, 2, 3]])
+        inflation = np.array([[8, 4, 4], [21, 3, 5], [5, 6, 10]])
+        result = paired_convention_gap({
+            "feynman": (feynman, feynman),
+            "inflation": (inflation, inflation),
+        }, n_boot=20)
+        self.assertEqual(result["gap_change"], 0.0)
+        self.assertEqual(result["gap_change_ci95"], [0.0, 0.0])
+
     def test_resample_reranks_and_reapplies_exclusion(self):
         matrix = np.array([
             [50, 0, 0],
