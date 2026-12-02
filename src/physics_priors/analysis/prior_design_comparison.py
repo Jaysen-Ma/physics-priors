@@ -8,7 +8,9 @@ from pathlib import Path
 import numpy as np
 
 from physics_priors.analysis import discovery_holdout
-from physics_priors.analysis.prior_scores import HISTORIES, N_FOLDS, WEIGHTS, aggregate, digest, read_fits, read_json
+from physics_priors.analysis.prior_scores import (
+    HISTORIES, N_FOLDS, WEIGHTS, aggregate, digest, load_formula_roster, read_fits, read_json,
+)
 from physics_priors.paths import ROOT, require_checkout
 
 
@@ -23,13 +25,12 @@ def random_grid(root):
     if digest(protocol_path) != receipt["protocol_sha256"] or digest(scores_path) != receipt["scores_sha256"]:
         raise ValueError("Random six-fold scores do not match the saved fit receipt.")
     protocol = read_json(protocol_path)
-    roster_path = root / "data/priors/seven_branch_folds.json"
     split_path = root / "data/priors/random_sixfold.json"
-    if digest(roster_path) != protocol["roster_sha256"] or digest(split_path) != protocol["split_sha256"]:
-        raise ValueError("The roster or random folds differ from those used to fit the models.")
+    if digest(split_path) != protocol["split_sha256"]:
+        raise ValueError("The random folds differ from those used to fit the models.")
     if digest(root / "results/prior_scoring/fixed_holdout/scores.csv.gz") != protocol["discovery_scores_sha256"]:
         raise ValueError("The discovery score archive differs from the comparison protocol.")
-    roster = read_json(roster_path)
+    roster = load_formula_roster(root, receipt["reproduction_roster_sha256"])
     branches = roster["branches"]
     tags = {r["id"]: r["tags"] for r in roster["rows"]}
     folds = read_json(split_path)["test_folds"]

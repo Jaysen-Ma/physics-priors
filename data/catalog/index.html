@@ -128,7 +128,6 @@
     .plot .alabel { fill: var(--mute); font: 10px ui-monospace, monospace; }
     .plot-col { min-width: 0; }
     #plot-branches { margin: 8px 0 4px; }
-    #plot-population { margin-top: 16px; }
     .plot.null { margin-top: 8px; }
     .plot .dot {
       fill: var(--margin);
@@ -392,7 +391,6 @@
         <div class="plot-row" id="branch-row"></div>
       </div>
       <div class="plot-row" id="plot-row"></div>
-      <div id="plot-population"></div>
     </section>
     <div class="tip" id="tip"></div>
     <main>
@@ -936,10 +934,7 @@
       });
     }
 
-    let scatter = null;
-
     function drawPlots(data) {
-      scatter = data;
       const row = document.getElementById("plot-row");
       row.replaceChildren();
       const all = data.corpora.flatMap(c => c.points);
@@ -952,7 +947,6 @@
         col.appendChild(plotCard(corpus, xMax, yMax));
         row.appendChild(col);
       }
-      document.getElementById("plot-population").replaceChildren();
       const brow = document.getElementById("branch-row");
       const host = document.getElementById("plot-branches");
       const branches = data.branches || [];
@@ -976,7 +970,6 @@
     function plotCard(corpus, xMax, yMax) {
       const card = document.createElement("div");
       const isNull = corpus.null === true;
-      const wide = false;
       card.className = "plot" + (isNull ? " null" : "");
       const sub = corpus.n_fit + " expressions"
         + (typeof corpus.corpus_beta === "number"
@@ -985,14 +978,13 @@
           : "");
       card.innerHTML = "<h3>" + esc(corpus.label) + "</h3>"
         + "<p class='n'>" + esc(sub) + "</p>";
-      const W = wide ? 1100 : 320, H = wide ? 260 : 210;
+      const W = 320, H = 210;
       const m = {l: 36, r: 12, t: 10, b: 32};
       const iw = W - m.l - m.r, ih = H - m.t - m.b;
       const sx = k => m.l + (k / xMax) * iw;
       const sy = b => m.t + (1 - b / yMax) * ih;
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-      if (wide) svg.style.height = "280px";
       svg.setAttribute("role", "img");
       svg.setAttribute("aria-label",
         corpus.label + ", complexity against β, " + corpus.n_fit + " expressions");
@@ -1054,14 +1046,13 @@
         group.forEach((p, i) => {
           const n = group.length;
           const span = n <= 1 ? 0 : Math.min(0.7, 0.14 * (n - 1));
-          const x = wide ? p.k : p.k + (n <= 1 ? 0 : (i / (n - 1) - 0.5) * span);
+          const x = p.k + (n <= 1 ? 0 : (i / (n - 1) - 0.5) * span);
           const c = document.createElementNS(svg.namespaceURI, "circle");
           c.setAttribute("class", "dot" + (isNull ? " null" : ""));
           c.dataset.id = p.id;
           c.setAttribute("cx", sx(x));
           c.setAttribute("cy", sy(p.beta));
-          c.setAttribute("r", wide ? 2.4 : 3.2);
-          if (wide) c.setAttribute("fill-opacity", "0.55");
+          c.setAttribute("r", 3.2);
           const tip = isNull
             ? "Motzkin tree\nk = " + p.k + "    β = " + p.beta.toFixed(3)
             : (p.name ? p.name + "\n" : "") + p.id

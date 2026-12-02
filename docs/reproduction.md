@@ -56,7 +56,7 @@ After rebuilding the source catalogues, refresh the browser’s per-expression s
 
 ## Fit and plot the decay rates
 
-The decay-rate command refits the catalogue and Feynman branch summaries, the constant-convention checks and the merged fluid sample. It writes those summaries and the manuscript's generated decay-rate values, then redraws Figure 1 using the saved reference estimates described below. Use a separate checkout to compare with the published files.
+The decay-rate command refits the catalogue and Feynman branch summaries, the constant-convention checks and the merged fluid sample. It writes those summaries and the manuscript's generated decay-rate values, then redraws Figure 1 using the saved reference estimates described below. The `constant_convention_gap` section of [the fit summary](../results/exponential_fit/summary.json) reports the paired bootstrap interval from Appendix C.2. Each Feynman resample and each inflation resample is reused before and after substituting constants. Use a separate checkout to compare with the published files.
 
 ```bash
 .venv/bin/physics-priors-fit
@@ -74,7 +74,7 @@ Figure 1 combines the [saved reference estimates](../results/exponential_fit/bra
 
 The [90-expression fluid roster](../data/fluid_branch.csv) gives the catalogue IDs for the Feynman and Wikipedia expressions, plus the transcriptions, sources, and variable and constant classifications for the 25 additions. Refit this branch alone and redraw Figure 1 with `physics-priors-fit --fluid-branch-only`.
 
-To fit both rank laws for Appendix B, run the comparison on the [operator counts behind the main decay-rate figure](../results/exponential_fit/figure2_rank_counts.json) and the [catalogued univariate distributions](../data/catalog/leemis.json).
+To fit both rank laws for Appendix B, run the comparison on the [operator counts behind the main decay-rate figure](../results/exponential_fit/decay_rank_counts.json) and the [catalogued univariate distributions](../data/catalog/leemis.json).
 
 ```bash
 .venv/bin/python -m physics_priors.analysis.rank_law_comparison
@@ -100,7 +100,7 @@ Each run writes a summary and a posterior density grid for each collection to `r
 
 ## Compare the random six folds with the retrospective discovery holdout
 
-Both evaluations use the same roster of 1,090 equations, the same branch labels and the same Katz scorer. In random six-fold cross-validation, each equation appears in one test fold across all its labels. Each fit uses every equation in the other five folds. In the retrospective holdout, a review of physical dependencies leaves 510 training equations and 182 test equations. The public catalogue’s training, test and exclusion tags refer to this second design. [Formula roster](../data/priors/seven_branch_folds.json) · [Random folds](../data/priors/random_sixfold.json) · [Discovery assignments and exclusion reasons](../data/catalog/prior_split.json)
+Both evaluations use the same roster of 1,090 equations, the same branch labels and the same Katz scorer. In random six-fold cross-validation, each equation appears in one test fold across all its labels. Each fit uses every equation in the other five folds. In the retrospective holdout, a review of physical dependencies leaves 510 training equations and 182 test equations. The public catalogue’s training, test and exclusion tags refer to this second design. [Formula roster](../data/priors/formula_roster.json) · [Random folds](../data/priors/random_sixfold.json) · [Discovery assignments and exclusion reasons](../data/catalog/prior_split.json)
 
 To regenerate the paired grid, the fourteen tables in Appendix E and the prior-comparison figure from the saved whole-tree log probabilities, run
 
@@ -121,7 +121,7 @@ The holdout fit trains on the 510 reviewed training IDs and scores the 182 targe
 
 To inspect the fixed holdout separately, run `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m physics_priors.analysis.discovery_holdout`. This writes the seven individual branch ratios for each setting in `.scratch/discovery-holdout-tables/grid.csv`.
 
-The roster file retains the exact bytes identified by the published fit protocol. Its historical group and fold fields are unused. The six test folds come from `data/priors/random_sixfold.json`, and the retrospective assignments come from `data/catalog/prior_split.json`.
+The formula roster contains the IDs, sources, branch labels, formulas and tree encodings used in both evaluations. The [fit receipt](../results/prior_scoring/random_sixfold/receipt.json) records the checksum of this roster and the checksum of the original fit protocol. The protocol retains the checksum of the original roster, available in Git history at `8a0022b`. The six test folds are in `data/priors/random_sixfold.json`, and the retrospective assignments are in `data/catalog/prior_split.json`.
 
 The comparison uses the Katz back-off and Good–Turing implementation from [Bartlett and Desmond's Katz repository, pinned revision](https://github.com/DeaglanBartlett/katz/tree/71544a6feafb3162713fcd67a95c24d6616eeb85). The required modules and their [MIT license](../src/physics_priors/priors/_katz/LICENSE) are included with the package.
 

@@ -16,6 +16,14 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def load_formula_roster(root, expected_sha256):
+    """Load the formulas and labels used to reproduce both prior evaluations."""
+    raw = (root / "data/priors/formula_roster.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise ValueError("Formula roster differs from the archived evaluation.")
+    return json.loads(raw)
+
+
 N_FOLDS = 6
 HISTORIES = tuple(range(1, 15))
 WEIGHTS = tuple(range(1, 11))

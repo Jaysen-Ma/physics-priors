@@ -21,12 +21,6 @@ class BackOff:
         # Create the required GoodTuring Objects
         self.all_gt = [None] * (max(all_len) + 1)
         for i in range(1, max(all_len) + 1):
-            #            d = [s[:i] for s in corpus]
-            #            # Deal with edge effect
-            #            for j in range(all_len[0] - i):
-            #                d = d + [corpus[-1][j+1:i+j+1]]
-            #            self.all_gt[i] = GoodTuring(d)
-
             d = [
                 s[-i:] for s in corpus if len(s) >= i
             ]  # The final n terms of the tuples
@@ -42,7 +36,6 @@ class BackOff:
                 self.all_gt[i] = [GoodTuring(d), GoodTuring(d_start)]
 
         # Find all unique words in the corpus
-        # self.words = list(sum(corpus, ()))
         self.words = list(itertools.chain(*corpus))
         self.words = sorted(set(self.words), key=self.words.index)
 
@@ -236,49 +229,3 @@ class NormalisedBackOff:
             z = sum(p.values())
             self._dist[h] = {w: v / z for w, v in p.items()} if z > 0 else {}
         return self._dist[h].get(wnew, 0.0)
-
-
-class FollowsRestriction:
-    """A normalised language model (e.g. KneserNey) restricted to the words that may follow
-    their context: a word in `follows` has zero probability unless the context word at
-    `position` is the word it must follow, and the probabilities of the other words are
-    divided by one minus the probability removed. The wrapped model's other attributes
-    (e.g. set_discounts) are available unchanged.
-
-    Args:
-        :model: Model with a prob(word, context) method whose conditionals sum to one
-        :follows (dict): {word: previous word}
-        :position (int, default=-1): Position in the context of the previous word
-
-    Returns:
-        FollowsRestriction: Model with the same prob and get_pbo interface
-    """
-
-    def __init__(self, model, follows, position=-1):
-        self.model = model
-        self.follows = dict(follows)
-        self.position = position
-
-    def __getattr__(self, name):
-        return getattr(object.__getattribute__(self, "model"), name)
-
-    def _excluded(self, h):
-        return [
-            w
-            for w, prev in self.follows.items()
-            if len(h) == 0 or h[self.position] != prev
-        ]
-
-    def prob(self, wnew, old_phrase=()):
-        """Restricted P(wnew | old_phrase)"""
-        h = tuple(old_phrase)
-        excluded = self._excluded(h)
-        if wnew in excluded:
-            return 0.0
-        p = self.model.prob(wnew, h)
-        if excluded:
-            p /= 1.0 - sum(self.model.prob(w, h) for w in excluded)
-        return p
-
-    def get_pbo(self, wnew, old_phrase):
-        return self.prob(wnew, old_phrase)

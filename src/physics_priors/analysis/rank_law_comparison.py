@@ -20,7 +20,7 @@ from physics_priors.paths import ROOT, require_checkout
 
 RESULTS = ROOT / 'results/exponential_fit'
 FIGURES = ROOT / 'writeup/figures'
-COUNTS_PATH = RESULTS / 'figure2_rank_counts.json'
+COUNTS_PATH = RESULTS / 'decay_rank_counts.json'
 REFERENCE_PATH = RESULTS / 'branch_plot_reference.json'
 MAX_OFFSET = 10**6
 
@@ -88,11 +88,11 @@ def fit_models(counts):
     }
 
 
-def figure2_fits():
+def reference_collection_fits():
     source = COUNTS_PATH.read_bytes()
     roster = json.loads(source)
     reference_bytes = REFERENCE_PATH.read_bytes()
-    if sha256(reference_bytes).hexdigest() != roster['figure2_reference_sha256']:
+    if sha256(reference_bytes).hexdigest() != roster['reference_sha256']:
         raise ValueError('The reference estimates changed. Review the frozen rank counts.')
     reference = json.loads(reference_bytes)
     fluid = json.loads((RESULTS / 'fluid_branch.json').read_text())
@@ -178,7 +178,7 @@ def plot_collection(ax, row):
 
 def main():
     require_checkout()
-    result = figure2_fits()
+    result = reference_collection_fits()
     groups = result['collections']
     mathematical = univariate_distribution_fit()
     result['mathematical_comparison'] = mathematical

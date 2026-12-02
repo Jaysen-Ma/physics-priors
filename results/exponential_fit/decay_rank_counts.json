@@ -1,5 +1,5 @@
 {
-  "figure2_reference_sha256": "94807434f4f8b9f96129ccf3601d50ebfa082fc3d3cfa72bb394e376e82b0561",
+  "reference_sha256": "94807434f4f8b9f96129ccf3601d50ebfa082fc3d3cfa72bb394e376e82b0561",
   "feynman_branch_summary_sha256": "fb3a128356f06fa97d0986a7eeb75ef2f83b74ecf4e9f35e045d0ad8fb4ceac9",
   "fluid_roster_sha256": "b21ba658663709c9246c31b0c26a73bbb6ea364366b8e8a5baa4963ab2613730",
   "collections": {
