@@ -30,7 +30,7 @@ import numpy as np
 
 from physics_priors import RANDOM_SEED
 
-from physics_priors.exponential_fit import BOUNDS as LOGLS_BOUNDS
+from physics_priors.exponential_fit import fit_ranked_counts, log_rank_probabilities
 
 BINARY = {ast.Add: "Add", ast.Sub: "Subtract", ast.Mult: "Mult",
           ast.Div: "Div", ast.Pow: "Pow"}
@@ -636,32 +636,15 @@ def _positive_rank_counts(counts):
     return obs
 
 
-def _log_residuals(beta: float, obs: np.ndarray) -> np.ndarray:
-    """log f_r − log p_r(β) on ranks that already have a positive count."""
-    rank = np.arange(1, obs.size + 1, dtype=float)
-    logp = -beta * rank
-    logp -= np.logaddexp.reduce(logp)
-    return np.log(obs / obs.sum()) - logp
-
-
-def _rss(beta: float, obs: np.ndarray) -> float:
-    resid = _log_residuals(beta, obs)
-    return float(resid @ resid)
-
-
 def _logls_beta_obs(obs: np.ndarray) -> float:
-    from scipy.optimize import minimize_scalar
-
-    res = minimize_scalar(lambda beta: _rss(beta, obs), bounds=LOGLS_BOUNDS,
-                          method="bounded", options={"xatol": 1e-12})
-    return float(res.x)
+    beta, _ = fit_ranked_counts(obs, xatol=1e-12)
+    return beta
 
 
 def _logls_sigma(beta: float, obs: np.ndarray) -> float:
     """Residual standard error of β. Ranks are treated as the observations."""
     rank = np.arange(1, obs.size + 1, dtype=float)
-    logp = -beta * rank
-    logp -= np.logaddexp.reduce(logp)
+    logp = log_rank_probabilities(beta, obs.size)
     mean_rank = float((np.exp(logp) * rank).sum())
     jac = rank - mean_rank
     resid = np.log(obs / obs.sum()) - logp

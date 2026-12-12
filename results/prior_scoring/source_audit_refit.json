@@ -1,0 +1,213 @@
+{
+  "description": "Version 1 refit after source corrections, with the original test assignments.",
+  "fits": {
+    "sixfold": {
+      "protocol": {
+        "old_roster_sha256": "971731468df032ed896d4d61a984e8fe85a924be7179631aba2e8d20a1eef5c6",
+        "roster_sha256": "f5520ecf53f6e75271aba76d1496a845aa429de4e441a0e294ea484f8a801a34",
+        "prefix_sha256": "6024fe188f974b9747cdf5c4bb60ce5b9c9b39ae0fc2e8b5fbe1cf229313d1af",
+        "prior_protocol_sha256": "f50d4262dcaae1526097096d721657d9436b379d031e020e930a57d123a5c508",
+        "catalogue": {
+          "data/catalog/feynman_lectures_v1.json": "e6a0e6bda3bf0973bb53b5d1b89f5b21c2409565c0d275e9818bca4b0a4e194b",
+          "data/catalog/feynman_lectures_v2.json": "3757f32d8be9f6790be62e790323c9b75aefca219ece00ca467e910bd882c298",
+          "data/catalog/feynman_lectures_v3.json": "74c12f3042b6c89e5025e1b4b82648a86a9432bc460a3e2ca13ff27e8fc15f09"
+        },
+        "corrected_ids": [
+          "flp1.20.6",
+          "flp1.20.7",
+          "flp1.20.u14",
+          "flp2.13.u36",
+          "flp2.26.36",
+          "flp2.26.u108"
+        ],
+        "changed_tree_ids": [
+          "flp1.20.u14"
+        ],
+        "code": {
+          "src/physics_priors/analysis/prior_refit.py": "88a16e25af9cd910600b2478402ce1403ac7132cf544d086cb5a692f5b12d2fd",
+          "src/physics_priors/analysis/prior_scores.py": "ee248e58622da52856fed3174b64e3fc7fdfa0abc5b666cc9d034e09e0756074",
+          "src/physics_priors/priors/encoding.py": "3d65bb6adc3f48cca22ceae27f1edfd66ed64af6322f083f2fa121a86bd9aa95",
+          "src/physics_priors/priors/history_katz.py": "3e659d0cdfface66e18e6aad885f80721ee9db3897746ec06b8593e81545f202",
+          "src/physics_priors/priors/_katz/back_off.py": "53ab594052793c1275d955012f1cee15bc2d24418a90d933bc93505afdf4f468",
+          "src/physics_priors/priors/_katz/good_turing.py": "ed1986afdbe5f0dc893a7fed28490fe29b168607fb2251c737f7b90e27d3ad1d"
+        },
+        "versions": {
+          "python": "3.12.3",
+          "numpy": "2.5.2",
+          "scipy": "1.18.1"
+        },
+        "histories": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "training_weights": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "mixture_shares": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "numeric_leaves": true,
+        "depth_token": false,
+        "design": "sixfold",
+        "split_sha256": "ad1a8c5b7a46a6eb039836da806e75b6b8351795bf60c9c0acfadde8ee575555",
+        "before_scores": "d18cbd359cfc849731547b8862051aa2b3c2fc9b0e3cc86ce2434a484fc9f4d0"
+      },
+      "receipt": {
+        "scores_sha256": "748d0fc1036c25767c0685775956bd3f2b183796b2a1865b65d95828c9e208b1",
+        "rows": 17822,
+        "protocol_sha256": "1cbab9bce12bff5dcbd86bdf36809ce6f4096481a694d59be77e46fe0c3c04c0",
+        "warnings_by_history": {},
+        "max_old_score_change": {
+          "1": 48.55848981736007,
+          "2": 44.24264597819316,
+          "3": 43.15452872845049,
+          "4": 59.523226133602975,
+          "5": 63.05164128993504,
+          "6": 59.55852904732827,
+          "7": 61.16368839463987,
+          "8": 61.268139780654,
+          "9": 61.267983826180966,
+          "10": 61.26990544770892,
+          "11": 61.27288869310744,
+          "12": 61.27436123692604,
+          "13": 61.27436123692604,
+          "14": 61.27436123692604
+        }
+      }
+    },
+    "holdout": {
+      "protocol": {
+        "old_roster_sha256": "971731468df032ed896d4d61a984e8fe85a924be7179631aba2e8d20a1eef5c6",
+        "roster_sha256": "f5520ecf53f6e75271aba76d1496a845aa429de4e441a0e294ea484f8a801a34",
+        "prefix_sha256": "6024fe188f974b9747cdf5c4bb60ce5b9c9b39ae0fc2e8b5fbe1cf229313d1af",
+        "prior_protocol_sha256": "f50d4262dcaae1526097096d721657d9436b379d031e020e930a57d123a5c508",
+        "catalogue": {
+          "data/catalog/feynman_lectures_v1.json": "e6a0e6bda3bf0973bb53b5d1b89f5b21c2409565c0d275e9818bca4b0a4e194b",
+          "data/catalog/feynman_lectures_v2.json": "3757f32d8be9f6790be62e790323c9b75aefca219ece00ca467e910bd882c298",
+          "data/catalog/feynman_lectures_v3.json": "74c12f3042b6c89e5025e1b4b82648a86a9432bc460a3e2ca13ff27e8fc15f09"
+        },
+        "corrected_ids": [
+          "flp1.20.6",
+          "flp1.20.7",
+          "flp1.20.u14",
+          "flp2.13.u36",
+          "flp2.26.36",
+          "flp2.26.u108"
+        ],
+        "changed_tree_ids": [
+          "flp1.20.u14"
+        ],
+        "code": {
+          "src/physics_priors/analysis/prior_refit.py": "88a16e25af9cd910600b2478402ce1403ac7132cf544d086cb5a692f5b12d2fd",
+          "src/physics_priors/analysis/prior_scores.py": "ee248e58622da52856fed3174b64e3fc7fdfa0abc5b666cc9d034e09e0756074",
+          "src/physics_priors/priors/encoding.py": "3d65bb6adc3f48cca22ceae27f1edfd66ed64af6322f083f2fa121a86bd9aa95",
+          "src/physics_priors/priors/history_katz.py": "3e659d0cdfface66e18e6aad885f80721ee9db3897746ec06b8593e81545f202",
+          "src/physics_priors/priors/_katz/back_off.py": "53ab594052793c1275d955012f1cee15bc2d24418a90d933bc93505afdf4f468",
+          "src/physics_priors/priors/_katz/good_turing.py": "ed1986afdbe5f0dc893a7fed28490fe29b168607fb2251c737f7b90e27d3ad1d"
+        },
+        "versions": {
+          "python": "3.12.3",
+          "numpy": "2.5.2",
+          "scipy": "1.18.1"
+        },
+        "histories": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "training_weights": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "mixture_shares": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "numeric_leaves": true,
+        "depth_token": false,
+        "design": "holdout",
+        "split_sha256": "a81a105490aba355148f53772d50fdc2c204940d8d80d575aeb979623d221fdb",
+        "before_scores": "dd7cdda340964d39486c584e5674b2619f24ec7adfa443bb528e241b91ed9714"
+      },
+      "receipt": {
+        "scores_sha256": "aba930815441c8116580f8a63508e532dc89e135d9312ad665d36fdf76cad935",
+        "rows": 2968,
+        "protocol_sha256": "82828d53e24a8f08119e0e9f699bd8456dfe557c2657a155fadb95caa92c5ff1",
+        "warnings_by_history": {},
+        "max_old_score_change": {
+          "1": 1.0945477939756891,
+          "2": 1.0664695365984294,
+          "3": 2.0320222081350785,
+          "4": 4.720466796724608,
+          "5": 4.9019275281806465,
+          "6": 5.070920194014732,
+          "7": 5.093366356091149,
+          "8": 5.095001345606448,
+          "9": 5.093718146162104,
+          "10": 5.093607552176955,
+          "11": 5.094070574218907,
+          "12": 5.0941756656045065,
+          "13": 5.0941756656045065,
+          "14": 5.0941756656045065
+        }
+      }
+    }
+  }
+}

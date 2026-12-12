@@ -1,8 +1,12 @@
+import json
 import unittest
 
 import numpy as np
 
-from physics_priors.analysis.sbi_intervals import interval_from_ensemble, ranked_counts, reference_summary
+from physics_priors.analysis.sbi_intervals import (
+    COLLECTIONS, interval_from_ensemble, ranked_counts, reference_summary,
+)
+from physics_priors.paths import ROOT
 
 
 class SBIIntervalTests(unittest.TestCase):
@@ -10,6 +14,16 @@ class SBIIntervalTests(unittest.TestCase):
         formulas, counts = ranked_counts("wiki")
         self.assertEqual(formulas, 41)
         self.assertEqual(counts.sum(), 549)
+
+    def test_reported_intervals_use_the_catalogue_rank_counts(self):
+        summary = ROOT / "results/exponential_fit/sbi_matched_comparison.json"
+        rows = json.loads(summary.read_text())["collections"]
+        self.assertEqual(set(rows), set(COLLECTIONS))
+        for name, catalogue in COLLECTIONS.items():
+            with self.subTest(collection=name):
+                formulas, counts = ranked_counts(catalogue)
+                self.assertEqual(rows[name]["formulas"], formulas)
+                np.testing.assert_array_equal(rows[name]["ranked_counts"], counts)
 
     def test_summary_keeps_the_reference_convention_for_one_and_two_ranks(self):
         single = reference_summary(np.array([50]))
