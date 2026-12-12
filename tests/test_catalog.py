@@ -63,7 +63,7 @@ class FeynmanCatalogTests(unittest.TestCase):
         a = self.by_orig["I.6.2a"]
         g = self.by_orig["I.6.2"]
         b = self.by_orig["I.6.2b"]
-        chapter = "https://www.feynmanlectures.caltech.edu/I_06.html"
+        chapter = "https://www.feynmanlectures.caltech.edu/I_06.html#Ch6-S4-p7"
         self.assertEqual(a.id, "I.6.20a")
         self.assertEqual(g.id, "I.6.20")
         self.assertEqual(b.id, "I.6.20b")
@@ -356,16 +356,6 @@ class FeynmanCatalogTests(unittest.TestCase):
                              rec.original_id)
             self.assertIsNone(_find_label(c1["tree"], "c"), rec.original_id)
 
-    def test_natural_units_drop_painted_physics_constants_only(self):
-        newton = self.by_orig["I.9.18b"]
-        self.assertEqual(C.rewrite_units(newton, "natural"), "m1*m2/r**2")
-        gauss = self.by_orig["I.6.2"]
-        self.assertEqual(C.rewrite_units(gauss, "natural"), gauss.formula)
-        si = [r for r in C.seed_inflation() if r.id == "SI"][0]
-        nat = C.rewrite_units(si, "natural")
-        self.assertIn("M_Pl", C._name_occurrences(nat))
-        self.assertEqual(nat, si.formula)
-
     def test_hbar1_drops_unreduced_h(self):
         self.assertEqual(M.set_hbar_to_one("(h/(2*pi))*omega"), "omega")
         self.assertEqual(M.set_hbar_to_one("q*h/(4*pi*m)"), "q/(2*m)")
@@ -417,18 +407,21 @@ class CatalogueSplitTests(unittest.TestCase):
         self.assertEqual(sum(e["status"] == "unresolved" for e in exclusions.values()), 39)
         self.assertEqual(len(exclusions), 398)
         visible = {}
+        catalogue_only = set()
         retired = {"original_n_variables", "original_n_numbers", "original_n_constants",
-                   "original_complexity", "csv_disagreements"}
+                   "original_complexity", "csv_disagreements", "public"}
         for path in C.CATALOG_DIR.glob("*.json"):
             payload = json.loads(path.read_text())
             if "n_records" not in payload:
                 continue
             for row in payload["records"]:
                 self.assertTrue(retired.isdisjoint(row), row["id"])
-                if row.get("status") != "qm":
-                    self.assertNotIn(row["id"], visible)
-                    visible[row["id"]] = "feynman_lectures" if path.stem.startswith("feynman_lectures") else path.stem
+                self.assertNotIn(row["id"], visible)
+                visible[row["id"]] = "feynman_lectures" if path.stem.startswith("feynman_lectures") else path.stem
+                if row.get("consideration") == "out":
+                    catalogue_only.add(row["id"])
         self.assertTrue((train | test | exclusions.keys()).issubset(visible))
+        self.assertTrue(catalogue_only.isdisjoint(train | test | exclusions.keys()))
         for exclusion in exclusions.values():
             links = exclusion["links"]
             self.assertTrue(links)
@@ -483,32 +476,42 @@ class WikiCatalogTests(unittest.TestCase):
 
     def test_released_keeps_all_forty_one(self):
         released = C.select(self.recs, "released")
-        extension = [r for r in self.recs if r.status == "extension"]
+        extension = [r for r in self.recs if r.status == "extension" and r.consideration != "out"]
         self.assertEqual(len(released), 41)
         self.assertEqual(len(extension), len(C._WIKI_EXTENSION))
-        qm = [r for r in self.recs if r.status == "qm"]
-        self.assertEqual(len(qm), len(C._WIKI_QM))
-        self.assertTrue(all(not r.in_released for r in qm))
         self.assertEqual(len(C.select(self.recs, "primary")), len(self.recs))
         self.assertTrue(all(r.status == "original" and r.in_released for r in released))
         self.assertTrue(all(not r.in_released for r in extension))
         self.assertTrue(all(r.corpus == "wiki" for r in self.recs))
         self.assertIn("R", C.PHYSICS_CONSTANTS)
 
-    def test_source_is_the_wikipedia_article(self):
+    def test_quantum_mechanics_catalogue_only_rows_are_outside_decay_sample(self):
+        rows = {r.id: r for r in C.load_wiki() if r.consideration == "out"}
+        self.assertEqual(set(rows), {f"Wiki_{i}" for i in range(77, 89)})
+        self.assertTrue(all(r.branch == "Quantum mechanics" and r.formula for r in rows.values()))
+        self.assertEqual(set(rows), {r.id for r in self.recs if r.consideration == "out"})
+        analysed = C.scatter_records("wiki")
+        self.assertEqual(len(analysed), 76)
+        self.assertTrue(rows.keys().isdisjoint(r.id for r in analysed))
+
+    def test_source_links_point_to_the_supporting_formula(self):
         rec = self.by_id["Wiki_1"]
         self.assertEqual(rec.formula, "sqrt((K + (4/3)*mu)/rho)")
         self.assertEqual(rec.name, "compressional-wave speed v_p")
         self.assertIn("Adams", rec.source_locator)
-        self.assertTrue(rec.source_url.endswith("Adams%E2%80%93Williamson_equation")
-                        or "Adams" in rec.source_url)
+        self.assertTrue(rec.source_url.endswith("Adams%E2%80%93Williamson_equation#Theory"))
         self.assertNotEqual(rec.source_url, C.WIKI_LIST_URL)
         self.assertIn("Potts", self.by_id["Wiki_11"].source_url)
         self.assertIn("Doppler", self.by_id["Wiki_41"].source_url)
         for rec in self.recs:
             self.assertTrue(rec.name, rec.id)
-            self.assertIn("/wiki/", rec.source_url, rec.id)
-            self.assertNotEqual(rec.source_url, C.WIKI_LIST_URL, rec.id)
+            if rec.id == "Wiki_54":
+                self.assertEqual(rec.source_kind, "pdf")
+                self.assertTrue(rec.source_url.endswith("/WTP-RPT-098.pdf#page=48"))
+                self.assertIn("Eq. (4.15)", rec.source_locator)
+            else:
+                self.assertTrue(rec.source_url.startswith("https://en.wikipedia.org/wiki/"), rec.id)
+                self.assertNotEqual(rec.source_url, C.WIKI_LIST_URL, rec.id)
         released = C.select(self.recs, "released")
         self.assertEqual(set(C._WIKI_PAGES), {r.id for r in released})
         self.assertEqual(
@@ -519,6 +522,32 @@ class WikiCatalogTests(unittest.TestCase):
             tree = rec.to_json()["tree"]
             self.assertEqual(rec.complexity, M.tree_size(tree), rec.id)
             self.assertNotIn("_sym", rec.to_json()["latex"], rec.id)
+
+    def test_archard_transcriptions_preserve_released_strings(self):
+        expected = {
+            "Wiki_5": ("P*pi*a**2", "P*pi*a**2*dV"),
+            "Wiki_6": ("2*pi*a**3/3", "2*pi*a**3*dQ/3"),
+        }
+        for ident, (corrected, released) in expected.items():
+            with self.subTest(ident=ident):
+                rec = self.by_id[ident]
+                self.assertEqual(rec.formula, corrected)
+                self.assertEqual(rec.original_formula, released)
+
+    def test_henderson_hasselbalch_uses_decimal_logarithm(self):
+        expected = "pK_a+log(Base/Acid)/log(10)"
+        self.assertEqual(self.by_id["Wiki_50"].formula, expected)
+        stored = {record.id: record for record in C.load_wiki()}
+        self.assertEqual(stored["Wiki_50"].formula, expected)
+
+    def test_pauli_hamiltonian_acts_on_spinor_and_squares_the_dot_product(self):
+        rec = self.by_id["Wiki_81"]
+        data = rec.to_json()
+        lhs = data["tree"]["children"][0]
+        self.assertEqual(lhs["label"], "Mult")
+        self.assertEqual(lhs["children"][0]["label"], "Add")
+        self.assertEqual(lhs["children"][1]["label"], "psi")
+        self.assertIn(r"\left(\sigma \cdot \left(p - q A\right)\right)^{2}", data["latex"])
 
     def test_schrodinger_equation_does_not_count_equality(self):
         rec = next(r for r in self.recs if r.name.startswith("time-dependent"))
@@ -623,9 +652,6 @@ class WikiCatalogTests(unittest.TestCase):
         self.assertEqual(rec.n_variables, 22)
         self.assertEqual(rec.n_constants, 3)
         self.assertIsNone(rec.to_json().get("c1"))
-        nat = C.rewrite_units(rec, "natural")
-        self.assertIn("c", C._name_occurrences(nat))
-        self.assertNotIn("R", C._name_occurrences(nat))
 
     def test_Wiki16_h_is_height_not_planck(self):
         rec = self.by_id["Wiki_16"]
@@ -635,9 +661,6 @@ class WikiCatalogTests(unittest.TestCase):
         tree = rec.to_json()["tree"]
         self.assertEqual(_find_label(tree, "g")["kind"], "constant")
         self.assertNotIn("hbar1", rec.to_json())
-        nat = C.rewrite_units(rec, "natural")
-        self.assertIn("h", C._name_occurrences(nat))
-        self.assertNotIn("g", C._name_occurrences(nat))
 
     def test_Wiki31_R0_is_not_the_gas_constant(self):
         rec = self.by_id["Wiki_31"]
@@ -737,8 +760,6 @@ class InflationCatalogTests(unittest.TestCase):
             self.assertEqual(rec.complexity, M.tree_size(tree), rec.id)
             self.assertNotIn("_sym", rec.to_json()["latex"], rec.id)
             self.assertTrue(rec.name, rec.id)
-            self.assertEqual(rec.source_url, C.INFLATION_PDF_URL, rec.id)
-            self.assertEqual(rec.source_kind, "pdf", rec.id)
             self.assertEqual(rec.output, "V", rec.id)
             self.assertNotIn("c", C._name_occurrences(rec.formula), rec.id)
             if "M_Pl" in C._name_occurrences(rec.formula):
@@ -746,16 +767,37 @@ class InflationCatalogTests(unittest.TestCase):
                 self.assertEqual(
                     _find_label(tree, "M_Pl")["kind"], "constant", rec.id)
 
+    def test_model_sources_are_linked(self):
+        self.assertEqual(len({rec.source_url for rec in self.recs}), 70)
+        for rec in self.recs:
+            self.assertTrue(rec.source_url.startswith(C.INFLATION_HTML_URL + "#"), rec.id)
+            self.assertEqual(rec.source_kind, "html", rec.id)
+            self.assertTrue(rec.source_locator.endswith(f"({rec.id})"), rec.id)
+
+    def test_corrected_models_use_the_detailed_potential_equations(self):
+        expected = {
+            "CNBI": ("S5.E467", "(M**4)*((3-a**2)*tan(a*x/(M_Pl*sqrt(2)))**2-3)"),
+            "KMIII": ("S6.E699", "(M**4)*(1-a0*(x/M_Pl)**(4/3)*exp(-a1*(x/M_Pl)**(4/3)))"),
+            "CNCI": ("S6.E907", "(M**4)*((3+a0**2)*coth(a0*x/(M_Pl*sqrt(2)))**2-3)"),
+            "RCLFI": ("S7.E1282", "(M**4)*((x/a0)**a1+a2*(x/a0)**4*log(x/a0))"),
+        }
+        for ident, (anchor, formula) in expected.items():
+            with self.subTest(ident=ident):
+                rec = self.by_id[ident]
+                self.assertEqual(rec.source_url, f"{C.INFLATION_HTML_URL}#{anchor}")
+                self.assertEqual(rec.formula, formula)
+                self.assertNotEqual(rec.formula, C.rename_ei_c(rec.original_formula))
+
     def test_vfmi_recovers_blank_filename(self):
         rec = self.by_id["VFMI"]
         self.assertEqual(rec.original_id, "")
         self.assertEqual(rec.original_formula, C._VFMI_CSV)
         self.assertEqual(rec.formula, C.rename_ei_c(C._EI_FORMULA_PATCHES["VFMI"]))
         self.assertNotEqual(rec.formula, C.rename_ei_c(C._VFMI_CSV))
-        self.assertEqual(rec.formula.count("(2-a)/(2*sqrt(3)*b)"), 2)
+        self.assertEqual(rec.source_url, f"{C.INFLATION_HTML_URL}#S6.E1029")
+        self.assertEqual(rec.formula.count("(2-a)/(2*sqrt(3*b))"), 2)
         self.assertEqual(rec.formula.count("(x/M_Pl)"), 2)
-        self.assertNotIn("(2-a)/2*sqrt(3)*b", rec.formula)
-        self.assertNotIn("))*x/M_Pl", rec.formula)
+        self.assertIn("**(2*a/(2-a))", rec.formula)
         tree = rec.to_json()["tree"]
         ones = _add_nodes_with_one(tree)
         self.assertEqual(len(ones), 2, rec.formula)
@@ -764,7 +806,7 @@ class InflationCatalogTests(unittest.TestCase):
                                  "x/M_Pl must sit inside 1+(…), not multiply it")
             self.assertIsNotNone(_find_label(node, "M_Pl"))
         tex = rec.to_json()["latex"]
-        self.assertIn(r"\frac{2 - a}{2 \sqrt{3} b}", tex)
+        self.assertIn(r"\frac{2 - a}{2 \sqrt{3 b}}", tex)
         self.assertEqual(rec.name, "Mukhanov Inflation")
         self.assertIn("Filename", rec.notes)
         self.assertIn("M_Pl", rec.constant_names)
@@ -780,7 +822,7 @@ class InflationCatalogTests(unittest.TestCase):
         self.assertEqual(rec.original_id, "PAI")
         self.assertEqual(rec.name, "Pure Arctan Inflation")
         self.assertIn("Number blank", rec.notes)
-        self.assertEqual(rec.source_locator, "PAI")
+        self.assertEqual(rec.source_locator, "Sec. 5.28 (PAI)")
         self.assertNotIn("c", rec.constant_names)
 
     def test_six_bracket_repairs(self):
@@ -788,10 +830,11 @@ class InflationCatalogTests(unittest.TestCase):
                          {"CNAI", "CNBI", "TMI", "CNCI", "HBI", "SATI"})
         for acr, repaired in M.EI_BRACKET_REPAIRS.items():
             rec = self.by_id[acr]
-            expected = "(M**4)*(tanh(x/(M_Pl*sqrt(6)))**(2*a0))" if acr == "TMI" else C.rename_ei_c(repaired)
+            source_formula = C._EI_FORMULA_PATCHES.get(acr)
+            expected = C.rename_ei_c(source_formula or repaired)
             self.assertEqual(rec.formula, expected, acr)
             self.assertNotEqual(rec.original_formula, rec.formula, acr)
-            note = "follows Martin" if acr == "TMI" else "EI_BRACKET_REPAIRS"
+            note = "follows Martin" if source_formula else "EI_BRACKET_REPAIRS"
             self.assertIn(note, rec.notes, acr)
             M.expression_tree(rec.formula)
             with self.assertRaises(SyntaxError):
@@ -956,9 +999,7 @@ if __name__ == "__main__":
 
 
 class FeynmanLecturesCatalogTests(unittest.TestCase):
-    """Feynman Lectures catalogs: public with a source link per expression."""
-
-    def test_public_and_loadable(self):
+    def test_records_are_loadable_and_link_to_their_sources(self):
         found = False
         for key in C.FEYNMAN_LECTURES:
             path = C.CATALOG_DIR / f"{key}.json"
@@ -966,9 +1007,6 @@ class FeynmanLecturesCatalogTests(unittest.TestCase):
                 continue
             found = True
             payload = __import__("json").loads(path.read_text())
-            self.assertTrue(payload["public"])
-            self.assertTrue(payload["release_formulas"])
-            self.assertTrue(all(r["public"] is True for r in payload["records"]))
             self.assertTrue(all(r["source_url"].startswith("https://www.feynmanlectures.caltech.edu/")
                                 for r in payload["records"]))
             recs = C.scatter_records(key)

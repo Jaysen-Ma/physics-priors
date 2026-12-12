@@ -616,7 +616,7 @@
     }
 
     function splitDetail(r) {
-      if (!r.split) return "Outside the 1,090 formulas considered for this study.";
+      if (!r.split) return "Outside the 1,090-formula prior comparison.";
       const role = {train: "Train", test: "Test", excluded: "Excluded", withheld: "Withheld"}[r.split];
       const tag = "<span class='chip " + esc(r.split) + "'>" + role + "</span> ";
       if (r.split === "train") return tag + "Used to train the pooled and branch-dependent priors.";
@@ -631,6 +631,19 @@
           esc(link.reason) + alternative + "</li>";
       });
       return tag + summary + "<ul class='training-links'>" + links.join("") + "</ul>";
+    }
+
+    function analysisDetail(r) {
+      if (r.consideration === "out") {
+        return r.split ? "Excluded from the decay-rate analysis."
+          : "Catalogue only. Excluded from the decay-rate and prior analyses.";
+      }
+      if (r.corpus.startsWith("feynman_lectures_") && !r.branches && !r.split) {
+        return r.benchmark_overlap
+          ? "Catalogue only. The analysis uses the corresponding benchmark equation."
+          : "Catalogue only. Outside the expressions selected for the expanded Feynman analysis.";
+      }
+      return "";
     }
 
     function renderStage(r) {
@@ -655,6 +668,7 @@
       const formula = displayFormula(r);
       const relation = {equals: "=", approx: "≈", proportional: "∝", rhs: "="}[r.relation];
       const written = relation ? [r.output, relation, formula].join(" ") : formula;
+      const analysis = analysisDetail(r);
       function tallyCell(label, value) {
         return "<div><span class='lbl'>" + label + "</span> " +
           "<span class='n'>" + esc(value) + "</span></div>";
@@ -677,7 +691,8 @@
         "<div class='counts' id='counts'></div>" +
         "<div class='tree-wrap' id='tree'></div>" +
         "<dl>" +
-          kv("Retrospective discovery study", splitDetail(r)) +
+          (analysis ? kv("Use in the analyses", analysis) : "") +
+          (r.split || !analysis ? kv("Retrospective discovery study", splitDetail(r)) : "") +
           kv("Output", esc(r.output || "—")) +
           kv("Family", family) +
           kv("Physics branches", esc(displayBranches(r).join(", ") || r.outside || "—")) +
@@ -867,7 +882,7 @@
     function loadPool() {
       if (pool) return Promise.resolve(pool);
       return Promise.all(POOL_CORPORA.map(loadCatalog)).then(datas => {
-        pool = datas.flatMap(d => (d.records || []).filter(r => r.status !== "qm"));
+        pool = datas.flatMap(d => d.records || []);
         return pool;
       });
     }
@@ -924,7 +939,7 @@
       document.getElementById("count").textContent = "loading…";
       return loadCatalog(name).then(data => {
         if (request !== viewRequest) return;
-        records = (data.records || []).filter(r => r.status !== "qm");
+        records = data.records || [];
         syncBoard(data);
         expanded.clear();
         if (name === "feynman") expanded.add("I.6.20");

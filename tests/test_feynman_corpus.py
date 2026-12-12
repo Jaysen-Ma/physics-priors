@@ -6,7 +6,7 @@ from pathlib import Path
 import unittest
 
 from physics_priors.analysis.exponential_bootstrap import matrix_from_entries
-from physics_priors.catalog import CATALOG_DIR, record_as_entry
+from physics_priors.catalog import CATALOG_DIR, feynman_source_locations, record_as_entry
 from physics_priors.catalog_tools import feynman
 from physics_priors.exponential_fit import fit_exponential
 from physics_priors.paths import ROOT
@@ -45,6 +45,23 @@ class FeynmanCorpusTests(unittest.TestCase):
         self.assertIn("QM", labels["branches"])
         self.assertEqual((meta["volume"], meta["chapter"]), ("III", 9))
 
+    def test_source_locations_cover_all_four_collections(self):
+        locations = feynman_source_locations()
+        rows = {
+            record["id"]: record
+            for corpus in ("feynman", "feynman_lectures_v1", "feynman_lectures_v2", "feynman_lectures_v3")
+            for record in json.loads((CATALOG_DIR / f"{corpus}.json").read_text())["records"]
+        }
+        self.assertCountEqual(locations, rows)
+        for ident, (fragment, locator) in locations.items():
+            with self.subTest(ident=ident):
+                self.assertRegex(fragment, r"^Ch\d+-(?:S\d+-p\d+|T\d+)$")
+                self.assertTrue(rows[ident]["source_url"].endswith(f"#{fragment}"))
+                if locator:
+                    self.assertEqual(rows[ident]["source_locator"], locator)
+        self.assertEqual(locations["flp2.26.u35"][0], "Ch26-T1")
+        self.assertEqual(locations["I.48.2"][1], "Eq. (48.20), relativistic energy")
+
     def test_label_file_must_cover_every_formula(self):
         rows, _, _ = feynman.corpus_records()
         labels = json.loads(feynman.LABELS.read_text())
@@ -74,7 +91,7 @@ class FeynmanCorpusTests(unittest.TestCase):
 
     def test_branch_beta(self):
         counts = matrix_from_entries([record_as_entry(r) for r, _, _ in self.rows])
-        want = {"QM": 0.3279, "EM": 0.3537, "Waves+optics": 0.3479, "Mechanics": 0.3685,
+        want = {"QM": 0.3279, "EM": 0.3537, "Waves+optics": 0.3479, "Mechanics": 0.3668,
                 "Thermo": 0.399, "Fluid+continuum": 0.406}
         for k, b in want.items():
             result = fit_exponential(counts[self.groups[k]].sum(axis=0))

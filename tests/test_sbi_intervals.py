@@ -9,7 +9,7 @@ class SBIIntervalTests(unittest.TestCase):
     def test_catalogue_comparison_uses_the_released_wikipedia_subset(self):
         formulas, counts = ranked_counts("wiki")
         self.assertEqual(formulas, 41)
-        self.assertEqual(counts.sum(), 553)
+        self.assertEqual(counts.sum(), 549)
 
     def test_summary_keeps_the_reference_convention_for_one_and_two_ranks(self):
         single = reference_summary(np.array([50]))

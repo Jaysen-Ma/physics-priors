@@ -60,7 +60,7 @@ flp3.6.u20,III,replace,symbol_name,-mup,,final RHS is -mu'; prime dropped (count
 flp3.21.u78,III,replace,function_application,J_0*(sin(delta_0 + q*V_0*t/hbar) + q*v*sin(omega*t)*cos(delta_0 + q*V_0*t/hbar)/(hbar*omega)),,J_0[...] is J_0 times the bracket; it was parsed as a Bessel function
 flp3.14.13,III,constants,constant_misclassified,,kappa,κ here is Boltzmann's constant (κT)
 flp3.14.14,III,constants,constant_misclassified,,kappa,κ here is Boltzmann's constant (κT)
-flp1.20.u14,I,replace,parse_error,(x*cos(theta) + y*sin(theta))*(F_y*cos(theta) - F_x*sin(theta)),,spurious [t] marker parsed as a factor t
+flp1.20.u14,I,replace,truncated_row,(x*cos(theta)+y*sin(theta))*(F_y*cos(theta)-F_x*sin(theta))-(y*cos(theta)-x*sin(theta))*(F_x*cos(theta)+F_y*sin(theta)),,Restore both products of Eq. (20.5) and omit the TeX alignment marker.
 flp1.29.3,I,replace,parse_error,-q*sin(theta)*a_0*cos(omega*(t - r/c))/(4*pi*epsilon_0*r*c**2),,retarded-time argument mis-parsed; use the displayed expression
 flp1.31.3,I,replace,function_application,E_0*cos(omega*(t - z/c)),,cos ω(t−z/c) parsed as cos(ω)·(t−z/c)
 flp1.28.6,I,replace,function_application,-q*a_x/(4*pi*epsilon_0*c**2*r),,"a_x(t−r/c) is a retarded function value, parsed as a product"
@@ -84,3 +84,15 @@ flp2.8.29,II,replace,function_application,(q_1*phi_1 + q_2*phi_2)/2,,"phi(1), ph
 flp2.31.8,II,replace,symbol_name,(alpha_x_x*E_x**2 + (alpha_x_y + alpha_y_x)*E_x*E_y + alpha_y_y*E_y**2)/2,,"index order lost: alpha_yx became alpha_xy, which sympy would merge"
 flp2.11.26,II,exclude,implicit_equation,,,Polarization P occurs on both sides; equation 11.27 supplies the explicit form.
 flp2.32.u51,II,exclude,implicit_equation,,,Polarization P occurs on both sides; this repeats the implicit relation in equation II.11.26.
+flp1.20.6,I,replace,subscript_order,tau_y_z*cos(theta) + tau_z_x*sin(theta),,Eq. (20.6) uses tau_zx = z F_x - x F_z.
+flp1.20.7,I,replace,subscript_order,tau_z_x*cos(theta) - tau_y_z*sin(theta),,Eq. (20.7) uses tau_zx = z F_x - x F_z.
+flp2.13.25,II,replace,dropped_prime,rhop_m/(sqrt(1 - v**2/(c**2))),,Eq. (13.25) uses the negative charge density in the primed frame on the right.
+flp2.13.u36,II,replace,dropped_prime,rhop_p + rhop_m,,The total charge density in the primed frame adds two primed charge densities.
+flp2.26.u33,II,replace,subscript_order,-F_y_x,,The field tensor is antisymmetric. The source has F_xy = -F_yx.
+flp2.26.u35,II,replace,subscript_order,-F_nu_mu,,The field tensor is antisymmetric. The source has F_munu = -F_numu.
+flp2.26.u56,II,replace,subscript_order,((T_x_y*cos(theta)**2 - T_x_x*cos(theta)*sin(theta)) + T_y_y*(sin(theta)*cos(theta))) - T_y_x*sin(theta)**2,,The final term uses T_yx. The tensor T_ij = a_i b_j need not be symmetric.
+flp2.26.u108,II,replace,subscript_order,(q*((u_t*F_x_t - u_y*F_x_y) - u_z*F_x_z)),,The source uses F_xt in the term with u_t.
+flp2.26.36,II,replace,subscript_order,(q*(((u_t*F_x_t - u_x*F_x_x) - u_y*F_x_y) - u_z*F_x_z)),,Eq. (26.36) uses F_xt in the term with u_t.
+flp2.31.4.r2,II,replace,subscript_order,(alpha_y_x*E_x + alpha_y_y*E_y) + alpha_y_z*E_z,,The first index of the polarizability coefficient is the output polarization direction.
+flp2.31.4.r3,II,replace,subscript_order,(alpha_z_x*E_x + alpha_z_y*E_y) + alpha_z_z*E_z,,The first index of the polarizability coefficient is the output polarization direction.
+flp2.31.u51,II,replace,subscript_order,-tau_j_i,,The source defines the antisymmetric torque tensor by tau_ij = -tau_ji.

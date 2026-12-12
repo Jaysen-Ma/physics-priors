@@ -2,8 +2,7 @@
   "released_csv": "physics-formulae-patterns/data/Wiki.csv",
   "released_repo": "https://github.com/andrei-const/physics-formulae-patterns",
   "released_commit": "2aa199b5a1d210dacd122f97c3e8086d3e54f752",
-  "source_kind": "html",
-  "source_url_note": "per-record Wikipedia article, not the named-equations list",
+  "source_url_note": "Per-record source, with the relevant section or PDF page where available.",
   "board_url": "https://en.wikipedia.org/wiki/List_of_scientific_equations_named_after_people",
   "board_label": "named-equations list",
   "corpus": "wiki",
@@ -31,7 +30,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Adams%E2%80%93Williamson_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Adams%E2%80%93Williamson_equation#Theory",
       "source_locator": "Adams–Williamson equation",
       "notes": "",
       "name": "compressional-wave speed v_p",
@@ -39,7 +38,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Continuum mechanics",
-      "public": true,
       "tree": {
         "label": "sqrt",
         "arity": "unary",
@@ -124,7 +122,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Adams%E2%80%93Williamson_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Adams%E2%80%93Williamson_equation#Theory",
       "source_locator": "Adams–Williamson equation",
       "notes": "",
       "name": "shear-wave speed v_s",
@@ -132,7 +130,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Continuum mechanics",
-      "public": true,
       "tree": {
         "label": "sqrt",
         "arity": "unary",
@@ -178,7 +175,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Adams%E2%80%93Williamson_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Adams%E2%80%93Williamson_equation#Theory",
       "source_locator": "Adams–Williamson equation",
       "notes": "",
       "name": "seismic parameter Φ",
@@ -186,7 +183,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Continuum mechanics",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -265,7 +261,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Archard_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Archard_equation#Equation",
       "source_locator": "Archard equation",
       "notes": "",
       "name": "wear volume Q",
@@ -273,7 +269,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "wear",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -325,28 +320,27 @@
       "corpus": "wiki",
       "original_id": "Wiki_5",
       "id": "Wiki_5",
-      "formula": "P*pi*a**2*dV",
+      "formula": "P*pi*a**2",
       "original_formula": "P*pi*a**2*dV",
       "output": null,
-      "n_variables": 3,
+      "n_variables": 2,
       "n_numbers": 0,
       "n_constants": 1,
-      "complexity": 8,
+      "complexity": 6,
       "status": "original",
       "family": null,
       "family_role": null,
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Archard_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Archard_equation#Derivation",
       "source_locator": "Archard equation",
-      "notes": "",
+      "notes": "The source gives the load at one contact, δW = Pπa².",
       "name": "δW = P π a²",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "wear",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -358,75 +352,61 @@
             "kind": "op",
             "children": [
               {
-                "label": "Mult",
-                "arity": "binary",
-                "kind": "op",
-                "children": [
-                  {
-                    "label": "P",
-                    "arity": "nullary",
-                    "kind": "variable",
-                    "children": []
-                  },
-                  {
-                    "label": "pi",
-                    "arity": "nullary",
-                    "kind": "constant",
-                    "children": []
-                  }
-                ]
+                "label": "P",
+                "arity": "nullary",
+                "kind": "variable",
+                "children": []
               },
               {
-                "label": "Pow2",
-                "arity": "unary",
-                "kind": "op",
-                "children": [
-                  {
-                    "label": "a",
-                    "arity": "nullary",
-                    "kind": "variable",
-                    "children": []
-                  }
-                ]
+                "label": "pi",
+                "arity": "nullary",
+                "kind": "constant",
+                "children": []
               }
             ]
           },
           {
-            "label": "dV",
-            "arity": "nullary",
-            "kind": "variable",
-            "children": []
+            "label": "Pow2",
+            "arity": "unary",
+            "kind": "op",
+            "children": [
+              {
+                "label": "a",
+                "arity": "nullary",
+                "kind": "variable",
+                "children": []
+              }
+            ]
           }
         ]
       },
-      "latex": "P \\pi a^{2} dV"
+      "latex": "P \\pi a^{2}"
     },
     {
       "corpus": "wiki",
       "original_id": "Wiki_6",
       "id": "Wiki_6",
-      "formula": "2*pi*a**3*dQ/3",
+      "formula": "2*pi*a**3/3",
       "original_formula": "2*pi*a**3*dQ/3",
       "output": null,
-      "n_variables": 2,
+      "n_variables": 1,
       "n_numbers": 2,
       "n_constants": 1,
-      "complexity": 10,
+      "complexity": 8,
       "status": "original",
       "family": null,
       "family_role": null,
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Archard_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Archard_equation#Derivation",
       "source_locator": "Archard equation",
-      "notes": "",
+      "notes": "The source gives the volume of one hemispherical wear particle.",
       "name": "δV = (2/3) π a³",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "wear",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -443,44 +423,31 @@
                 "kind": "op",
                 "children": [
                   {
-                    "label": "Mult",
-                    "arity": "binary",
-                    "kind": "op",
-                    "children": [
-                      {
-                        "label": "2",
-                        "arity": "nullary",
-                        "kind": "number",
-                        "children": []
-                      },
-                      {
-                        "label": "pi",
-                        "arity": "nullary",
-                        "kind": "constant",
-                        "children": []
-                      }
-                    ]
+                    "label": "2",
+                    "arity": "nullary",
+                    "kind": "number",
+                    "children": []
                   },
                   {
-                    "label": "Pow3",
-                    "arity": "unary",
-                    "kind": "op",
-                    "children": [
-                      {
-                        "label": "a",
-                        "arity": "nullary",
-                        "kind": "variable",
-                        "children": []
-                      }
-                    ]
+                    "label": "pi",
+                    "arity": "nullary",
+                    "kind": "constant",
+                    "children": []
                   }
                 ]
               },
               {
-                "label": "dQ",
-                "arity": "nullary",
-                "kind": "variable",
-                "children": []
+                "label": "Pow3",
+                "arity": "unary",
+                "kind": "op",
+                "children": [
+                  {
+                    "label": "a",
+                    "arity": "nullary",
+                    "kind": "variable",
+                    "children": []
+                  }
+                ]
               }
             ]
           },
@@ -492,7 +459,7 @@
           }
         ]
       },
-      "latex": "\\frac{2 \\pi a^{3} dQ}{3}"
+      "latex": "\\frac{2 \\pi a^{3}}{3}"
     },
     {
       "corpus": "wiki",
@@ -511,7 +478,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Arrhenius_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Arrhenius_equation#Formulation",
       "source_locator": "Arrhenius equation",
       "notes": "Arrhenius rate law. R is the molar gas constant.",
       "name": "Arrhenius rate",
@@ -521,7 +488,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "chemical kinetics",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -600,7 +566,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Arrhenius_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Arrhenius_equation#Modified_Arrhenius_equation",
       "source_locator": "Arrhenius equation",
       "notes": "Modified Arrhenius. R is the gas constant.",
       "name": "modified Arrhenius",
@@ -610,7 +576,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "chemical kinetics",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -728,7 +693,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Arrhenius_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Arrhenius_equation#Modified_Arrhenius_equation",
       "source_locator": "Arrhenius equation",
       "notes": "Stretched Arrhenius. R is the gas constant.",
       "name": "stretched Arrhenius",
@@ -738,7 +703,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "chemical kinetics",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -830,7 +794,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Eyring_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Eyring_equation#General_form",
       "source_locator": "Eyring equation",
       "notes": "The Gibbs energy of activation has a negative sign in the Eyring exponent (IUPAC Gold Book T06470). R is the gas constant.",
       "name": "Eyring rate",
@@ -842,7 +806,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1057,7 +1020,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Potts_model",
+      "source_url": "https://en.wikipedia.org/wiki/Potts_model#Partition_function_and_measure",
       "source_locator": "Potts model",
       "notes": "Potts Helmholtz A_n = -kT log Z_n. CSV `k` is Boltzmann's constant; catalog uses Feynman `kb` (k_b). Avrami Wiki_12 keeps `k` as a rate.",
       "name": "Helmholtz A = −kT log Z",
@@ -1067,7 +1030,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Thermodynamics and kinetic theory",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1133,7 +1095,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Avrami_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Avrami_equation#Derivation",
       "source_locator": "Avrami equation",
       "notes": "",
       "name": "Avrami / KJMA",
@@ -1141,7 +1103,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "phase-change kinetics",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -1220,7 +1181,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Benedict%E2%80%93Webb%E2%80%93Rubin_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Benedict%E2%80%93Webb%E2%80%93Rubin_equation#The_original_BWR_equation",
       "source_locator": "Benedict–Webb–Rubin equation",
       "notes": "Benedict–Webb–Rubin. R is the gas constant (three occurrences). CSV `c` is a BWR parameter, not the speed of light.",
       "name": "BWR equation of state",
@@ -1232,7 +1193,6 @@
       ],
       "consideration": "",
       "branch": "Thermodynamics and kinetic theory",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -1659,7 +1619,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle",
+      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle#Incompressible_flow_equation",
       "source_locator": "Bernoulli's principle",
       "notes": "",
       "name": "Bernoulli energy",
@@ -1667,7 +1627,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -1752,7 +1711,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle",
+      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle#Incompressible_flow_equation",
       "source_locator": "Bernoulli's principle",
       "notes": "",
       "name": "steady-flow Bernoulli",
@@ -1762,7 +1721,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -1873,7 +1831,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle",
+      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle#Incompressible_flow_equation",
       "source_locator": "Bernoulli's principle",
       "notes": "Bernoulli / hydrostatic q + ρ g h. `h` is a height, not Planck's constant; `g` is gravity.",
       "name": "q + ρgh",
@@ -1885,7 +1843,6 @@
       ],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -1950,7 +1907,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle",
+      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle#Incompressible_flow_equation",
       "source_locator": "Bernoulli's principle",
       "notes": "",
       "name": "hydrostatic p₀ + ρgz",
@@ -1960,7 +1917,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -2025,7 +1981,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle",
+      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle#Incompressible_flow_equation",
       "source_locator": "Bernoulli's principle",
       "notes": "",
       "name": "dynamic pressure ρv²/2",
@@ -2033,7 +1989,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -2092,7 +2047,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle",
+      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle#Incompressible_flow_equation",
       "source_locator": "Bernoulli's principle",
       "notes": "",
       "name": "piezometric head",
@@ -2102,7 +2057,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -2167,7 +2121,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle",
+      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle#Incompressible_flow_equation",
       "source_locator": "Bernoulli's principle",
       "notes": "",
       "name": "Bernoulli head",
@@ -2177,7 +2131,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -2288,7 +2241,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle",
+      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle#Compressible_flow_in_fluid_dynamics",
       "source_locator": "Bernoulli's principle",
       "notes": "",
       "name": "compressible Bernoulli",
@@ -2298,7 +2251,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -2435,7 +2387,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle",
+      "source_url": "https://en.wikipedia.org/wiki/Bernoulli's_principle#Compressible_flow_in_thermodynamics",
       "source_locator": "Bernoulli's principle",
       "notes": "",
       "name": "Bernoulli + enthalpy",
@@ -2443,7 +2395,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -2515,7 +2466,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Birch%E2%80%93Murnaghan_equation_of_state",
+      "source_url": "https://en.wikipedia.org/wiki/Birch%E2%80%93Murnaghan_equation_of_state#Expressions_for_the_equation_of_state",
       "source_locator": "Birch–Murnaghan equation of state",
       "notes": "",
       "name": "third-order P(V)",
@@ -2523,7 +2474,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Continuum mechanics",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2809,7 +2759,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Birch%E2%80%93Murnaghan_equation_of_state",
+      "source_url": "https://en.wikipedia.org/wiki/Birch%E2%80%93Murnaghan_equation_of_state#Expressions_for_the_equation_of_state",
       "source_locator": "Birch–Murnaghan equation of state",
       "notes": "",
       "name": "Eulerian strain f",
@@ -2817,7 +2767,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Continuum mechanics",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2928,7 +2877,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Birch%E2%80%93Murnaghan_equation_of_state",
+      "source_url": "https://en.wikipedia.org/wiki/Birch%E2%80%93Murnaghan_equation_of_state#Expressions_for_the_equation_of_state",
       "source_locator": "Birch–Murnaghan equation of state",
       "notes": "",
       "name": "internal energy E(V)",
@@ -2936,7 +2885,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Continuum mechanics",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -3259,7 +3207,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "reliability",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3364,7 +3311,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Blaney%E2%80%93Criddle_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Blaney%E2%80%93Criddle_equation#Equation",
       "source_locator": "Blaney–Criddle equation",
       "notes": "",
       "name": "reference evapotranspiration",
@@ -3372,7 +3319,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "hydrology",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3437,7 +3383,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Borda%E2%80%93Carnot_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Borda%E2%80%93Carnot_equation#Sudden_expansion_of_a_pipe",
       "source_locator": "Borda–Carnot equation",
       "notes": "",
       "name": "head loss ΔE",
@@ -3445,7 +3391,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3550,7 +3495,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Borda%E2%80%93Carnot_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Borda%E2%80%93Carnot_equation#Sudden_expansion_of_a_pipe",
       "source_locator": "Borda–Carnot equation",
       "notes": "",
       "name": "ΔH = ΔE/(ρg)",
@@ -3560,7 +3505,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -3612,7 +3556,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation#Changes_of_basis",
       "source_locator": "Schrödinger equation",
       "notes": "",
       "name": "H = p²/2m + V",
@@ -3620,7 +3564,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Quantum mechanics",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -3700,7 +3643,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "empirical thermometry",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3857,7 +3799,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Carothers_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Carothers_equation#Linear_polymers%3A_one_monomer_in_excess",
       "source_locator": "Carothers equation",
       "notes": "",
       "name": "degree of polymerization",
@@ -3865,7 +3807,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "polymer chemistry",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -3969,7 +3910,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Cauchy's_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Cauchy's_equation#Formulation",
       "source_locator": "Cauchy's equation",
       "notes": "",
       "name": "n(λ) dispersion",
@@ -3977,7 +3918,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Waves and optics",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -4069,7 +4009,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Ces%C3%A0ro_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Ces%C3%A0ro_equation#Examples",
       "source_locator": "Cesàro equation",
       "notes": "",
       "name": "κ = C/s",
@@ -4077,7 +4017,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "geometry",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -4116,7 +4055,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Ces%C3%A0ro_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Ces%C3%A0ro_equation#Examples",
       "source_locator": "Cesàro equation",
       "notes": "",
       "name": "κ = C/√s",
@@ -4124,7 +4063,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "geometry",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -4170,7 +4108,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Ces%C3%A0ro_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Ces%C3%A0ro_equation#Examples",
       "source_locator": "Cesàro equation",
       "notes": "",
       "name": "κ = Cs",
@@ -4178,7 +4116,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "geometry",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4217,7 +4154,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Ces%C3%A0ro_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Ces%C3%A0ro_equation#Examples",
       "source_locator": "Cesàro equation",
       "notes": "",
       "name": "κ = a/(s²+a²)",
@@ -4225,7 +4162,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "geometry",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -4291,7 +4227,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Churchill%E2%80%93Bernstein_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Churchill%E2%80%93Bernstein_equation#Heat_transfer_definition",
       "source_locator": "Churchill–Bernstein equation",
       "notes": "",
       "name": "Nusselt number",
@@ -4299,7 +4235,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "empirical heat-transfer correlation",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -4579,7 +4514,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Darcy%E2%80%93Weisbach_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Darcy%E2%80%93Weisbach_equation#Pressure-loss_equation",
       "source_locator": "Darcy–Weisbach equation",
       "notes": "",
       "name": "pipe pressure drop",
@@ -4587,7 +4522,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -4685,7 +4619,7 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Debye%E2%80%93H%C3%BCckel_theory",
+      "source_url": "https://en.wikipedia.org/wiki/Debye%E2%80%93H%C3%BCckel_theory#Mathematical_development",
       "source_locator": "Debye–Hückel theory",
       "notes": "Debye–Hückel. CSV `kB` renamed to Feynman `kb`.",
       "name": "activity coefficient",
@@ -4696,7 +4630,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "electrolyte theory",
-      "public": true,
       "tree": {
         "label": "exp",
         "arity": "unary",
@@ -4854,17 +4787,16 @@
       "representative": true,
       "in_released": true,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Doppler_effect",
+      "source_url": "https://en.wikipedia.org/wiki/Doppler_effect#General",
       "source_locator": "Doppler effect",
-      "notes": "",
-      "name": "moving source, stationary observer",
+      "notes": "D_v is positive for an observer moving toward the source. The moving-source interpretation uses a first-order approximation.",
+      "name": "moving observer, stationary source",
       "constant_names": [
         "c"
       ],
       "variable_names": [],
       "consideration": "",
       "branch": "Waves and optics",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4970,7 +4902,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Drake_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Drake_equation#Equation",
       "source_locator": "Drake equation",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "number of communicative civilisations",
@@ -4978,7 +4910,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Astronomy and astrophysics",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5082,7 +5013,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Fenske_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Fenske_equation#Common_versions_of_the_Fenske_equation",
       "source_locator": "Fenske equation",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "minimum plates at total reflux",
@@ -5090,7 +5021,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "chemical engineering",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -5208,7 +5138,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Fresnel_equations",
+      "source_url": "https://en.wikipedia.org/wiki/Fresnel_equations#Power_(intensity)_reflection_and_transmission_coefficients",
       "source_locator": "Fresnel equations",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "s-polarised reflectance",
@@ -5216,7 +5146,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Waves and optics",
-      "public": true,
       "tree": {
         "label": "Pow2",
         "arity": "unary",
@@ -5368,7 +5297,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Fresnel_equations",
+      "source_url": "https://en.wikipedia.org/wiki/Fresnel_equations#Power_(intensity)_reflection_and_transmission_coefficients",
       "source_locator": "Fresnel equations",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "p-polarised reflectance",
@@ -5376,7 +5305,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Waves and optics",
-      "public": true,
       "tree": {
         "label": "Pow2",
         "arity": "unary",
@@ -5528,7 +5456,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Goldman_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Goldman_equation#Equation_for_monovalent_ions",
       "source_locator": "Goldman equation",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "resting potential, Na K Cl",
@@ -5539,7 +5467,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "physiology",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5766,7 +5693,6 @@
       ],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -5963,7 +5889,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "physical organic chemistry",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6002,7 +5927,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Hazen%E2%80%93Williams_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Hazen%E2%80%93Williams_equation#Pipe_equation",
       "source_locator": "Hazen–Williams equation",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "pipe flow speed",
@@ -6012,7 +5937,6 @@
       ],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6090,13 +6014,13 @@
       "corpus": "wiki",
       "original_id": "Wiki_50",
       "id": "Wiki_50",
-      "formula": "pK_a+log(Base/Acid)",
-      "original_formula": "pK_a+log(Base/Acid)",
+      "formula": "pK_a+log(Base/Acid)/log(10)",
+      "original_formula": "pK_a+log(Base/Acid)/log(10)",
       "output": null,
       "n_variables": 3,
-      "n_numbers": 0,
+      "n_numbers": 1,
       "n_constants": 0,
-      "complexity": 6,
+      "complexity": 9,
       "status": "extension",
       "family": null,
       "family_role": null,
@@ -6111,7 +6035,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "acid-base chemistry",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -6124,25 +6047,45 @@
             "children": []
           },
           {
-            "label": "log",
-            "arity": "unary",
+            "label": "Div",
+            "arity": "binary",
             "kind": "op",
             "children": [
               {
-                "label": "Div",
-                "arity": "binary",
+                "label": "log",
+                "arity": "unary",
                 "kind": "op",
                 "children": [
                   {
-                    "label": "Base",
-                    "arity": "nullary",
-                    "kind": "variable",
-                    "children": []
-                  },
+                    "label": "Div",
+                    "arity": "binary",
+                    "kind": "op",
+                    "children": [
+                      {
+                        "label": "Base",
+                        "arity": "nullary",
+                        "kind": "variable",
+                        "children": []
+                      },
+                      {
+                        "label": "Acid",
+                        "arity": "nullary",
+                        "kind": "variable",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "log",
+                "arity": "unary",
+                "kind": "op",
+                "children": [
                   {
-                    "label": "Acid",
+                    "label": "10",
                     "arity": "nullary",
-                    "kind": "variable",
+                    "kind": "number",
                     "children": []
                   }
                 ]
@@ -6151,7 +6094,7 @@
           }
         ]
       },
-      "latex": "pK_{a} + \\log\\left(\\frac{Base}{Acid}\\right)"
+      "latex": "pK_{a} + \\frac{\\log\\left(\\frac{Base}{Acid}\\right)}{\\log\\left(10\\right)}"
     },
     {
       "corpus": "wiki",
@@ -6170,7 +6113,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Hill_equation_(biochemistry)",
+      "source_url": "https://en.wikipedia.org/wiki/Hill_equation_(biochemistry)#Proportion_of_ligand-bound_receptors",
       "source_locator": "Hill equation (biochemistry)",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "fractional occupancy",
@@ -6178,7 +6121,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "biochemistry",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6264,7 +6206,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "ionic lattice chemistry",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6429,7 +6370,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "NMR chemistry",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -6533,16 +6473,15 @@
       "family_role": null,
       "representative": true,
       "in_released": false,
-      "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Kozeny%E2%80%93Carman_equation",
-      "source_locator": "Kozeny–Carman equation",
+      "source_kind": "pdf",
+      "source_url": "https://www.pnnl.gov/sites/default/files/media/file/WTP-RPT-098.pdf#page=48",
+      "source_locator": "PNNL WTP-RPT-098, Eq. (4.15) and friction-factor definitions",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "pressure drop through a packed bed",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6690,7 +6629,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Leonard%E2%80%93Merritt_mass_estimator",
       "source_locator": "Leonard–Merritt mass estimator",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
-      "name": "mass inside radius R",
+      "name": "single-tracer contribution to the sample-averaged mass estimate",
       "constant_names": [
         "G"
       ],
@@ -6699,7 +6638,6 @@
       ],
       "consideration": "",
       "branch": "Astronomy and astrophysics",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6830,17 +6768,16 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Lorentz%E2%80%93Lorenz_equation",
-      "source_locator": "Lorentz–Lorenz equation",
+      "source_url": "https://en.wikipedia.org/wiki/Clausius%E2%80%93Mossotti_relation",
+      "source_locator": "Clausius–Mossotti relation",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
-      "name": "molar refractivity",
+      "name": "Clausius–Mossotti number-density polarizability",
       "constant_names": [
         "epsilon0"
       ],
       "variable_names": [],
       "consideration": "",
       "branch": "Waves and optics",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6913,7 +6850,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "polymer chemistry",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6973,7 +6909,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "biochemistry",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -7038,7 +6973,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Nernst_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Nernst_equation#General_form_with_chemical_activities",
       "source_locator": "Nernst equation",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "reduction potential",
@@ -7049,7 +6984,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "electrochemistry",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -7160,7 +7094,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Penman%E2%80%93Monteith_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Penman%E2%80%93Monteith_equation#FAO_56_Penman-Monteith_equation",
       "source_locator": "Penman–Monteith equation",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "reference evapotranspiration",
@@ -7168,7 +7102,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "hydrology",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -7371,7 +7304,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7469,7 +7401,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Rankine%E2%80%93Hugoniot_conditions",
+      "source_url": "https://en.wikipedia.org/wiki/Rankine%E2%80%93Hugoniot_conditions#Governing_equations",
       "source_locator": "Rankine–Hugoniot conditions",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "momentum flux",
@@ -7477,7 +7409,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -7536,7 +7467,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Rankine%E2%80%93Hugoniot_conditions",
+      "source_url": "https://en.wikipedia.org/wiki/Rankine%E2%80%93Hugoniot_conditions#Governing_equations",
       "source_locator": "Rankine–Hugoniot conditions",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "stagnation enthalpy",
@@ -7546,7 +7477,6 @@
       ],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -7605,7 +7535,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Saha_ionization_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Saha_ionization_equation#Description",
       "source_locator": "Saha ionization equation",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "ionisation ratio",
@@ -7615,7 +7545,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Thermodynamics and kinetic theory",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7753,7 +7682,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Sakuma%E2%80%93Hattori_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Sakuma%E2%80%93Hattori_equation#General_form",
       "source_locator": "Sakuma–Hattori equation",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "radiation-thermometer signal",
@@ -7761,7 +7690,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Thermodynamics and kinetic theory",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -7846,7 +7774,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Sellmeier_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Sellmeier_equation#Description",
       "source_locator": "Sellmeier equation",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "refractive index squared",
@@ -7854,7 +7782,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Waves and optics",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -8078,7 +8005,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Souders%E2%80%93Brown_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Souders%E2%80%93Brown_equation#Use",
       "source_locator": "Souders–Brown equation",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "flooding velocity",
@@ -8086,7 +8013,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "chemical engineering",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8158,7 +8084,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Starling_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Starling_equation#The_equation",
       "source_locator": "Starling equation",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "transcapillary volume flux",
@@ -8166,7 +8092,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "physiology",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8270,8 +8195,8 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Stokes%E2%80%93Einstein_equation",
-      "source_locator": "Stokes–Einstein equation",
+      "source_url": "https://en.wikipedia.org/wiki/Einstein_relation_(kinetic_theory)#Stokes%E2%80%93Einstein%E2%80%93Sutherland_equation",
+      "source_locator": "Einstein relation (kinetic theory)",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "diffusion coefficient",
       "constant_names": [
@@ -8280,7 +8205,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Thermodynamics and kinetic theory",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8379,7 +8303,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "physical organic chemistry",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -8456,7 +8379,6 @@
       ],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "sqrt",
         "arity": "unary",
@@ -8523,7 +8445,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Mechanics",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8582,7 +8503,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Van_Deemter_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Van_Deemter_equation#Van_Deemter_equation",
       "source_locator": "Van Deemter equation",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "plate height",
@@ -8590,7 +8511,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "chemical engineering",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -8668,7 +8588,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Van_der_Waals_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Van_der_Waals_equation#Description",
       "source_locator": "Van der Waals equation",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
       "name": "pressure",
@@ -8678,7 +8598,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Thermodynamics and kinetic theory",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -8776,15 +8695,14 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Young%E2%80%93Dupr%C3%A9_equation",
-      "source_locator": "Young–Dupré equation",
+      "source_url": "https://en.wikipedia.org/wiki/Wetting#Simplification_to_planar_geometry,_Young%27s_relation",
+      "source_locator": "Wetting",
       "notes": "Algebraic defining expression from the named-equations list after Doppler. Not in the released 41.",
-      "name": "Young: γ_SL + γ_LG cos θ",
+      "name": "Young’s contact-angle relation for a planar interface",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -8851,7 +8769,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "Fluid mechanics",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8930,24 +8847,23 @@
       "n_numbers": 1,
       "n_constants": 3,
       "complexity": 20,
-      "status": "qm",
+      "status": "extension",
       "family": null,
       "family_role": null,
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation#Preliminaries",
       "source_locator": "Schrödinger equation",
-      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes. Not in the released 41 or the algebraic extension.",
+      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes.",
       "name": "time-dependent Schrödinger equation",
       "constant_names": [
         "I",
         "hbar"
       ],
       "variable_names": [],
-      "consideration": "",
-      "branch": "",
-      "public": true,
+      "consideration": "out",
+      "branch": "Quantum mechanics",
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -9099,23 +9015,22 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 17,
-      "status": "qm",
+      "status": "extension",
       "family": null,
       "family_role": null,
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation#Separation_of_variables",
       "source_locator": "Schrödinger equation",
-      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes. Not in the released 41 or the algebraic extension.",
+      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes.",
       "name": "time-independent Schrödinger equation",
       "constant_names": [
         "hbar"
       ],
       "variable_names": [],
-      "consideration": "",
-      "branch": "",
-      "public": true,
+      "consideration": "out",
+      "branch": "Quantum mechanics",
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -9247,15 +9162,15 @@
       "n_numbers": 0,
       "n_constants": 6,
       "complexity": 24,
-      "status": "qm",
+      "status": "extension",
       "family": null,
       "family_role": null,
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Dirac_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Dirac_equation#Dirac%27s_relativistic_quantum_mechanics",
       "source_locator": "Dirac equation",
-      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes. Not in the released 41 or the algebraic extension.",
+      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes.",
       "name": "Dirac equation",
       "constant_names": [
         "I",
@@ -9263,9 +9178,8 @@
         "hbar"
       ],
       "variable_names": [],
-      "consideration": "",
-      "branch": "",
-      "public": true,
+      "consideration": "out",
+      "branch": "Quantum mechanics",
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -9591,24 +9505,23 @@
       "n_numbers": 1,
       "n_constants": 3,
       "complexity": 20,
-      "status": "qm",
+      "status": "extension",
       "family": null,
       "family_role": null,
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Klein%E2%80%93Gordon_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Klein%E2%80%93Gordon_equation#Definition",
       "source_locator": "Klein–Gordon equation",
-      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes. Not in the released 41 or the algebraic extension.",
+      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes.",
       "name": "Klein–Gordon equation",
       "constant_names": [
         "c",
         "hbar"
       ],
       "variable_names": [],
-      "consideration": "",
-      "branch": "",
-      "public": true,
+      "consideration": "out",
+      "branch": "Quantum mechanics",
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -9864,43 +9777,42 @@
       "corpus": "wiki",
       "original_id": "Wiki_81",
       "id": "Wiki_81",
-      "formula": "Dot(sigma, p - q*A)**2/(2*m)*psi + q*phi*psi = I*hbar*Partial(psi)",
-      "original_formula": "Dot(sigma, p - q*A)**2/(2*m)*psi + q*phi*psi = I*hbar*Partial(psi)",
+      "formula": "(Dot(sigma, p - q*A)**2/(2*m) + q*phi)*psi = I*hbar*Partial(psi)",
+      "original_formula": "(Dot(sigma, p - q*A)**2/(2*m) + q*phi)*psi = I*hbar*Partial(psi)",
       "output": null,
-      "n_variables": 10,
+      "n_variables": 9,
       "n_numbers": 1,
       "n_constants": 2,
-      "complexity": 26,
-      "status": "qm",
+      "complexity": 24,
+      "status": "extension",
       "family": null,
       "family_role": null,
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Pauli_equation",
+      "source_url": "https://en.wikipedia.org/wiki/Pauli_equation#Equation",
       "source_locator": "Pauli equation",
-      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes. Not in the released 41 or the algebraic extension.",
+      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes.",
       "name": "Pauli equation",
       "constant_names": [
         "I",
         "hbar"
       ],
       "variable_names": [],
-      "consideration": "",
-      "branch": "",
-      "public": true,
+      "consideration": "out",
+      "branch": "Quantum mechanics",
       "tree": {
         "label": "=",
         "arity": "binary",
         "kind": "relation",
         "children": [
           {
-            "label": "Add",
+            "label": "Mult",
             "arity": "binary",
             "kind": "op",
             "children": [
               {
-                "label": "Mult",
+                "label": "Add",
                 "arity": "binary",
                 "kind": "op",
                 "children": [
@@ -9983,19 +9895,6 @@
                     ]
                   },
                   {
-                    "label": "psi",
-                    "arity": "nullary",
-                    "kind": "variable",
-                    "children": []
-                  }
-                ]
-              },
-              {
-                "label": "Mult",
-                "arity": "binary",
-                "kind": "op",
-                "children": [
-                  {
                     "label": "Mult",
                     "arity": "binary",
                     "kind": "op",
@@ -10013,14 +9912,14 @@
                         "children": []
                       }
                     ]
-                  },
-                  {
-                    "label": "psi",
-                    "arity": "nullary",
-                    "kind": "variable",
-                    "children": []
                   }
                 ]
+              },
+              {
+                "label": "psi",
+                "arity": "nullary",
+                "kind": "variable",
+                "children": []
               }
             ]
           },
@@ -10065,7 +9964,7 @@
           }
         ]
       },
-      "latex": "\\frac{\\sigma \\cdot \\left(p - q A\\right)^{2}}{2 m} \\psi + q \\phi \\psi = I \\hbar \\partial \\psi"
+      "latex": "\\left(\\frac{\\left(\\sigma \\cdot \\left(p - q A\\right)\\right)^{2}}{2 m} + q \\phi\\right) \\psi = I \\hbar \\partial \\psi"
     },
     {
       "corpus": "wiki",
@@ -10078,24 +9977,23 @@
       "n_numbers": 0,
       "n_constants": 2,
       "complexity": 12,
-      "status": "qm",
+      "status": "extension",
       "family": null,
       "family_role": null,
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Heisenberg_picture",
+      "source_url": "https://en.wikipedia.org/wiki/Heisenberg_picture#Mathematical_details",
       "source_locator": "Heisenberg picture",
-      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes. Not in the released 41 or the algebraic extension.",
+      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes.",
       "name": "Heisenberg equation of motion",
       "constant_names": [
         "I",
         "hbar"
       ],
       "variable_names": [],
-      "consideration": "",
-      "branch": "",
-      "public": true,
+      "consideration": "out",
+      "branch": "Quantum mechanics",
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -10194,7 +10092,7 @@
       "n_numbers": 0,
       "n_constants": 3,
       "complexity": 8,
-      "status": "qm",
+      "status": "extension",
       "family": null,
       "family_role": null,
       "representative": true,
@@ -10202,7 +10100,7 @@
       "source_kind": "html",
       "source_url": "https://en.wikipedia.org/wiki/Canonical_commutation_relation",
       "source_locator": "Canonical commutation relation",
-      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes. Not in the released 41 or the algebraic extension.",
+      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes.",
       "name": "canonical commutation relation",
       "constant_names": [
         "I",
@@ -10210,9 +10108,8 @@
         "id"
       ],
       "variable_names": [],
-      "consideration": "",
-      "branch": "",
-      "public": true,
+      "consideration": "out",
+      "branch": "Quantum mechanics",
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -10284,24 +10181,23 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 21,
-      "status": "qm",
+      "status": "extension",
       "family": null,
       "family_role": null,
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Probability_current",
+      "source_url": "https://en.wikipedia.org/wiki/Probability_current#Free_spin-0_particle",
       "source_locator": "Probability current",
-      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes. Not in the released 41 or the algebraic extension.",
+      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes.",
       "name": "probability current",
       "constant_names": [
         "I",
         "hbar"
       ],
       "variable_names": [],
-      "consideration": "",
-      "branch": "",
-      "public": true,
+      "consideration": "out",
+      "branch": "Quantum mechanics",
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -10460,21 +10356,20 @@
       "n_numbers": 1,
       "n_constants": 0,
       "complexity": 6,
-      "status": "qm",
+      "status": "extension",
       "family": null,
       "family_role": null,
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Probability_current",
+      "source_url": "https://en.wikipedia.org/wiki/Probability_current#Continuity_equation_for_quantum_mechanics",
       "source_locator": "Probability current",
-      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes. Not in the released 41 or the algebraic extension.",
+      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes.",
       "name": "probability continuity equation",
       "constant_names": [],
       "variable_names": [],
-      "consideration": "",
-      "branch": "",
-      "public": true,
+      "consideration": "out",
+      "branch": "Quantum mechanics",
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -10534,7 +10429,7 @@
       "n_numbers": 0,
       "n_constants": 2,
       "complexity": 15,
-      "status": "qm",
+      "status": "extension",
       "family": null,
       "family_role": null,
       "representative": true,
@@ -10542,16 +10437,15 @@
       "source_kind": "html",
       "source_url": "https://en.wikipedia.org/wiki/Ehrenfest_theorem",
       "source_locator": "Ehrenfest theorem",
-      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes. Not in the released 41 or the algebraic extension.",
+      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes.",
       "name": "Ehrenfest theorem",
       "constant_names": [
         "I",
         "hbar"
       ],
       "variable_names": [],
-      "consideration": "",
-      "branch": "",
-      "public": true,
+      "consideration": "out",
+      "branch": "Quantum mechanics",
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -10671,23 +10565,22 @@
       "n_numbers": 1,
       "n_constants": 1,
       "complexity": 12,
-      "status": "qm",
+      "status": "extension",
       "family": null,
       "family_role": null,
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Path_integral_formulation",
+      "source_url": "https://en.wikipedia.org/wiki/Path_integral_formulation#Path_integral",
       "source_locator": "Path integral formulation",
-      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes. Not in the released 41 or the algebraic extension.",
+      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes.",
       "name": "path integral for the wavefunction",
       "constant_names": [
         "I"
       ],
       "variable_names": [],
-      "consideration": "",
-      "branch": "",
-      "public": true,
+      "consideration": "out",
+      "branch": "Quantum mechanics",
       "tree": {
         "label": "=",
         "arity": "binary",
@@ -10786,23 +10679,22 @@
       "n_numbers": 1,
       "n_constants": 2,
       "complexity": 12,
-      "status": "qm",
+      "status": "extension",
       "family": null,
       "family_role": null,
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://en.wikipedia.org/wiki/Fermi's_golden_rule",
+      "source_url": "https://en.wikipedia.org/wiki/Fermi's_golden_rule#Derivation",
       "source_locator": "Fermi's golden rule",
-      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes. Not in the released 41 or the algebraic extension.",
+      "notes": "Defining equation from the Wikipedia article. Equality is the root and is not an operator. Differentiation variables and the path measure are binders, not nodes.",
       "name": "Fermi's golden rule",
       "constant_names": [
         "hbar"
       ],
       "variable_names": [],
-      "consideration": "",
-      "branch": "",
-      "public": true,
+      "consideration": "out",
+      "branch": "Quantum mechanics",
       "tree": {
         "label": "=",
         "arity": "binary",

@@ -13,7 +13,7 @@ This folder holds the formula catalogue and the data used by the analyses. Each 
 | [catalog/astrophysics.json](catalog/astrophysics.json) | Source-linked astrophysics and cosmology formulas. See the [catalogue guide](astrophysics/README.md). |
 | [fluid_branch.csv](fluid_branch.csv) | The 90-formula fluid and continuum mechanics analysis sample. It references 47 Feynman and 18 Wikipedia records by ID and gives formulas, sources, and assumptions for 25 additions. |
 | [catalog/fluid_additions.json](catalog/fluid_additions.json) | The 25 sourced formulas with trees and operator counts. Select **Fluid additions** in the catalogue to browse them or **Fluid and continuum mechanics** to browse the branch across collections. |
-| [catalog/wiki.json](catalog/wiki.json) | The released Wikipedia equations and later additions, including a separate set of quantum-mechanics relations. |
+| [catalog/wiki.json](catalog/wiki.json) | The released Wikipedia equations and later additions, including 12 quantum-mechanics relations displayed for reference. |
 | [catalog/leemis.json](catalog/leemis.json) | Probability densities and mass functions from Leemis and McQueston. Some excluded entries have an empty formula and a note. |
 | [catalog/index.html](catalog/index.html) | The browser interface for the formula catalogue. |
 | [catalog/expression-beta.json](catalog/expression-beta.json) | Derived decay-rate and complexity values for the catalogue plots. |
@@ -23,6 +23,7 @@ This folder holds the formula catalogue and the data used by the analyses. Each 
 | [priors/random_sixfold.json](priors/random_sixfold.json) | The six test folds for random cross-validation. |
 | [catalog/prior_split.json](catalog/prior_split.json) | Training and test IDs, formula-specific reasons for training exclusions, and the SHA-256 fingerprint of the fitted study protocol. |
 | [feynman_lectures_fixes.csv](feynman_lectures_fixes.csv) | Manual corrections applied when the three lecture catalogs are built. |
+| [feynman_source_locations.csv](feynman_source_locations.csv) | Caltech paragraph and table anchors, keyed by catalogue ID, plus source locators where the benchmark identifier differs from the lecture reference. |
 
 ## Record format
 
@@ -36,6 +37,8 @@ Each corpus JSON file contains collection metadata, `n_records`, and a `records`
 | `tree`, `latex`, `complexity`, `n_variables`, `n_numbers`, `n_constants` | Derived values for display and checking. The counts are occurrences in the tree. A repeated variable can contribute several occurrences. |
 | `branch`, `family`, `family_role`, `representative` | Optional subject and relationship metadata. A family can contain equivalent forms or related variants. An analysis can use these labels to keep related formulas together. |
 | `in_released`, `consideration`, `benchmark_overlap` | Selection metadata. `in_released` records membership in the upstream release where applicable. `consideration: "out"` retains a catalog record but excludes it from the corresponding corpus analysis. `benchmark_overlap` helps avoid double-counting a lecture expression and its benchmark counterpart. |
+
+The **Use in the analyses** field identifies catalogue-only records, including the 12 Wikipedia quantum-mechanics relations and lecture formulas omitted from the expanded Feynman collection. These formulas can still appear under their physics branches.
 
 ## Expression-level branch labels
 
@@ -66,4 +69,6 @@ The correction CSV uses one row per lecture record. The columns are `id`, `volum
 
 The builder applies these corrections to archived extraction inputs from `.scratch/feynman_v1/` by default or the directory passed to `--inputs` and writes the three lecture JSON files. Those extraction inputs are local. A fresh checkout can use the checked-in catalogs directly. Corrections to the separate AI Feynman benchmark, such as the missing square in `III.9.52`, are recorded in the benchmark's catalog code. [Lecture builder](../src/physics_priors/catalog_tools/build_feynman_lectures_catalog.py), [benchmark catalog code](../src/physics_priors/catalog.py)
 
-The catalog checks verify that formulas parse and their stored trees and counts agree with recomputation. Individual source checks use the references in each record. See the [reproduction guide](../docs/reproduction.md) for the analysis workflow.
+The catalog checks verify that formulas parse and their stored trees and counts agree with recomputation. The catalogue displays each record’s source and locator. Links open a specific equation, section or PDF page where the source provides a suitable target. A locator can also describe a benchmark variant or a formula derived from the cited material. See the [reproduction guide](../docs/reproduction.md) for the analysis workflow.
+
+The source review also corrected the grouping or parameters of five inflationary potentials and the decimal logarithm in the Wikipedia Henderson–Hasselbalch equation. The two distribution corrections restore the printed numerator of the IDB density and use a consistent Weibull scale parameter in the prefactor and exponent. [Inflation and Wikipedia builders](../src/physics_priors/catalog.py) · [Distribution transcriptions](../src/physics_priors/leemis_appendix.py)
