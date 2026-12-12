@@ -80,7 +80,7 @@ class PriorDesignTests(unittest.TestCase):
             self.assertEqual(summary[design], published[design])
         best = summary["best_shared"]
         self.assertEqual((best["history"], best["weight"], best["share"]), (10, 5, 0.7))
-        self.assertEqual((round(best["cv_ratio"], 2), round(best["discovery_ratio"], 2)), (2.63, 1.50))
+        self.assertEqual((round(best["cv_ratio"], 2), round(best["discovery_ratio"], 2)), (2.64, 1.50))
         self.assertEqual(tables, (ROOT / "writeup/generated/prior_grid_tables.tex").read_text())
         for actual, expected in zip(rows, reference, strict=True):
             for key in ("history", "weight", "share", "cv_branches", "discovery_branches"):

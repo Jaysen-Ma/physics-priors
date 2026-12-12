@@ -6801,7 +6801,7 @@
       "tags": [
         "Mechanics"
       ],
-      "formula": "tau_y_z*cos(theta) + tau_x_z*sin(theta)",
+      "formula": "tau_y_z*cos(theta) + tau_z_x*sin(theta)",
       "prefix": [
         "+",
         "*",
@@ -6820,7 +6820,7 @@
       "tags": [
         "Mechanics"
       ],
-      "formula": "tau_x_z*cos(theta) - tau_y_z*sin(theta)",
+      "formula": "tau_z_x*cos(theta) - tau_y_z*sin(theta)",
       "prefix": [
         "+",
         "*",
@@ -6841,8 +6841,9 @@
       "tags": [
         "Mechanics"
       ],
-      "formula": "(x*cos(theta) + y*sin(theta))*(F_y*cos(theta) - F_x*sin(theta))",
+      "formula": "(x*cos(theta)+y*sin(theta))*(F_y*cos(theta)-F_x*sin(theta))-(y*cos(theta)-x*sin(theta))*(F_x*cos(theta)+F_y*sin(theta))",
       "prefix": [
+        "+",
         "*",
         "+",
         "*",
@@ -6862,6 +6863,29 @@
         "x4",
         "*",
         "x5",
+        "sin",
+        "x1",
+        "*",
+        "x4",
+        "*",
+        "+",
+        "*",
+        "x2",
+        "cos",
+        "x1",
+        "*",
+        "x4",
+        "*",
+        "x0",
+        "sin",
+        "x1",
+        "+",
+        "*",
+        "x5",
+        "cos",
+        "x1",
+        "*",
+        "x3",
         "sin",
         "x1"
       ]
@@ -12410,7 +12434,7 @@
       "tags": [
         "EM"
       ],
-      "formula": "rho_p + rho_m",
+      "formula": "rhop_p + rhop_m",
       "prefix": [
         "+",
         "x0",
@@ -15213,7 +15237,7 @@
       "tags": [
         "EM"
       ],
-      "formula": "(q*(((u_t*F_t_x - u_x*F_x_x) - u_y*F_x_y) - u_z*F_x_z))",
+      "formula": "(q*(((u_t*F_x_t - u_x*F_x_x) - u_y*F_x_y) - u_z*F_x_z))",
       "prefix": [
         "*",
         "x0",
@@ -15362,7 +15386,7 @@
       "tags": [
         "EM"
       ],
-      "formula": "(q*((u_t*F_t_x - u_y*F_x_y) - u_z*F_x_z))",
+      "formula": "(q*((u_t*F_x_t - u_y*F_x_y) - u_z*F_x_z))",
       "prefix": [
         "*",
         "x0",

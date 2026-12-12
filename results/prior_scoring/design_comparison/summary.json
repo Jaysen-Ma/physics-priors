@@ -4,17 +4,17 @@
     "history": 10,
     "weight": 5,
     "share": 0.7,
-    "cv_ratio": 2.6341351126122943,
+    "cv_ratio": 2.636997937599023,
     "cv_branches": 7,
-    "discovery_ratio": 1.5038745851270015,
+    "discovery_ratio": 1.50271057153325,
     "discovery_branches": 7
   },
   "cv": {
     "overall_above_one": 1260,
-    "all_branches_above_one": 1247
+    "all_branches_above_one": 1254
   },
   "discovery": {
-    "overall_above_one": 1195,
-    "all_branches_above_one": 734
+    "overall_above_one": 1188,
+    "all_branches_above_one": 747
   }
 }

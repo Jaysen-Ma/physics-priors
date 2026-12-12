@@ -1,15 +1,14 @@
 {
   "split_sha256": "ad1a8c5b7a46a6eb039836da806e75b6b8351795bf60c9c0acfadde8ee575555",
-  "roster_sha256": "986e3b75ff21f995f65f50998bba3144824d8f366ce7e42d9e5da1e8a33f8bba",
-  "prefix_sha256": "f374647c4f6699ac474226461e5fa058410fc1a383cdadf02707cbf413a2bcb5",
+  "roster_sha256": "f5520ecf53f6e75271aba76d1496a845aa429de4e441a0e294ea484f8a801a34",
+  "prefix_sha256": "6024fe188f974b9747cdf5c4bb60ce5b9c9b39ae0fc2e8b5fbe1cf229313d1af",
   "code": {
-    "src/physics_priors/analysis/random_sixfold.py": "5a0fbb08615898f6cd74f5201bb3ebae06f20049976d14b52a404ab438244b43",
-    "src/physics_priors/analysis/seven_branch_comparison.py": "961322468cfe0be7076a89559d29b637a32fbccb370ef070e0df88aadb48ec9a",
-    "src/physics_priors/priors/encoding.py": "6a7bbd6f857f102029768fd962d4519a2abb1766118c0cc8ee934941b2f27258",
-    "src/physics_priors/priors/model.py": "81f7c4995f87de911a4de7fd237d7284d80f780a98193251cd3fab4fde9d7774",
-    "src/physics_priors/priors/_katz/back_off.py": "49ae915e5e04f7a1219dab2ba89624f53a725dd9037924d0c1e5a0b5ddc9223b",
-    "src/physics_priors/priors/_katz/good_turing.py": "ed1986afdbe5f0dc893a7fed28490fe29b168607fb2251c737f7b90e27d3ad1d",
-    "src/physics_priors/priors/history_katz.py": "8d287f339929c5392bd6694b508c907e479698365d65720ee7fb015ecfc52a78"
+    "src/physics_priors/analysis/prior_refit.py": "88a16e25af9cd910600b2478402ce1403ac7132cf544d086cb5a692f5b12d2fd",
+    "src/physics_priors/analysis/prior_scores.py": "ee248e58622da52856fed3174b64e3fc7fdfa0abc5b666cc9d034e09e0756074",
+    "src/physics_priors/priors/encoding.py": "3d65bb6adc3f48cca22ceae27f1edfd66ed64af6322f083f2fa121a86bd9aa95",
+    "src/physics_priors/priors/history_katz.py": "3e659d0cdfface66e18e6aad885f80721ee9db3897746ec06b8593e81545f202",
+    "src/physics_priors/priors/_katz/back_off.py": "53ab594052793c1275d955012f1cee15bc2d24418a90d933bc93505afdf4f468",
+    "src/physics_priors/priors/_katz/good_turing.py": "ed1986afdbe5f0dc893a7fed28490fe29b168607fb2251c737f7b90e27d3ad1d"
   },
   "versions": {
     "python": "3.12.3",
@@ -66,5 +65,5 @@
   "training": "exact complement of test IDs",
   "weighting": "equal equations; mean log ratio across labels within equation",
   "count": "branches with unrounded mean log ratio greater than zero",
-  "discovery_scores_sha256": "dd7cdda340964d39486c584e5674b2619f24ec7adfa443bb528e241b91ed9714"
+  "discovery_scores_sha256": "aba930815441c8116580f8a63508e532dc89e135d9312ad665d36fdf76cad935"
 }

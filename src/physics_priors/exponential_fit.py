@@ -29,7 +29,6 @@ class ExponentialFit:
     status: str
     n_instances: int
     n_ranks: int
-    counts: np.ndarray
 
 
 def positive_descending(counts) -> np.ndarray:
@@ -41,7 +40,8 @@ def positive_descending(counts) -> np.ndarray:
     return np.sort(arr)[::-1]
 
 
-def _log_model(beta: float, n_ranks: int) -> np.ndarray:
+def log_rank_probabilities(beta: float, n_ranks: int) -> np.ndarray:
+    """Log probabilities of ranks 1 through n_ranks under the exponential law."""
     rank = np.arange(1, n_ranks + 1, dtype=float)
     logp = -beta * rank
     logp -= np.logaddexp.reduce(logp)
@@ -50,11 +50,12 @@ def _log_model(beta: float, n_ranks: int) -> np.ndarray:
 
 def _loss(beta: float, counts_desc: np.ndarray) -> float:
     logf = np.log(counts_desc / counts_desc.sum())
-    resid = logf - _log_model(beta, counts_desc.size)
+    resid = logf - log_rank_probabilities(beta, counts_desc.size)
     return float(resid @ resid)
 
 
-def _fit_positive(counts_desc: np.ndarray, *, xatol: float) -> tuple[float, str]:
+def fit_ranked_counts(counts_desc: np.ndarray, *, xatol: float) -> tuple[float, str]:
+    """Fit sorted, positive counts and return the estimate and fit status."""
     from scipy.optimize import minimize_scalar
 
     if counts_desc.size == 0:
@@ -79,10 +80,10 @@ def _fit_positive(counts_desc: np.ndarray, *, xatol: float) -> tuple[float, str]
 def fit_exponential(counts) -> ExponentialFit:
     """Fit beta by unweighted log-frequency least squares."""
     ranked = positive_descending(counts)
-    beta, status = _fit_positive(ranked, xatol=1e-10)
+    beta, status = fit_ranked_counts(ranked, xatol=1e-10)
     return ExponentialFit(
         beta if np.isfinite(beta) else None, status,
-        int(round(float(ranked.sum()))), int(ranked.size), ranked,
+        int(round(float(ranked.sum()))), int(ranked.size),
     )
 
 
@@ -162,7 +163,7 @@ def bootstrap_type_matrix(
     for i in range(n_boot):
         drawn = generator.integers(0, n_rows, n_rows)
         ranks = positive_descending(_weights(drawn, n_rows) @ matrix)
-        beta, status = _fit_positive(ranks, xatol=1e-8)
+        beta, status = fit_ranked_counts(ranks, xatol=1e-8)
         betas[i] = beta
         statuses[i] = status
     return original, betas, statuses

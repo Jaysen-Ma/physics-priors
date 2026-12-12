@@ -24,7 +24,7 @@
 \pagestyle{plain}
 
 \begin{abstract}
-Bayesian symbolic regression uses a prior to express which equation forms are plausible before considering the data. Such a prior can be learned from a collection of scientific equations. Earlier work found that ranked operator frequencies decline more slowly in inflationary potentials than in broader physics collections. To explore what this gap might imply for symbolic regression in physics, we built a public formula catalogue. We expanded the AI Feynman benchmark to 1,016 expressions using all three volumes of \textit{The Feynman Lectures on Physics}, expanded the Wikipedia collection of named equations, and consolidated the inflationary potentials from \textit{Encyclopaedia Inflationaris}. We also curated collections in modified gravity, astrophysics and continuum mechanics. The catalogue links formulas to their sources and records their expression trees and operator counts. Using these counts to rank operators within each physics branch, we observe differences in the fitted decay rates that suggest branch-specific patterns of operator use. This motivates asking whether a prior adapted to a known branch assigns more probability to the underlying equation form. We compare two Katz back-off priors trained on the same formulas. The pooled prior weights each training formula equally, while the branch-dependent prior gives greater weight to formulas from the target branch and blends the resulting model with the pooled prior. We evaluate them using random six-fold cross-validation on 1,090 formulas across seven branches. We also use a retrospective holdout to mimic the information available when seeking to discover a law through symbolic regression. GPT-6.2 Astra reviewed the candidate training formulas for restatements of, or dependencies on, the 182 target laws. The review excluded 398 candidates, leaving 510 training formulas. We scan 1,260 combinations of Katz context length, branch training weight and mixture share. At the best shared setting, the branch-dependent prior assigns 2.63 times as much probability as the pooled prior to held-out equation forms in six-fold cross-validation and 1.50 times as much in the retrospective discovery holdout, on a geometric-average basis across equations. The improvement persists across the grid. The overall probability ratio exceeds one at 100\% of settings in cross-validation and 94.8\% in the retrospective holdout. All seven branch ratios exceed one together at 99.0\% of settings in cross-validation and 58.3\% in the holdout. These results show that fine-tuning a Katz prior with branch information can favour the true functional form by assigning it higher prior probability.
+Bayesian symbolic regression uses a prior to express which equation forms are plausible before considering the data. Such a prior can be learned from a collection of scientific equations. Earlier work found that ranked operator frequencies decline more slowly in inflationary potentials than in broader physics collections. To explore what this gap might imply for symbolic regression in physics, we built a public formula catalogue. We expanded the AI Feynman benchmark to 1,016 expressions using all three volumes of \textit{The Feynman Lectures on Physics}, expanded the Wikipedia collection of named equations, and consolidated the inflationary potentials from \textit{Encyclopaedia Inflationaris}. We also curated collections in modified gravity, astrophysics and continuum mechanics. The catalogue links formulas to their sources and records their expression trees and operator counts. Using these counts to rank operators within each physics branch, we observe differences in the fitted decay rates that suggest branch-specific patterns of operator use. This motivates asking whether a prior adapted to a known branch assigns more probability to the underlying equation form. We compare two Katz back-off priors trained on the same formulas. The pooled prior weights each training formula equally, while the branch-dependent prior gives greater weight to formulas from the target branch and blends the resulting model with the pooled prior. We evaluate them using random six-fold cross-validation on 1,090 formulas across seven branches. We also use a retrospective holdout to mimic the information available when seeking to discover a law through symbolic regression. GPT-6.2 Astra reviewed the candidate training formulas for restatements of, or dependencies on, the 182 target laws. The review excluded 398 candidates, leaving 510 training formulas. We scan 1,260 combinations of Katz context length, branch training weight and mixture share. At the best shared setting, the branch-dependent prior assigns 2.64 times as much probability as the pooled prior to held-out equation forms in six-fold cross-validation and 1.50 times as much in the retrospective discovery holdout, on a geometric-average basis across equations. The improvement persists across the grid. The overall probability ratio exceeds one at 100\% of settings in cross-validation and 94.3\% in the retrospective holdout. All seven branch ratios exceed one together at 99.5\% of settings in cross-validation and 59.3\% in the holdout. These results show that fine-tuning a Katz prior with branch information can favour the true functional form by assigning it higher prior probability.
 \end{abstract}
 
 \section{Introduction}
@@ -48,7 +48,7 @@ We therefore ask whether adapting a prior to the known branch of a symbolic regr
 
 We evaluate the priors in two ways. In random six-fold cross-validation, each of 1,090 equations is held out once, and both priors train on all equations in the other five folds. A consequence of a held-out law can therefore occur in training. The retrospective discovery holdout asks whether branch information still helps when we try to approximate what would be known before a target law was discovered. For 182 target equations, GPT-6.2 Astra reviewed the candidate training formulas for equivalent statements and for derivations that assume a target law. The review excluded 398 candidates, leaving 510 formulas for training.
 
-For each evaluation, we take the geometric mean across held-out equations of the probability assigned by the branch-dependent prior divided by the pooled probability. Across 1,260 combinations of Katz context length, branch training weight and mixture share, the overall ratio exceeds one at 100\% of settings in cross-validation and 94.8\% in the retrospective holdout. All seven branches improve together at 99.0\% and 58.3\% of settings, respectively. We identify the best shared setting by giving the two evaluations equal weight in the geometric mean of their overall ratios. At that setting, the branch-dependent prior assigns 2.63 times as much probability to the held-out forms in cross-validation and 1.50 times as much in the retrospective holdout. The branch label helps the prior assign more probability to the underlying equation form on average across most settings.
+For each evaluation, we take the geometric mean across held-out equations of the probability assigned by the branch-dependent prior divided by the pooled probability. Across 1,260 combinations of Katz context length, branch training weight and mixture share, the overall ratio exceeds one at 100\% of settings in cross-validation and 94.3\% in the retrospective holdout. All seven branches improve together at 99.5\% and 59.3\% of settings, respectively. We identify the best shared setting by giving the two evaluations equal weight in the geometric mean of their overall ratios. At that setting, the branch-dependent prior assigns 2.64 times as much probability to the held-out forms in cross-validation and 1.50 times as much in the retrospective holdout. The branch label helps the prior assign more probability to the underlying equation form on average across most settings.
 
 Section~\ref{sec:data} describes the formula catalogue and its branch labels. Section~\ref{sec:decay} revisits the inflationary gap and compares operator use across branches. Section~\ref{sec:priors} presents the two priors, their evaluations and the results of the grid search. Section~\ref{sec:limitations} examines the limitations of the study. Section~\ref{sec:conclusion} summarises the study.
 
@@ -106,11 +106,11 @@ We bootstrap whole expressions with replacement, reranking the operator counts a
 
 \subsection{Revisiting the inflationary gap}\label{sec:ei}
 
-We obtain $\hat\beta=0.342$ for the Feynman benchmark and $\hat\beta=\betaEI$ for the inflationary potentials. The gap of $0.075$ closely matches the published simulation-based estimate of $0.076$~\citep{constantin2026} and falls only to $0.072$ under the alternative constant conventions. We also observe slow declines for univariate distributions and proposed $f(R)$ gravity models. These comparisons leave the cause of the gap open. Appendix~\ref{app:inflation-gap} gives the estimates, uncertainty intervals and sensitivity checks. The suggestion by \citet{constantin2026} that $\beta$ might vary with energy scale motivates a broader comparison across physics branches.
+We obtain $\hat\beta=0.342$ for the Feynman benchmark and $\hat\beta=\betaEI$ for the inflationary potentials. The gap of $0.074$ is close to the published simulation-based estimate of $0.076$~\citep{constantin2026} and falls to $0.071$ under the alternative constant conventions. We also observe slow declines for univariate distributions and proposed $f(R)$ gravity models. These comparisons leave the cause of the gap open. Appendix~\ref{app:inflation-gap} gives the estimates, uncertainty intervals and sensitivity checks. The suggestion by \citet{constantin2026} that $\beta$ might vary with energy scale motivates a broader comparison across physics branches.
 
 \subsection{Variation across physics branches}\label{sec:results}
 
-For each branch, we pool the operator counts of all eligible expressions carrying its label, including expressions with multiple labels. Figure~\ref{fig:main} shows the fitted rates for astrophysics and cosmology ($0.292$), quantum mechanics ($0.328$), waves and optics ($0.348$), electromagnetism ($0.354$), fluid and continuum mechanics ($0.360$), mechanics ($0.369$) and thermodynamics and kinetic theory ($0.399$).
+For each branch, we pool the operator counts of all eligible expressions carrying its label, including expressions with multiple labels. Figure~\ref{fig:main} shows the fitted rates for astrophysics and cosmology ($0.292$), quantum mechanics ($0.328$), waves and optics ($0.348$), electromagnetism ($0.354$), fluid and continuum mechanics ($0.360$), mechanics ($0.367$) and thermodynamics and kinetic theory ($0.399$).
 
 Astrophysics and cosmology has the lowest point estimate. Its nominal 95\% interval, $[0.268,0.317]$, is separated from the intervals for electromagnetism, fluid and continuum mechanics, and thermodynamics and kinetic theory, and overlaps those of the other three branches.
 
@@ -192,9 +192,9 @@ R_b=\left(\prod_{g\in\mathcal T_b}r_b(g)\right)^{1/n_b}
 At each grid setting we report $R$ and the number of branches with $R_b>1$. We count the branches before rounding the ratios.
 
 \subsection{Results}
-Across the 1,260 combinations of context length, training weight and mixture share, the overall probability ratio exceeds one at 100\% of settings in random six-fold cross-validation and 94.8\% in the retrospective discovery holdout. All seven branch ratios exceed one together at 99.0\% of settings in cross-validation and 58.3\% in the holdout.
+Across the 1,260 combinations of context length, training weight and mixture share, the overall probability ratio exceeds one at 100\% of settings in random six-fold cross-validation and 94.3\% in the retrospective discovery holdout. All seven branch ratios exceed one together at 99.5\% of settings in cross-validation and 59.3\% in the holdout.
 
-To report one setting for both designs, we select the combination that maximises the geometric mean of their two overall ratios, giving each design equal weight. The best shared setting has ten context slots, a fivefold training weight for formulas in the target branch and a 70\% share for the branch-weighted prior. At this setting, the branch-dependent prior assigns 2.63 times as much probability as the pooled prior to held-out equation forms in cross-validation and 1.50 times as much in the retrospective holdout, on a geometric-average basis across equations. Figure~\ref{fig:prior-comparison} shows that all seven branch ratios exceed one in both evaluations.
+To report one setting for both designs, we select the combination that maximises the geometric mean of their two overall ratios, giving each design equal weight. The best shared setting has ten context slots, a fivefold training weight for formulas in the target branch and a 70\% share for the branch-weighted prior. At this setting, the branch-dependent prior assigns 2.64 times as much probability as the pooled prior to held-out equation forms in cross-validation and 1.50 times as much in the retrospective holdout, on a geometric-average basis across equations. Figure~\ref{fig:prior-comparison} shows that all seven branch ratios exceed one in both evaluations.
 
 \begin{figure}[!tb]
 \centering
@@ -219,7 +219,7 @@ In both evaluations, we knew the underlying equation and measured how much prior
 
 We built a public formula catalogue to investigate what patterns of operator use in physics equations might imply for symbolic regression. Ranked operator frequencies decline more slowly in inflationary potentials than in the Feynman benchmark, and the gap persists under the constant conventions we tested. We also observe a slow decline in collections of univariate probability distributions and proposed $f(R)$ gravity models. The cause of the inflationary gap remains open. The spread of fitted decay rates across seven physics branches motivated us to test whether knowing the branch helps a prior favour the underlying equation form.
 
-We adapted a pooled Katz back-off prior by giving formulas from the target branch greater training weight and blending the resulting model with the pooled prior. Both models learned from the same equations. At the best shared grid setting, the branch-dependent prior assigned 2.63 times as much probability as the pooled prior to held-out equation forms in random six-fold cross-validation and 1.50 times as much in the retrospective discovery holdout, on a geometric-average basis across equations. All seven branches improved at this setting in both evaluations. Across the full grid, the overall ratio exceeded one at all 1,260 settings in cross-validation and at 94.8\% of settings in the retrospective holdout. For the physics branches studied here, fine-tuning a Katz prior with branch information can therefore give the underlying equation form higher prior probability.
+We adapted a pooled Katz back-off prior by giving formulas from the target branch greater training weight and blending the resulting model with the pooled prior. Both models learned from the same equations. At the best shared grid setting, the branch-dependent prior assigned 2.64 times as much probability as the pooled prior to held-out equation forms in random six-fold cross-validation and 1.50 times as much in the retrospective discovery holdout, on a geometric-average basis across equations. All seven branches improved at this setting in both evaluations. Across the full grid, the overall ratio exceeded one at all 1,260 settings in cross-validation and at 94.3\% of settings in the retrospective holdout. For the physics branches studied here, fine-tuning a Katz prior with branch information can therefore give the underlying equation form higher prior probability.
 
 \bibliographystyle{template/iclr2027_conference}
 \bibliography{refs,equation_sources}
@@ -402,7 +402,7 @@ For numerical stability near the exponential limit, we fit the Zipf--Mandelbrot 
 
 For all seven physics branches, the expanded Feynman collection and the Wikipedia collection, the fitted shift reaches $10^6$. At that bound, the two curves are visually indistinguishable over the observed ranks. The large fitted exponents in Table~\ref{tab:rank-law-fits} should therefore be read together with their shifts. Their ratio determines the exponential slope. The 100-expression AI Feynman benchmark and the inflationary potentials give finite shifts below the bound, with little change in fitting error.
 
-The clearest difference occurs in the $f(R)$ collection. Across all \nfR{} expressions, the root-mean-square log error falls from $0.559$ for the exponential to $0.283$ for the Zipf--Mandelbrot law. When one expression represents the 16-member model family, 22 expressions remain and the corresponding errors are $0.296$ and $0.235$. Both laws also describe the decline in operator frequency across the \nLeemis{} univariate distributions. The exponential fit gives $\hat\beta=0.269$. The Zipf--Mandelbrot fit gives $\hat\alpha=15.35$ and $\hat b=46.28$, with a smaller reduction in log error, from $0.275$ to $0.250$.
+The clearest difference occurs in the $f(R)$ collection. Across all \nfR{} expressions, the root-mean-square log error falls from $0.559$ for the exponential to $0.283$ for the Zipf--Mandelbrot law. When one expression represents the 16-member model family, 22 expressions remain and the corresponding errors are $0.296$ and $0.235$. Both laws also describe the decline in operator frequency across the \nLeemis{} univariate distributions. The exponential fit gives $\hat\beta=0.269$. The Zipf--Mandelbrot fit gives $\hat\alpha=15.26$ and $\hat b=45.93$, with a smaller reduction in log error, from $0.274$ to $0.249$.
 
 \begin{table}[!tb]\centering\small
 \caption{Log-least-squares fits to the count series in Figure~\ref{fig:rank-laws}. Log RMSE is the root-mean-square residual on the log-frequency scale. A fitted shift of $10^6$ indicates that the fit reached the numerical bound. The corresponding exponent is conditional on that bound.}
@@ -418,18 +418,18 @@ Quantum mechanics & 0.328 & $3.279\times10^5$ & $10^6$ & 0.4657 & 0.4657 \\
 Waves and optics & 0.348 & $3.479\times10^5$ & $10^6$ & 0.4058 & 0.4058 \\
 Electromagnetism & 0.354 & $3.537\times10^5$ & $10^6$ & 0.2918 & 0.2918 \\
 Fluid and continuum mechanics & 0.360 & $3.597\times10^5$ & $10^6$ & 0.2215 & 0.2215 \\
-Mechanics & 0.369 & $3.685\times10^5$ & $10^6$ & 0.4615 & 0.4615 \\
+Mechanics & 0.367 & $3.668\times10^5$ & $10^6$ & 0.4828 & 0.4828 \\
 Thermodynamics and kinetic theory & 0.399 & $3.987\times10^5$ & $10^6$ & 0.2545 & 0.2545 \\
 \addlinespace
-Inflationary potentials & 0.267 & 117.04 & 426.98 & 0.3312 & 0.3307 \\
+Inflationary potentials & 0.267 & 111.64 & 405.75 & 0.3292 & 0.3287 \\
 $f(R)$ modified gravity, all forms & 0.270 & 3.76 & 4.83 & 0.5589 & 0.2826 \\
 $f(R)$ modified gravity, reduced & 0.298 & 7.51 & 16.80 & 0.2957 & 0.2351 \\
 \addlinespace
-Wikipedia & 0.314 & $3.144\times10^5$ & $10^6$ & 0.2794 & 0.2794 \\
+Wikipedia & 0.313 & $3.129\times10^5$ & $10^6$ & 0.2833 & 0.2833 \\
 AI Feynman benchmark & 0.342 & 74.95 & 210.40 & 0.2358 & 0.2347 \\
-Expanded Feynman & 0.354 & $3.536\times10^5$ & $10^6$ & 0.3385 & 0.3385 \\
+Expanded Feynman & 0.354 & $3.535\times10^5$ & $10^6$ & 0.3418 & 0.3418 \\
 \addlinespace
-Univariate distributions & 0.269 & 15.35 & 46.28 & 0.2749 & 0.2498 \\
+Univariate distributions & 0.269 & 15.26 & 45.93 & 0.2744 & 0.2490 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -440,7 +440,7 @@ We report the fits and sensitivity checks summarised in Section~\ref{sec:ei}. Th
 
 \subsection{Recovery of the decay-rate gap}
 
-We compare log least squares with simulation-based inference on the same ranked operator counts for each collection. The published Wikipedia posterior mean of $0.35$ corresponds to the 78-expression collection described by \citet{constantin2026}. Their \href{https://github.com/andrei-const/physics-formulae-patterns/blob/2aa199b5a1d210dacd122f97c3e8086d3e54f752/ili_zipf.py\#L978-L982}{analysis code} constructs the corresponding input of 839 operator occurrences. Our comparison uses the 41 Wikipedia expressions available in the released formula file.
+We compare log least squares with simulation-based inference on the same ranked operator counts for each collection. The published Wikipedia posterior mean of $0.35$ corresponds to the 78-expression collection described by \citet{constantin2026}. Their \href{https://github.com/andrei-const/physics-formulae-patterns/blob/2aa199b5a1d210dacd122f97c3e8086d3e54f752/ili_zipf.py\#L978-L982}{analysis code} constructs the corresponding input of 839 operator occurrences. We use the transcriptions in our catalogue for all three collections. For Wikipedia, we use the 41 expressions available in the released formula file.
 
 For each collection, we follow the simulation-based procedure of \citet{constantin2026} using 10,000 simulated samples at the observed operator total and a uniform prior on $\beta$ between $0.1$ and $1$. We report the posterior mean and the 2.5th and 97.5th percentiles of the posterior for $\beta$. The simulation-based intervals describe uncertainty under the simulator and prior. For each bootstrap interval, we sample as many expressions as the original collection contains, with replacement. Every selected expression contributes all its operator occurrences each time it is drawn. The ordering and the number of observed ranks can therefore change between fits.
 
@@ -455,13 +455,13 @@ Collection & $n$ & \shortstack[l]{Simulation-based mean\\and 95\% credible inter
 \shortstack[l]{Log-least-squares estimate\\and nominal 95\% bootstrap interval}\\
 \midrule
 Feynman benchmark & 100 & $0.337\ [0.317,0.356]$ & $0.342\ [0.319,0.371]$\\
-Wikipedia, released subset & 41 & $0.332\ [0.298,0.366]$ & $0.334\ [0.288,0.360]$\\
-\textit{Encyclopaedia Inflationaris} & 70 & $0.282\ [0.247,0.322]$ & $0.267\ [0.252,0.291]$\\
+Wikipedia, released subset & 41 & $0.332\ [0.299,0.365]$ & $0.333\ [0.286,0.359]$\\
+\textit{Encyclopaedia Inflationaris} & 70 & $0.273\ [0.238,0.314]$ & $0.267\ [0.252,0.292]$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Within each collection, the intervals from the two methods overlap. Both methods give lower point estimates for the inflationary potentials than for the Feynman benchmark. The individual Feynman and inflationary SBI intervals overlap slightly. The corresponding bootstrap intervals are separated. The gap between the point estimates is 0.055 for the matched simulation-based fits and 0.075 for the direct fits. The published simulation-based estimates for these two collections, $0.342$ and $0.266$, give a gap of $0.076$~\citep{constantin2026}.
+Within each collection, the intervals from the two methods overlap. Both methods give lower point estimates for the inflationary potentials than for the Feynman benchmark. The Feynman and inflationary intervals are separated under each method. The gap between the point estimates is 0.064 for the matched simulation-based fits and 0.074 for the direct fits. The published simulation-based estimates for these two collections, $0.342$ and $0.266$, give a gap of $0.076$~\citep{constantin2026}.
 
 \subsection{Changes to constant conventions}\label{sec:units}
 
@@ -477,14 +477,14 @@ Table~\ref{tab:constant-conventions} shows that the fitted rate falls for the Fe
 \toprule
 Collection & $n$ & Substitution & As written & After substitution \\
 \midrule
-Feynman benchmark & 100 & $c=\hbar=1$ & $0.3417\ [0.319,0.371]$ & $0.3316\ [0.309,0.362]$ \\
-Expanded Wikipedia & 76 & $c=\hbar=1$ & $0.3144\ [0.284,0.344]$ & $0.3145\ [0.284,0.344]$ \\
-\textit{Encyclopaedia Inflationaris} & 70 & $M=1$ & $0.2669\ [0.252,0.291]$ & $0.2593\ [0.244,0.285]$ \\
+Feynman benchmark & 100 & $c=\hbar=1$ & $0.3417\ [0.319,0.371]$ & $0.3316\ [0.308,0.362]$ \\
+Expanded Wikipedia & 76 & $c=\hbar=1$ & $0.3129\ [0.282,0.343]$ & $0.3130\ [0.282,0.342]$ \\
+\textit{Encyclopaedia Inflationaris} & 70 & $M=1$ & $0.2675\ [0.252,0.292]$ & $0.2601\ [0.244,0.287]$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The Feynman--inflation gap changes from $0.075$ to $0.072$. Using the same resampled expressions for the two versions of each collection, we obtain a nominal 95\% bootstrap interval of $[-0.011,0.007]$ for the change in the gap. The tested conventions leave most of the gap intact.
+The Feynman--inflation gap changes from $0.074$ to $0.071$. Using the same resampled expressions for the two versions of each collection, we obtain a nominal 95\% bootstrap interval of $[-0.011,0.007]$ for the change in the gap. The tested conventions leave most of the gap intact.
 
 \subsection{Comparison with univariate distributions}\label{sec:univariate}
 
@@ -510,7 +510,7 @@ The longest root-to-node path among the 1,090 evaluation formulas contains 13 ed
 
 The training weight $w$ and mixture share $\alpha$ act at different stages. During training, each formula carrying the target branch label counts $w$ times and every other formula counts once. When evaluating a held-out expression, we assign a share $\alpha$ to the probability from this branch-weighted fit and a share $1-\alpha$ to the pooled probability. Both probabilities refer to the complete expression tree. At each context length, we evaluate all 90 combinations of the nine integer weights from 2 to 10 and the ten mixture shares from 0.1 to 1.0. The train and test assignments remain fixed as we vary these settings.
 
-Tables~\ref{tab:katz-grid-h1}--\ref{tab:katz-grid-h14} give one table for each context length. Each cell reports the geometric-mean probability ratio across held-out equations, followed in parentheses by the number of branches whose ratio exceeds one. The two rows for each mixture share give the six-fold cross-validation and retrospective holdout results. For example, at $h=10$, $w=5$ and $\alpha=0.7$, the entries are 2.63 (7) and 1.50 (7). Thus, the overall gains differ in size, while all seven branch ratios exceed one in both evaluations. We count improving branches using the unrounded ratios and display the overall ratios to two decimal places.
+Tables~\ref{tab:katz-grid-h1}--\ref{tab:katz-grid-h14} give one table for each context length. Each cell reports the geometric-mean probability ratio across held-out equations, followed in parentheses by the number of branches whose ratio exceeds one. The two rows for each mixture share give the six-fold cross-validation and retrospective holdout results. For example, at $h=10$, $w=5$ and $\alpha=0.7$, the entries are 2.64 (7) and 1.50 (7). Thus, the overall gains differ in size, while all seven branch ratios exceed one in both evaluations. We count improving branches using the unrounded ratios and display the overall ratios to two decimal places.
 
 % Keep the grid tables together at the top of float pages.
 \makeatletter

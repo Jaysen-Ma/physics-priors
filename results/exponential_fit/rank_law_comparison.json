@@ -1,5 +1,5 @@
 {
-  "rank_counts_sha256": "644b45e9cbf03578a2bafe85d5964fba6ebdfd6b8952afcadb620e74e14add5f",
+  "rank_counts_sha256": "fac38a1113bc010af5992f256b0ed116b1e48c84b002c4b1e54068b5b0ed5a9f",
   "zipf_mandelbrot_max_offset": 1000000,
   "collections": {
     "branches": [
@@ -191,34 +191,34 @@
         "label": "Mechanics",
         "n_equations": 154,
         "counts": [
-          555,
-          285,
+          563,
+          290,
           154,
           122,
           107,
-          83,
-          73,
+          85,
+          74,
           56,
           33,
           29,
-          16,
+          18,
           15,
-          12,
+          14,
           3,
           1,
           1
         ],
         "exponential": {
-          "beta": 0.3685394067745574,
-          "log_rmse": 0.4614916510889959
+          "beta": 0.366768676900852,
+          "log_rmse": 0.4827705701037032
         },
         "zipf_mandelbrot": {
-          "alpha": 368542.2065763321,
+          "alpha": 366771.4633259966,
           "offset": 1000000,
           "offset_bound_reached": true,
           "curvature": 9.99999000001e-07,
-          "first_rank_slope": 0.3685418380344941,
-          "log_rmse": 0.46149412141467355
+          "first_rank_slope": 0.36677109655490003,
+          "log_rmse": 0.48277295402665926
         }
       },
       {
@@ -263,19 +263,19 @@
         "label": "Inflationary potentials",
         "n_equations": 70,
         "counts": [
-          365,
+          367,
           219,
-          168,
-          166,
+          172,
+          171,
           81,
           69,
           57,
-          56,
+          57,
           45,
-          30,
+          32,
           26,
           25,
-          24,
+          23,
           17,
           8,
           4,
@@ -290,16 +290,16 @@
           1
         ],
         "exponential": {
-          "beta": 0.2668559316941156,
-          "log_rmse": 0.33117482352365185
+          "beta": 0.26749299638198926,
+          "log_rmse": 0.3292355541033207
         },
         "zipf_mandelbrot": {
-          "alpha": 117.04459333257003,
-          "offset": 426.9772729450953,
+          "alpha": 111.64367599972775,
+          "offset": 405.74889477794176,
           "offset_bound_reached": false,
-          "curvature": 0.002336572671531296,
-          "first_rank_slope": 0.2734831981313773,
-          "log_rmse": 0.3307344029172089
+          "curvature": 0.0024585192801714543,
+          "first_rank_slope": 0.27447812995454574,
+          "log_rmse": 0.3287425802585939
         }
       },
       {
@@ -390,10 +390,10 @@
         "label": "Wikipedia",
         "n_equations": 76,
         "counts": [
-          351,
-          185,
-          107,
-          103,
+          349,
+          183,
+          108,
+          104,
           66,
           43,
           38,
@@ -402,23 +402,23 @@
           12,
           11,
           10,
-          7,
+          8,
           7,
           6,
           2,
           1
         ],
         "exponential": {
-          "beta": 0.31444315854776156,
-          "log_rmse": 0.2794153156408867
+          "beta": 0.31290952570474173,
+          "log_rmse": 0.28331627520329905
         },
         "zipf_mandelbrot": {
-          "alpha": 314445.77344039426,
+          "alpha": 312912.12806391856,
           "offset": 1000000,
           "offset_bound_reached": true,
           "curvature": 9.99999000001e-07,
-          "first_rank_slope": 0.31444545899493526,
-          "log_rmse": 0.2794154118938283
+          "first_rank_slope": 0.3129118151521034,
+          "log_rmse": 0.2833164232897183
         }
       },
       {
@@ -464,19 +464,19 @@
         "label": "Expanded Feynman",
         "n_equations": 1016,
         "counts": [
-          3493,
-          2302,
+          3501,
+          2307,
           986,
           846,
           742,
           718,
-          387,
-          379,
+          388,
+          381,
           196,
           181,
           142,
-          114,
-          81,
+          116,
+          83,
           31,
           26,
           16,
@@ -488,16 +488,16 @@
           1
         ],
         "exponential": {
-          "beta": 0.35357588810550206,
-          "log_rmse": 0.33852479810181013
+          "beta": 0.35354370054691153,
+          "log_rmse": 0.34177684745742715
         },
         "zipf_mandelbrot": {
-          "alpha": 353579.4451152495,
+          "alpha": 353547.256845588,
           "offset": 1000000,
           "offset_bound_reached": true,
           "curvature": 9.99999000001e-07,
-          "first_rank_slope": 0.35357909153615796,
-          "log_rmse": 0.3385299461151157
+          "first_rank_slope": 0.3535469032986847,
+          "log_rmse": 0.341781988150195
         }
       }
     ]
@@ -507,11 +507,11 @@
     "n_equations": 61,
     "counts": [
       364,
-      131,
+      132,
       117,
       102,
       70,
-      68,
+      67,
       46,
       36,
       27,
@@ -531,18 +531,18 @@
       1,
       1
     ],
-    "catalogue_sha256": "83b1204002d9df74c03851e10a3434547f22acdac93f44b2ee470fe814677f93",
+    "catalogue_sha256": "41a30fbf817c28b39a9b5aa269c9d9ca6f00f41c96217fd50c166d80112850d4",
     "exponential": {
-      "beta": 0.2692400792785818,
-      "log_rmse": 0.2748881841850588
+      "beta": 0.26925563234960254,
+      "log_rmse": 0.27436276063340626
     },
     "zipf_mandelbrot": {
-      "alpha": 15.35218501945844,
-      "offset": 46.277751934449675,
+      "alpha": 15.257168945038947,
+      "offset": 45.92520153092592,
       "offset_bound_reached": false,
-      "curvature": 0.02115159793102037,
-      "first_rank_slope": 0.32472324489421905,
-      "log_rmse": 0.2498263658615499
+      "curvature": 0.021310510501291142,
+      "first_rank_slope": 0.32513805902322557,
+      "log_rmse": 0.24895053799220235
     }
   }
 }

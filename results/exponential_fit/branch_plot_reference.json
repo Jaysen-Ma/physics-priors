@@ -1,6 +1,6 @@
 {
   "description": "Saved non-fluid estimates in the manuscript branch comparison.",
-  "feynman_summary_sha256": "fb3a128356f06fa97d0986a7eeb75ef2f83b74ecf4e9f35e045d0ad8fb4ceac9",
+  "feynman_summary_sha256": "2c0ccbccc1049fb53949311b5d5c3376bdd4041b41cb6f406fb8939c9c1c5618",
   "branches": [
     {
       "label": "Astrophysics and cosmology",
@@ -41,10 +41,10 @@
     {
       "label": "Mechanics",
       "n_equations": 154,
-      "beta": 0.3685394067745574,
+      "beta": 0.366768676900852,
       "ci95": [
-        0.31414109340894286,
-        0.3858600949135684
+        0.3102806490961479,
+        0.3847397139316854
       ]
     },
     {
@@ -79,10 +79,10 @@
     {
       "label": "Inflationary potentials",
       "n_equations": 70,
-      "beta": 0.2668559316941156,
+      "beta": 0.26749299638198926,
       "ci95": [
-        0.2516014615538716,
-        0.2912711775389724
+        0.2520486306273602,
+        0.2920549818609689
       ]
     }
   ],
@@ -90,10 +90,10 @@
     {
       "label": "Expanded Feynman",
       "n_equations": 1016,
-      "beta": 0.35357588810550206,
+      "beta": 0.35354370054691153,
       "ci95": [
-        0.3322035542144993,
-        0.36575660725411757
+        0.33216243816382596,
+        0.3657229094301478
       ]
     },
     {
@@ -108,10 +108,10 @@
     {
       "label": "Wikipedia",
       "n_equations": 76,
-      "beta": 0.31444315854776156,
+      "beta": 0.31290952570474173,
       "ci95": [
-        0.2840862746482775,
-        0.34395228455023213
+        0.282029165494047,
+        0.3425059853659285
       ]
     }
   ]

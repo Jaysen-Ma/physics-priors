@@ -44,7 +44,7 @@ from physics_priors.catalog import (  # noqa: E402
     record_as_entry, rewrite_units, scatter_records,
 )
 from physics_priors.catalog_tools import feynman as FY  # noqa: E402
-from physics_priors.paths import PACKAGE_DIR, ROOT, code_hashes, require_checkout  # noqa: E402
+from physics_priors.paths import ROOT, code_hashes, require_checkout  # noqa: E402
 from physics_priors.exponential_fit import (  # noqa: E402
     BOUNDS,
     BOUND_TOL,
@@ -382,25 +382,6 @@ def main() -> int:
     print("fit paired change in the Feynman–inflation gap", flush=True)
     gap = paired_convention_gap(unit_matrices, n_boot)
 
-    rank_curves = {}
-    for key in ORDER:
-        fit = fit_exponential(full_matrix[groups[key]].sum(axis=0))
-        counts = fit.counts
-        freq = counts / counts.sum()
-        if fit.beta is None:
-            model = None
-        else:
-            logp = -fit.beta * np.arange(1, counts.size + 1)
-            logp -= np.logaddexp.reduce(logp)
-            model = np.exp(logp).tolist()
-        rank_curves[key] = {
-            "rank": list(range(1, counts.size + 1)),
-            "frequency": freq.tolist(),
-            "model": model,
-            "beta": fit.beta,
-        }
-
-    code_path = PACKAGE_DIR / "exponential_fit.py"
     code_files = [
         "__init__.py",
         "exponential_fit.py",
@@ -442,7 +423,6 @@ def main() -> int:
             "branch_resampling": "Each formula has one bootstrap multiplicity across all of its branches.",
         },
         "provenance": {
-            "fit_module_sha256": sha256(code_path),
             "code_sha256": code_hashes(code_files),
             "git_head": git_head,
             "versions": {"python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__},
@@ -457,7 +437,6 @@ def main() -> int:
         "branches": branches,
         "units": units,
         "constant_convention_gap": gap,
-        "rank_curves": rank_curves,
         "runtime_s": time.time() - t0,
     }
     safe = json_ready(payload)
