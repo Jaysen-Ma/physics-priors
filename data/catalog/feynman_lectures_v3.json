@@ -5,7 +5,6 @@
   "source_url": "https://www.feynmanlectures.caltech.edu/III_toc.html",
   "board_url": "https://www.feynmanlectures.caltech.edu/III_toc.html",
   "board_label": "Feynman Lectures Vol. III",
-  "public": true,
   "release_formulas": true,
   "copyright_note": "(c) California Institute of Technology. Expressions shown with a link to the source equation at feynmanlectures.caltech.edu.",
   "extraction": "user-saved chapter HTML (data/feynman/) -> MathJax TeX + page macros -> display equations -> selection rule quantity = closed-form RHS (+ Feynman-specific hazards) -> sympy parse_latex -> metalaw.count_operators; see .scratch/feynman_v1/",
@@ -88,7 +87,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Eq:III:10:3",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S1-p4",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-1 The hydrogen molecular ion, Eq. (III.10.3)",
       "notes": "LaTeX: E_{\\mathit{I}} = \\frac{H_{11} +H_{22}}{2} + \\sqrt{( \\frac{H_{11} -H_{22}}{2} )^2 + H_{12}H_{21}}; RHS used: \\frac{H_{11} +H_{22}}{2} + \\sqrt{( \\frac{H_{11} -H_{22}}{2} )^2 + H_{12}H_{21}}",
       "name": "",
@@ -100,7 +99,6 @@
         "H_22"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -252,7 +250,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Eq:III:10:3",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S1-p4",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-1 The hydrogen molecular ion, Eq. (III.10.3)",
       "notes": "LaTeX: E_{\\mathit{II}} = \\frac{H_{11} +H_{22}}{2} - \\sqrt{( \\frac{H_{11} -H_{22}}{2} )^2 + H_{12}H_{21}}; RHS used: \\frac{H_{11} +H_{22}}{2} - \\sqrt{( \\frac{H_{11} -H_{22}}{2} )^2 + H_{12}H_{21}}",
       "name": "",
@@ -264,7 +262,6 @@
         "H_22"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -416,7 +413,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Eq:III:10:8",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S1-p15",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-1 The hydrogen molecular ion, Eq. (III.10.8)",
       "notes": "LaTeX: E_{\\mathit{I}} =H_{11}+ \\frac{A^2}{(H_{11}-H_{22})}; RHS used: H_{11}+ \\frac{A^2}{(H_{11}-H_{22})}",
       "name": "",
@@ -427,7 +424,6 @@
         "H_22"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -518,7 +514,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Eq:III:10:8",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S1-p15",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-1 The hydrogen molecular ion, Eq. (III.10.8)",
       "notes": "LaTeX: E_{\\mathit{II}} =H_{22}- \\frac{A^2}{(H_{11}-H_{22})}; RHS used: H_{22}- \\frac{A^2}{(H_{11}-H_{22})}",
       "name": "",
@@ -529,7 +525,6 @@
         "H_22"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -619,7 +614,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S1-p18",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-1 The hydrogen molecular ion, unnumbered display after Eq. (III.10.9)",
       "notes": "LaTeX: p=i\\sqrt{2mW_H}; RHS used: i\\sqrt{2mW_H}",
       "name": "",
@@ -631,7 +626,6 @@
         "m"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -720,7 +714,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S2-p4",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-2 Nuclear forces, unnumbered display after Eq. (III.10.13)",
       "notes": "LaTeX: E^2=p^2c^2+m_\\pi^2c^4; RHS used: p^2c^2+m_\\pi^2c^4",
       "name": "",
@@ -732,7 +726,6 @@
         "p"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -886,7 +879,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S2-p4",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-2 Nuclear forces, unnumbered display after Eq. (III.10.13)",
       "notes": "LaTeX: p=im_\\pi c; RHS used: im_\\pi c",
       "name": "",
@@ -898,7 +891,6 @@
         "m_pi"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -996,7 +988,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Eq:III:10:19",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S6-p6",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-6 The Hamiltonian of a spin one-half particle in a magnetic field, Eq. (III.10.19)",
       "notes": "LaTeX: E_{\\mathit{I}} =-\\mu\\sqrt{B_x^2+B_y^2+B_z^2}; RHS used: -\\mu\\sqrt{B_x^2+B_y^2+B_z^2}",
       "name": "",
@@ -1008,7 +1000,6 @@
         "mu"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1128,7 +1119,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Eq:III:10:19",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S6-p6",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-6 The Hamiltonian of a spin one-half particle in a magnetic field, Eq. (III.10.19)",
       "notes": "LaTeX: E_{\\mathit{II}} =+\\mu\\sqrt{B_x^2+B_y^2+B_z^2}; RHS used: +\\mu\\sqrt{B_x^2+B_y^2+B_z^2}",
       "name": "",
@@ -1140,7 +1131,6 @@
         "mu"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1252,7 +1242,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S6-p7",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-6 The Hamiltonian of a spin one-half particle in a magnetic field, unnumbered display after Eq. (III.10.19)",
       "notes": "LaTeX: H_{22}=-H_{11}; RHS used: -H_{11}",
       "name": "",
@@ -1261,7 +1251,6 @@
         "H_11"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Neg",
         "arity": "unary",
@@ -1310,7 +1299,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S6-p8",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-6 The Hamiltonian of a spin one-half particle in a magnetic field, unnumbered display after Eq. (III.10.20)",
       "notes": "LaTeX: H_{11} =-\\mu B_z; RHS used: -\\mu B_z",
       "name": "",
@@ -1320,7 +1309,6 @@
         "mu"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1383,7 +1371,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S6-p8",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-6 The Hamiltonian of a spin one-half particle in a magnetic field, unnumbered display after Eq. (III.10.20)",
       "notes": "LaTeX: H_{22} =\\mu B_z; RHS used: \\mu B_z",
       "name": "",
@@ -1393,7 +1381,6 @@
         "mu"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1448,7 +1435,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S6-p9",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-6 The Hamiltonian of a spin one-half particle in a magnetic field, unnumbered display after Eq. (III.10.21)",
       "notes": "LaTeX: H_{12}=\\mu(B_x+iB_y); RHS used: \\mu(B_x+iB_y)",
       "name": "",
@@ -1461,7 +1448,6 @@
         "mu"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1543,7 +1529,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S7-p4",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-7 The spinning electron in a magnetic field, unnumbered display after Eq. (III.10.24)",
       "notes": "LaTeX: B_z =B\\cos\\theta; RHS used: B\\cos\\theta",
       "name": "",
@@ -1553,7 +1539,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1616,7 +1601,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S7-p4",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-7 The spinning electron in a magnetic field, unnumbered display after Eq. (III.10.24)",
       "notes": "LaTeX: B_x =B\\sin\\theta\\cos\\phi; RHS used: B\\sin\\theta\\cos\\phi",
       "name": "",
@@ -1627,7 +1612,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1711,7 +1695,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S7-p4",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-7 The spinning electron in a magnetic field, unnumbered display after Eq. (III.10.24)",
       "notes": "LaTeX: B_y =B\\sin\\theta\\sin\\phi; RHS used: B\\sin\\theta\\sin\\phi",
       "name": "",
@@ -1722,7 +1706,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1805,7 +1788,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Eq:III:10:25",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S7-p4",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-7 The spinning electron in a magnetic field, Eq. (III.10.25)",
       "notes": "LaTeX: H_{11} =-\\mu B\\cos\\theta; RHS used: -\\mu B\\cos\\theta",
       "name": "",
@@ -1816,7 +1799,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1900,7 +1882,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Eq:III:10:25",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S7-p4",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-7 The spinning electron in a magnetic field, Eq. (III.10.25)",
       "notes": "LaTeX: H_{12} =-\\mu B(\\sin \\theta)(\\cos\\phi-i\\sin\\phi); RHS used: -\\mu B(\\sin \\theta)(\\cos\\phi-i\\sin\\phi)",
       "name": "",
@@ -1914,7 +1896,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2053,7 +2034,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Eq:III:10:26",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S7-p4",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-7 The spinning electron in a magnetic field, Eq. (III.10.26)",
       "notes": "LaTeX: H_{12}=-\\mu B\\sin\\theta e^{-i\\phi}; RHS used: -\\mu B\\sin\\theta e^{-i\\phi}",
       "name": "",
@@ -2067,7 +2048,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2192,7 +2172,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S7-p8",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-7 The spinning electron in a magnetic field, unnumbered display after Eq. (III.10.31)",
       "notes": "LaTeX: C_1=C_1(0)e^{-iE_{\\mathit{I}}t/\\hbar}=C_1(0)e^{+i\\mu Bt/\\hbar}; RHS used: C_1(0)e^{+i\\mu Bt/\\hbar}",
       "name": "",
@@ -2207,7 +2187,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2323,7 +2302,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_10.html#Ch10-S7-p8",
       "source_locator": "Vol. III, ch. 10 Other Two-State Systems, sec. 10-7 The spinning electron in a magnetic field, unnumbered display after Eq. (III.10.31)",
       "notes": "LaTeX: C_2=C_2(0)e^{-iE_{\\mathit{II}}t/\\hbar}=C_2(0)e^{-i\\mu Bt/\\hbar}; RHS used: C_2(0)e^{-i\\mu Bt/\\hbar}",
       "name": "",
@@ -2338,7 +2317,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2462,7 +2440,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_11.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_11.html#Ch11-S1-p12",
       "source_locator": "Vol. III, ch. 11 More Two-State Systems, sec. 11-1 The Pauli spin matrices, unnumbered display after Eq. (III.11.11)",
       "notes": "LaTeX: C_{ij}=A_{ij}+B_{ij}; RHS used: A_{ij}+B_{ij}",
       "name": "",
@@ -2472,7 +2450,6 @@
         "B_i_j"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -2527,7 +2504,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_11.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_11.html#Ch11-S4-p4",
       "source_locator": "Vol. III, ch. 11 More Two-State Systems, sec. 11-4 The polarization states of the photon, unnumbered display after Eq. (III.11.33)",
       "notes": "LaTeX: \\langle{x} | {x'}\\rangle=\\cos\\theta; RHS used: \\cos\\theta",
       "name": "",
@@ -2536,7 +2513,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "cos",
         "arity": "unary",
@@ -2585,7 +2561,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_11.html#Eq:III:11:53",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_11.html#Ch11-S5-p23",
       "source_locator": "Vol. III, ch. 11 More Two-State Systems, sec. 11-5 The neutral K-meson2, Eq. (III.11.53)",
       "notes": "LaTeX: C_1=C_1(0)e^{-\\beta t}e^{-i\\alpha t}; RHS used: C_1(0)e^{-\\beta t}e^{-i\\alpha t}",
       "name": "",
@@ -2599,7 +2575,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2736,7 +2711,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_11.html#Eq:III:11:55",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_11.html#Ch11-S5-p26",
       "source_locator": "Vol. III, ch. 11 More Two-State Systems, sec. 11-5 The neutral K-meson2, Eq. (III.11.55)",
       "notes": "LaTeX: C_{m}=\\frac{1}{\\sqrt{2}} (C_1-C_2)= \\frac{1}{2}(e^{-\\beta t}e^{-i\\alpha t}-1); RHS used: \\frac{1}{2}(e^{-\\beta t}e^{-i\\alpha t}-1)",
       "name": "",
@@ -2749,7 +2724,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -2901,7 +2875,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_11.html#Eq:III:11:59",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_11.html#Ch11-S6-p3",
       "source_locator": "Vol. III, ch. 11 More Two-State Systems, sec. 11-6 Generalization to $\\boldsymbol{N}$-state systems, Eq. (III.11.59)",
       "notes": "LaTeX: C_i=a_ie^{-(i/\\hbar)Et}; RHS used: a_ie^{-(i/\\hbar)Et}",
       "name": "",
@@ -2915,7 +2889,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3026,7 +2999,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Eq:III:12:25",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S3-p3",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-3 The energy levels, Eq. (III.12.25)",
       "notes": "LaTeX: E_{\\mathit{IV}} =-3A; RHS used: -3A",
       "name": "",
@@ -3035,7 +3008,6 @@
         "A"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3098,7 +3070,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Eq:III:12:26",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S3-p5",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-3 The energy levels, Eq. (III.12.26)",
       "notes": "LaTeX: f=\\omega/2\\pi=(1{,}420{,}405{,}751.800\\pm0.028)\\text{ cycles per second}; RHS used: \\omega/2\\pi",
       "name": "",
@@ -3109,7 +3081,6 @@
         "omega"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -3178,7 +3149,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S4-p6",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-4 The Zeeman splitting, unnumbered display after Eq. (III.12.31)",
       "notes": "LaTeX: E_{\\mathit{I}} =A-(\\mu_{\\text{e}}+\\mu_{\\text{p}})B; RHS used: A-(\\mu_{\\text{e}}+\\mu_{\\text{p}})B",
       "name": "",
@@ -3190,7 +3161,6 @@
         "mu_p"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -3273,7 +3243,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S4-p6",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-4 The Zeeman splitting, unnumbered display after Eq. (III.12.32)",
       "notes": "LaTeX: E_{\\mathit{II}} =A+(\\mu_{\\text{e}}+\\mu_{\\text{p}})B; RHS used: A+(\\mu_{\\text{e}}+\\mu_{\\text{p}})B",
       "name": "",
@@ -3285,7 +3255,6 @@
         "mu_p"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -3367,7 +3336,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Eq:III:12:35",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S4-p7",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-4 The Zeeman splitting, Eq. (III.12.35)",
       "notes": "LaTeX: E_{\\mathit{III}} = A\\{-1+2\\sqrt{1+(\\mu_{\\text{e}}-\\mu_{\\text{p}})^2B^2/4A^2}\\}; RHS used: A\\{-1+2\\sqrt{1+(\\mu_{\\text{e}}-\\mu_{\\text{p}})^2B^2/4A^2}\\}",
       "name": "",
@@ -3379,7 +3348,6 @@
         "mu_p"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3566,7 +3534,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Eq:III:12:35",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S4-p7",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-4 The Zeeman splitting, Eq. (III.12.35)",
       "notes": "LaTeX: E_{\\mathit{IV}} = -A\\{1+2\\sqrt{1+(\\mu_{\\text{e}}-\\mu_{\\text{p}})^2B^2/4A^2}\\}; RHS used: -A\\{1+2\\sqrt{1+(\\mu_{\\text{e}}-\\mu_{\\text{p}})^2B^2/4A^2}\\}",
       "name": "",
@@ -3578,7 +3546,6 @@
         "mu_p"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Neg",
         "arity": "unary",
@@ -3765,7 +3732,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Eq:III:12:37",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S4-p9",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-4 The Zeeman splitting, Eq. (III.12.37)",
       "notes": "LaTeX: E_{\\mathit{I}} =A+\\mu B; RHS used: A+\\mu B",
       "name": "",
@@ -3776,7 +3743,6 @@
         "mu"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -3845,7 +3811,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Eq:III:12:37",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S4-p9",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-4 The Zeeman splitting, Eq. (III.12.37)",
       "notes": "LaTeX: E_{\\mathit{II}} =A-\\mu B; RHS used: A-\\mu B",
       "name": "",
@@ -3856,7 +3822,6 @@
         "mu"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -3925,7 +3890,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Eq:III:12:37",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S4-p9",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-4 The Zeeman splitting, Eq. (III.12.37)",
       "notes": "LaTeX: E_{\\mathit{III}} =A\\{-1+2\\sqrt{1+\\mu'^2B^2/4A^2}\\}; RHS used: A\\{-1+2\\sqrt{1+\\mu'^2B^2/4A^2}\\}",
       "name": "",
@@ -3935,7 +3900,6 @@
         "B"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4114,7 +4078,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Eq:III:12:37",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S4-p9",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-4 The Zeeman splitting, Eq. (III.12.37)",
       "notes": "LaTeX: E_{\\mathit{IV}} =-A\\{1+2\\sqrt{1+\\mu'^2B^2/4A^2}\\}; RHS used: -A\\{1+2\\sqrt{1+\\mu'^2B^2/4A^2}\\}",
       "name": "",
@@ -4124,7 +4088,6 @@
         "B"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4303,7 +4266,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Eq:III:12:43",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S5-p6",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-5 The states in a magnetic field, Eq. (III.12.43)",
       "notes": "LaTeX: J_z=m\\hbar; RHS used: m\\hbar",
       "name": "",
@@ -4314,7 +4277,6 @@
         "m"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4369,7 +4331,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S6-p5",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-6 The projection matrix for spin one6, unnumbered display after Eq. (III.12.44)",
       "notes": "LaTeX: \\langle{+' +'} | {+ +}\\rangle=a^2; RHS used: a^2",
       "name": "",
@@ -4378,7 +4340,6 @@
         "a"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Pow2",
         "arity": "unary",
@@ -4427,7 +4388,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S6-p5",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-6 The projection matrix for spin one6, unnumbered display after Eq. (III.12.44)",
       "notes": "LaTeX: a=\\langle{+'} | {+}\\rangle=e^{i\\phi/2}; RHS used: e^{i\\phi/2}",
       "name": "",
@@ -4438,7 +4399,6 @@
         "phi"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "exp",
         "arity": "unary",
@@ -4515,7 +4475,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Eq:III:12:45",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S6-p5",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-6 The projection matrix for spin one6, Eq. (III.12.45)",
       "notes": "LaTeX: \\langle{+T} | {+S}\\rangle=\\langle{+' +'} | {+ +}\\rangle= (e^{i\\phi/2})^2=e^{i\\phi}; RHS used: e^{i\\phi}",
       "name": "",
@@ -4526,7 +4486,6 @@
         "phi"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "exp",
         "arity": "unary",
@@ -4589,7 +4548,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Eq:III:12:46",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S6-p6",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-6 The projection matrix for spin one6, Eq. (III.12.46)",
       "notes": "LaTeX: \\langle{+' -'} | {+ +}\\rangle = \\langle{+'} | {+}\\rangle_{\\text{e}}\\langle{-'} | {+}\\rangle_{\\text{p}}= ab; RHS used: ab",
       "name": "",
@@ -4599,7 +4558,6 @@
         "b"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4654,7 +4612,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Eq:III:12:46",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_12.html#Ch12-S6-p6",
       "source_locator": "Vol. III, ch. 12 The Hyperfine Splitting in Hydrogen, sec. 12-6 The projection matrix for spin one6, Eq. (III.12.46)",
       "notes": "LaTeX: \\langle{-' -'} | {+ +}\\rangle = \\langle{-'} | {+}\\rangle_{\\text{e}}\\langle{-'} | {+}\\rangle_{\\text{p}}= b^2; RHS used: b^2",
       "name": "",
@@ -4663,7 +4621,6 @@
         "b"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Pow2",
         "arity": "unary",
@@ -4712,7 +4669,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:5",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S2-p1",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-2 States of definite energy, Eq. (III.13.5)",
       "notes": "LaTeX: C_n=a_ne^{-iEt/\\hbar}; RHS used: a_ne^{-iEt/\\hbar}",
       "name": "",
@@ -4726,7 +4683,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4837,7 +4793,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:7",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S2-p2",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-2 States of definite energy, Eq. (III.13.7)",
       "notes": "LaTeX: C_n=ae^{-iEt/\\hbar}; RHS used: ae^{-iEt/\\hbar}",
       "name": "",
@@ -4851,7 +4807,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4962,7 +4917,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:10",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S2-p3",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-2 States of definite energy, Eq. (III.13.10)",
       "notes": "LaTeX: a=e^{ikx_n}; RHS used: e^{ikx_n}",
       "name": "",
@@ -4974,7 +4929,6 @@
         "x_n"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "exp",
         "arity": "unary",
@@ -5050,7 +5004,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:12",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S2-p3",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-2 States of definite energy, Eq. (III.13.12)",
       "notes": "LaTeX: E=E_0-Ae^{ikb}-Ae^{-ikb}; RHS used: E_0-Ae^{ikb}-Ae^{-ikb}",
       "name": "",
@@ -5064,7 +5018,6 @@
         "k"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -5234,7 +5187,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:13",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S2-p3",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-2 States of definite energy, Eq. (III.13.13)",
       "notes": "LaTeX: E=E_0-2A\\cos kb; RHS used: E_0-2A\\cos kb",
       "name": "",
@@ -5246,7 +5199,6 @@
         "k"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -5349,7 +5301,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:14",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S2-p4",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-2 States of definite energy, Eq. (III.13.14)",
       "notes": "LaTeX: C_n=e^{ikx_n}e^{-(i/\\hbar)Et}; RHS used: e^{ikx_n}e^{-(i/\\hbar)Et}",
       "name": "",
@@ -5364,7 +5316,6 @@
         "x_n"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5508,7 +5459,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S2-p9",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-2 States of definite energy, unnumbered display after Eq. (III.13.15)",
       "notes": "LaTeX: a=e^{i(2\\pi/b)x_n}; RHS used: e^{i(2\\pi/b)x_n}",
       "name": "",
@@ -5521,7 +5472,6 @@
         "x_n"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "exp",
         "arity": "unary",
@@ -5624,7 +5574,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:16",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S2-p13",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-2 States of definite energy, Eq. (III.13.16)",
       "notes": "LaTeX: E=Ak^2b^2; RHS used: Ak^2b^2",
       "name": "",
@@ -5635,7 +5585,6 @@
         "k"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5718,7 +5667,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:18",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S3-p2",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-3 Time-dependent states, Eq. (III.13.18)",
       "notes": "LaTeX: v=\\frac{2Ab^2}{\\hbar} k; RHS used: \\frac{2Ab^2}{\\hbar} k",
       "name": "",
@@ -5731,7 +5680,6 @@
         "k"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5834,7 +5782,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:19",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S3-p2",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-3 Time-dependent states, Eq. (III.13.19)",
       "notes": "LaTeX: E=\\frac{1}{2}m_{\\text{eff}} v^2; RHS used: \\frac{1}{2}m_{\\text{eff}} v^2",
       "name": "",
@@ -5844,7 +5792,6 @@
         "v"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -5921,7 +5868,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:20",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S3-p2",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-3 Time-dependent states, Eq. (III.13.20)",
       "notes": "LaTeX: m_{\\text{eff}}=\\frac{\\hbar^2}{2Ab^2}; RHS used: \\frac{\\hbar^2}{2Ab^2}",
       "name": "",
@@ -5933,7 +5880,6 @@
         "b"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6030,7 +5976,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:23",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S4-p3",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-4 An electron in a three-dimensional lattice, Eq. (III.13.23)",
       "notes": "LaTeX: C(x,y,z)=e^{-iEt/\\hbar}e^{i(k_xx+k_yy+k_zz)}; RHS used: e^{-iEt/\\hbar}e^{i(k_xx+k_yy+k_zz)}",
       "name": "",
@@ -6049,7 +5995,6 @@
         "z"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6246,7 +6191,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:24",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S4-p3",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-4 An electron in a three-dimensional lattice, Eq. (III.13.24)",
       "notes": "LaTeX: E=E_0 - 2A_x \\cos k_xa - 2A_y \\cos k_yb - 2A_z \\cos k_zc; RHS used: E_0 - 2A_x \\cos k_xa - 2A_y \\cos k_yb - 2A_z \\cos k_zc",
       "name": "",
@@ -6265,7 +6210,6 @@
         "k_z"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -6665,7 +6609,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:26",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S4-p5",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-4 An electron in a three-dimensional lattice, Eq. (III.13.26)",
       "notes": "LaTeX: E=E_{\\text{min}}+A_xa^2k_x^2+A_yb^2k_y^2+A_zc^2k_z^2; RHS used: E_{\\text{min}}+A_xa^2k_x^2+A_yb^2k_y^2+A_zc^2k_z^2",
       "name": "",
@@ -6684,7 +6628,6 @@
         "k_z"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -7041,7 +6984,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S4-p6",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-4 An electron in a three-dimensional lattice, unnumbered display after Eq. (III.13.26)",
       "notes": "LaTeX: E=E_{\\text{min}}+Aa^2(k_x^2+k_y^2+k_z^2); RHS used: E_{\\text{min}}+Aa^2(k_x^2+k_y^2+k_z^2)",
       "name": "",
@@ -7055,7 +6998,6 @@
         "k_z"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -7192,7 +7134,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:27",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S4-p6",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-4 An electron in a three-dimensional lattice, Eq. (III.13.27)",
       "notes": "LaTeX: E=E_{\\text{min}}+Aa^2k^2; RHS used: E_{\\text{min}}+Aa^2k^2",
       "name": "",
@@ -7204,7 +7146,6 @@
         "k"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -7301,7 +7242,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S6-p5",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-6 Scattering from imperfections in the lattice, unnumbered display after Eq. (III.13.28)",
       "notes": "LaTeX: a=e^{-ikx_n}; RHS used: e^{-ikx_n}",
       "name": "",
@@ -7313,7 +7254,6 @@
         "x_n"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "exp",
         "arity": "unary",
@@ -7397,7 +7337,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:29",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S6-p5",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-6 Scattering from imperfections in the lattice, Eq. (III.13.29)",
       "notes": "LaTeX: a_n=\\alpha e^{ikx_n}+\\beta e^{-ikx_n}; RHS used: \\alpha e^{ikx_n}+\\beta e^{-ikx_n}",
       "name": "",
@@ -7411,7 +7351,6 @@
         "x_n"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -7568,7 +7507,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:34",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S6-p9",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-6 Scattering from imperfections in the lattice, Eq. (III.13.34)",
       "notes": "LaTeX: a_0=1+\\beta; RHS used: 1+\\beta",
       "name": "",
@@ -7577,7 +7516,6 @@
         "beta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -7632,7 +7570,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:37",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S6-p10",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-6 Scattering from imperfections in the lattice, Eq. (III.13.37)",
       "notes": "LaTeX: \\beta=\\frac{-F}{F-2iA\\sin kb}; RHS used: \\frac{-F}{F-2iA\\sin kb}",
       "name": "",
@@ -7646,7 +7584,6 @@
         "k"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -7784,7 +7721,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:41",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S7-p2",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-7 Trapping by a lattice imperfection, Eq. (III.13.41)",
       "notes": "LaTeX: E=E_0-A(e^{\\kappa b}+e^{-\\kappa b}); RHS used: E_0-A(e^{\\kappa b}+e^{-\\kappa b})",
       "name": "",
@@ -7796,7 +7733,6 @@
         "kappa"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -7928,7 +7864,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:43",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S7-p2",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-7 Trapping by a lattice imperfection, Eq. (III.13.43)",
       "notes": "LaTeX: E=E_0-\\sqrt{4A^2+F^2}; RHS used: E_0-\\sqrt{4A^2+F^2}",
       "name": "",
@@ -7939,7 +7875,6 @@
         "F"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -8045,7 +7980,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:44",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S8-p3",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-8 Scattering amplitudes and bound states, Eq. (III.13.44)",
       "notes": "LaTeX: \\beta=\\frac{-F}{F-i\\sqrt{4A^2-(E-E_0)^2}}; RHS used: \\frac{-F}{F-i\\sqrt{4A^2-(E-E_0)^2}}",
       "name": "",
@@ -8059,7 +7994,6 @@
         "F"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8212,7 +8146,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Eq:III:13:45",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_13.html#Ch13-S8-p3",
       "source_locator": "Vol. III, ch. 13 Propagation in a Crystal Lattice, sec. 13-8 Scattering amplitudes and bound states, Eq. (III.13.45)",
       "notes": "LaTeX: \\beta=\\frac{-F}{F+\\sqrt{(E-E_0)^2-4A^2}}; RHS used: \\frac{-F}{F+\\sqrt{(E-E_0)^2-4A^2}}",
       "name": "",
@@ -8224,7 +8158,6 @@
         "F"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8365,7 +8298,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_14.html#Eq:III:14:3",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_14.html#Ch14-S1-p6",
       "source_locator": "Vol. III, ch. 14 Semiconductors, sec. 14-1 Electrons and holes in semiconductors, Eq. (III.14.3)",
       "notes": "LaTeX: E=E_{\\text{min}}+\\alpha k^2; RHS used: E_{\\text{min}}+\\alpha k^2",
       "name": "",
@@ -8376,7 +8309,6 @@
         "k"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -8453,7 +8385,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_14.html#Eq:III:14:7",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_14.html#Ch14-S2-p9",
       "source_locator": "Vol. III, ch. 14 Semiconductors, sec. 14-2 Impure semiconductors, Eq. (III.14.7)",
       "notes": "LaTeX: \\sigma=\\frac{N_nq_n^2\\tau_n}{m_n}; RHS used: \\frac{N_nq_n^2\\tau_n}{m_n}",
       "name": "",
@@ -8466,7 +8398,6 @@
         "tau_n"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8556,7 +8487,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_14.html#Eq:III:14:8",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_14.html#Ch14-S2-p10",
       "source_locator": "Vol. III, ch. 14 Semiconductors, sec. 14-2 Impure semiconductors, Eq. (III.14.8)",
       "notes": "LaTeX: \\sigma=\\frac{N_nq_n^2\\tau_n}{m_n}+\\frac{N_pq_p^2\\tau_p}{m_p}; RHS used: \\frac{N_nq_n^2\\tau_n}{m_n}+\\frac{N_pq_p^2\\tau_p}{m_p}",
       "name": "",
@@ -8573,7 +8504,6 @@
         "tau_p"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -8723,7 +8653,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_14.html#Eq:III:14:13",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_14.html#Ch14-S5-p2",
       "source_locator": "Vol. III, ch. 14 Semiconductors, sec. 14-5 Rectification at a semiconductor junction, Eq. (III.14.13)",
       "notes": "LaTeX: I_1=I_0e^{+q\\Delta_{V}/\\kappa T}; RHS used: I_0e^{+q\\Delta_{V}/\\kappa T}",
       "name": "",
@@ -8737,7 +8667,6 @@
         "q"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8846,7 +8775,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_14.html#Eq:III:14:14",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_14.html#Ch14-S5-p2",
       "source_locator": "Vol. III, ch. 14 Semiconductors, sec. 14-5 Rectification at a semiconductor junction, Eq. (III.14.14)",
       "notes": "LaTeX: I=I_0(e^{+q\\Delta_{V}/\\kappa T}-1); RHS used: I_0(e^{+q\\Delta_{V}/\\kappa T}-1)",
       "name": "",
@@ -8860,7 +8789,6 @@
         "q"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8983,7 +8911,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Eq:III:15:8",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Ch15-S1-p14",
       "source_locator": "Vol. III, ch. 15 The Independent Particle Approximation, sec. 15-1 Spin waves, Eq. (III.15.8)",
       "notes": "LaTeX: H_{n,n} =2A; RHS used: 2A",
       "name": "",
@@ -8992,7 +8920,6 @@
         "A"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9047,7 +8974,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Eq:III:15:8",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Ch15-S1-p14",
       "source_locator": "Vol. III, ch. 15 The Independent Particle Approximation, sec. 15-1 Spin waves, Eq. (III.15.8)",
       "notes": "LaTeX: H_{n,n+1} =H_{n,n-1}=-A; RHS used: -A",
       "name": "",
@@ -9056,7 +8983,6 @@
         "A"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Neg",
         "arity": "unary",
@@ -9105,7 +9031,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Eq:III:15:12",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Ch15-S1-p15",
       "source_locator": "Vol. III, ch. 15 The Independent Particle Approximation, sec. 15-1 Spin waves, Eq. (III.15.12)",
       "notes": "LaTeX: E=2A(1-\\cos kb); RHS used: 2A(1-\\cos kb)",
       "name": "",
@@ -9116,7 +9042,6 @@
         "k"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9219,7 +9144,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Eq:III:15:18",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Ch15-S2-p4",
       "source_locator": "Vol. III, ch. 15 The Independent Particle Approximation, sec. 15-2 Two spin waves, Eq. (III.15.18)",
       "notes": "LaTeX: a_{m,n}=(\\text{const.}) e^{ik_1x_m}e^{ik_2x_n}; RHS used: (\\text{const.}) e^{ik_1x_m}e^{ik_2x_n}",
       "name": "",
@@ -9234,7 +9159,6 @@
         "x_n"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9369,7 +9293,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Eq:III:15:19",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Ch15-S2-p4",
       "source_locator": "Vol. III, ch. 15 The Independent Particle Approximation, sec. 15-2 Two spin waves, Eq. (III.15.19)",
       "notes": "LaTeX: E=4A-2A\\cos k_1b-2A\\cos k_2b; RHS used: 4A-2A\\cos k_1b-2A\\cos k_2b",
       "name": "",
@@ -9381,7 +9305,6 @@
         "k_2"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -9556,7 +9479,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Ch15-S2-p5",
       "source_locator": "Vol. III, ch. 15 The Independent Particle Approximation, sec. 15-2 Two spin waves, unnumbered display after Eq. (III.15.19)",
       "notes": "LaTeX: E_1 =(2A-2A\\cos k_1b); RHS used: (2A-2A\\cos k_1b)",
       "name": "",
@@ -9567,7 +9490,6 @@
         "k_1"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -9683,7 +9605,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Ch15-S2-p5",
       "source_locator": "Vol. III, ch. 15 The Independent Particle Approximation, sec. 15-2 Two spin waves, unnumbered display after Eq. (III.15.19)",
       "notes": "LaTeX: E_2 =(2A-2A\\cos k_2b); RHS used: (2A-2A\\cos k_2b)",
       "name": "",
@@ -9694,7 +9616,6 @@
         "k_2"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -9810,7 +9731,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Eq:III:15:20",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Ch15-S2-p5",
       "source_locator": "Vol. III, ch. 15 The Independent Particle Approximation, sec. 15-2 Two spin waves, Eq. (III.15.20)",
       "notes": "LaTeX: E=E_1+E_2; RHS used: E_1+E_2",
       "name": "",
@@ -9820,7 +9741,6 @@
         "E_2"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -9875,7 +9795,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Eq:III:15:21",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Ch15-S2-p7",
       "source_locator": "Vol. III, ch. 15 The Independent Particle Approximation, sec. 15-2 Two spin waves, Eq. (III.15.21)",
       "notes": "LaTeX: a_{m,n}=\\exp[ik_c(x_m+x_n)]\\sin(k|{x_m-x_n}|); RHS used: \\exp[ik_c(x_m+x_n)]\\sin(k|{x_m-x_n}|)",
       "name": "",
@@ -9889,7 +9809,6 @@
         "x_n"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10035,7 +9954,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Eq:III:15:23",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Ch15-S3-p2",
       "source_locator": "Vol. III, ch. 15 The Independent Particle Approximation, sec. 15-3 Independent particles, Eq. (III.15.23)",
       "notes": "LaTeX: a_{m,n}=Ke^{ik_2x_m}e^{ik_1x_n}; RHS used: Ke^{ik_2x_m}e^{ik_1x_n}",
       "name": "",
@@ -10050,7 +9969,6 @@
         "x_n"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10185,7 +10103,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Eq:III:15:24",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Ch15-S3-p2",
       "source_locator": "Vol. III, ch. 15 The Independent Particle Approximation, sec. 15-3 Independent particles, Eq. (III.15.24)",
       "notes": "LaTeX: a_{m,n}=K[e^{ik_1x_m}e^{ik_2x_n}+e^{ik_2x_m}e^{ik_1x_n}]; RHS used: K[e^{ik_1x_m}e^{ik_2x_n}+e^{ik_2x_m}e^{ik_1x_n}]",
       "name": "",
@@ -10200,7 +10118,6 @@
         "x_n"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10428,7 +10345,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Eq:III:15:27",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Ch15-S4-p11",
       "source_locator": "Vol. III, ch. 15 The Independent Particle Approximation, sec. 15-4 The benzene molecule, Eq. (III.15.27)",
       "notes": "LaTeX: k_s=\\frac{2\\pi}{Nb} s; RHS used: \\frac{2\\pi}{Nb} s",
       "name": "",
@@ -10441,7 +10358,6 @@
         "s"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10536,7 +10452,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Eq:III:15:28",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Ch15-S4-p13",
       "source_locator": "Vol. III, ch. 15 The Independent Particle Approximation, sec. 15-4 The benzene molecule, Eq. (III.15.28)",
       "notes": "LaTeX: E_{\\text{ground}} =2(E_0-2A)+4(E_0-A) =6E_0-8A; RHS used: 6E_0-8A",
       "name": "",
@@ -10546,7 +10462,6 @@
         "E_0"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -10628,7 +10543,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Eq:III:15:31",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_15.html#Ch15-S5-p4",
       "source_locator": "Vol. III, ch. 15 The Independent Particle Approximation, sec. 15-5 More organic chemistry, Eq. (III.15.31)",
       "notes": "LaTeX: E=2(E_0-1.618A)+2(E_0-0.618A)= 4(E_0-A)-0.472A; RHS used: 4(E_0-A)-0.472A",
       "name": "",
@@ -10638,7 +10553,6 @@
         "E_0"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -10733,7 +10647,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_16.html#Eq:III:16:9",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_16.html#Ch16-S1-p15",
       "source_locator": "Vol. III, ch. 16 The Dependence of Amplitudes on Position, sec. 16-1 Amplitudes on a line, Eq. (III.16.9)",
       "notes": "LaTeX: E=(E_0-2A)+Ak^2b^2; RHS used: (E_0-2A)+Ak^2b^2",
       "name": "",
@@ -10745,7 +10659,6 @@
         "k"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -10869,7 +10782,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_16.html#Eq:III:16:17",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_16.html#Ch16-S2-p6",
       "source_locator": "Vol. III, ch. 16 The Dependence of Amplitudes on Position, sec. 16-2 The wave function, Eq. (III.16.17)",
       "notes": "LaTeX: \\text{prob} (x,\\Delta_{x})=|{\\psi}|^2 \\Delta_{x}; RHS used: |{\\psi}|^2 \\Delta_{x}",
       "name": "",
@@ -10879,7 +10792,6 @@
         "psi"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10950,7 +10862,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_16.html#Eq:III:16:25",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_16.html#Ch16-S3-p3",
       "source_locator": "Vol. III, ch. 16 The Dependence of Amplitudes on Position, sec. 16-3 States of definite momentum, Eq. (III.16.25)",
       "notes": "LaTeX: \\psi=Ke^{-x^2/4\\sigma^2}; RHS used: Ke^{-x^2/4\\sigma^2}",
       "name": "",
@@ -10961,7 +10873,6 @@
         "x"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -11074,7 +10985,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_16.html#Eq:III:16:31",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_16.html#Ch16-S3-p5",
       "source_locator": "Vol. III, ch. 16 The Dependence of Amplitudes on Position, sec. 16-3 States of definite momentum, Eq. (III.16.31)",
       "notes": "LaTeX: \\phi=(8\\pi\\sigma^2)^{1/4}e^{-p^2\\sigma^2/\\hbar^2}; RHS used: (8\\pi\\sigma^2)^{1/4}e^{-p^2\\sigma^2/\\hbar^2}",
       "name": "",
@@ -11087,7 +10998,6 @@
         "sigma"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -11267,7 +11177,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_16.html#Eq:III:16:32",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_16.html#Ch16-S3-p6",
       "source_locator": "Vol. III, ch. 16 The Dependence of Amplitudes on Position, sec. 16-3 States of definite momentum, Eq. (III.16.32)",
       "notes": "LaTeX: \\phi=(\\eta^2/2\\pi\\hbar^2)^{-1/4}e^{-p^2/4\\eta^2}; RHS used: (\\eta^2/2\\pi\\hbar^2)^{-1/4}e^{-p^2/4\\eta^2}",
       "name": "",
@@ -11280,7 +11190,6 @@
         "p"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -11473,7 +11382,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_16.html#Eq:III:16:33",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_16.html#Ch16-S3-p6",
       "source_locator": "Vol. III, ch. 16 The Dependence of Amplitudes on Position, sec. 16-3 States of definite momentum, Eq. (III.16.33)",
       "notes": "LaTeX: \\eta=\\frac{\\hbar}{2\\sigma}; RHS used: \\frac{\\hbar}{2\\sigma}",
       "name": "",
@@ -11484,7 +11393,6 @@
         "sigma"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -11553,7 +11461,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_17.html#Eq:III:17:30",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_17.html#Ch17-S4-p1",
       "source_locator": "Vol. III, ch. 17 Symmetry and Conservation Laws, sec. 17-4 Polarized light, Eq. (III.17.30)",
       "notes": "LaTeX: J_z=N\\hbar=\\frac{W}{\\omega}; RHS used: \\frac{W}{\\omega}",
       "name": "",
@@ -11563,7 +11471,6 @@
         "omega"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -11618,7 +11525,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_17.html#Eq:III:17:35",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_17.html#Ch17-S5-p9",
       "source_locator": "Vol. III, ch. 17 Symmetry and Conservation Laws, sec. 17-5 The disintegration of the $\\boldsymbol{\\Lambda}^{\\boldsymbol{0}}$, Eq. (III.17.35)",
       "notes": "LaTeX: f=|{a}|^2\\cos^2\\frac{\\theta}{2}+ |{b}|^2\\sin^2\\frac{\\theta}{2}; RHS used: |{a}|^2\\cos^2\\frac{\\theta}{2}+ |{b}|^2\\sin^2\\frac{\\theta}{2}",
       "name": "",
@@ -11629,7 +11536,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -11798,7 +11704,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_17.html#Eq:III:17:36",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_17.html#Ch17-S5-p9",
       "source_locator": "Vol. III, ch. 17 Symmetry and Conservation Laws, sec. 17-5 The disintegration of the $\\boldsymbol{\\Lambda}^{\\boldsymbol{0}}$, Eq. (III.17.36)",
       "notes": "LaTeX: f= (\\frac{|{a}|^2 +|{b}|^2}{2}) + (\\frac{|{a}|^2 -|{b}|^2}{2}) \\cos\\theta; RHS used: (\\frac{|{a}|^2 +|{b}|^2}{2}) + (\\frac{|{a}|^2 -|{b}|^2}{2}) \\cos\\theta",
       "name": "",
@@ -11809,7 +11715,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -11998,7 +11903,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_17.html#Eq:III:17:37",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_17.html#Ch17-S5-p9",
       "source_locator": "Vol. III, ch. 17 Symmetry and Conservation Laws, sec. 17-5 The disintegration of the $\\boldsymbol{\\Lambda}^{\\boldsymbol{0}}$, Eq. (III.17.37)",
       "notes": "LaTeX: f=\\beta(1+\\alpha\\cos\\theta); RHS used: \\beta(1+\\alpha\\cos\\theta)",
       "name": "",
@@ -12009,7 +11914,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -12099,7 +12003,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html#Eq:III:18:3",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html#Ch18-S2-p1",
       "source_locator": "Vol. III, ch. 18 Angular Momentum, sec. 18-2 Light scattering, Eq. (III.18.3)",
       "notes": "LaTeX: \\langle{R'} | {S} | {R}\\rangle=\\frac{ac}{2} (1+\\cos\\theta); RHS used: \\frac{ac}{2} (1+\\cos\\theta)",
       "name": "",
@@ -12111,7 +12015,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -12276,7 +12179,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html#Eq:III:18:4",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html#Ch18-S2-p2",
       "source_locator": "Vol. III, ch. 18 Angular Momentum, sec. 18-2 Light scattering, Eq. (III.18.4)",
       "notes": "LaTeX: \\langle{L'} | {S} | {R}\\rangle=-\\frac{ac}{2} (1-\\cos\\theta); RHS used: -\\frac{ac}{2} (1-\\cos\\theta)",
       "name": "",
@@ -12288,7 +12191,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -12468,7 +12370,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html#Eq:III:18:10",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html#Ch18-S2-p5",
       "source_locator": "Vol. III, ch. 18 Angular Momentum, sec. 18-2 Light scattering, Eq. (III.18.10)",
       "notes": "LaTeX: \\langle{R'} | {S} | {x}\\rangle=\\frac{ac}{\\sqrt{2}}\\cos\\theta; RHS used: \\frac{ac}{\\sqrt{2}}\\cos\\theta",
       "name": "",
@@ -12480,7 +12382,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -12633,7 +12534,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html#Eq:III:18:17",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html#Ch18-S2-p6",
       "source_locator": "Vol. III, ch. 18 Angular Momentum, sec. 18-2 Light scattering, Eq. (III.18.17)",
       "notes": "LaTeX: \\langle{x'} | {S} | {x}\\rangle=ac\\cos\\theta; RHS used: ac\\cos\\theta",
       "name": "",
@@ -12645,7 +12546,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -12756,7 +12656,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html#Eq:III:18:39",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html#Ch18-S4-p12",
       "source_locator": "Vol. III, ch. 18 Angular Momentum, sec. 18-4 Rotation matrix for any spin, Eq. (III.18.39)",
       "notes": "LaTeX: P_2(\\cos\\theta) =\\frac{1}{2}(3\\cos^2\\theta-1); RHS used: \\frac{1}{2}(3\\cos^2\\theta-1)",
       "name": "",
@@ -12765,7 +12665,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -12864,7 +12763,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html#Eq:III:18:40",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html#Ch18-S4-p12",
       "source_locator": "Vol. III, ch. 18 Angular Momentum, sec. 18-4 Rotation matrix for any spin, Eq. (III.18.40)",
       "notes": "LaTeX: P_3(\\cos\\theta) =\\frac{1}{2}(5\\cos^3\\theta-3\\cos\\theta); RHS used: \\frac{1}{2}(5\\cos^3\\theta-3\\cos\\theta)",
       "name": "",
@@ -12873,7 +12772,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -12992,7 +12890,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html#Ch18-S6-p15",
       "source_locator": "Vol. III, ch. 18 Angular Momentum, sec. 18-6 Composition of angular momentum, unnumbered display after Eq. (III.18.57)",
       "notes": "LaTeX: J=(M)_{\\text{max}}=j_a+j_b; RHS used: j_a+j_b",
       "name": "",
@@ -13002,7 +12900,6 @@
         "j_b"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -13057,7 +12954,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html#Eq:III:18:59",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_18.html#Ch18-S7-p2",
       "source_locator": "Vol. III, ch. 18 Angular Momentum, sec. 18-7 Added Note 1: Derivation of the rotation \nmatrix10, Eq. (III.18.59)",
       "notes": "LaTeX: m=\\frac{r-s}{2}; RHS used: \\frac{r-s}{2}",
       "name": "",
@@ -13067,7 +12964,6 @@
         "s"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -13136,7 +13032,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S1-p4",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-1 Schrödinger’s equation for the hydrogen atom, unnumbered display after Eq. (III.19.2)",
       "notes": "LaTeX: V=-\\frac{e^2}{r}; RHS used: -\\frac{e^2}{r}",
       "name": "",
@@ -13147,7 +13043,6 @@
         "r"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -13218,7 +13113,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:9",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S2-p2",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-2 Spherically symmetric solutions, Eq. (III.19.9)",
       "notes": "LaTeX: r=\\frac{\\hbar^2}{me^2} \\rho; RHS used: \\frac{\\hbar^2}{me^2} \\rho",
       "name": "",
@@ -13231,7 +13126,6 @@
         "rho"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -13328,7 +13222,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:10",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S2-p2",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-2 Spherically symmetric solutions, Eq. (III.19.10)",
       "notes": "LaTeX: E=\\frac{me^4}{2\\hbar^2} \\epsilon; RHS used: \\frac{me^4}{2\\hbar^2} \\epsilon",
       "name": "",
@@ -13341,7 +13235,6 @@
         "m"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -13452,7 +13345,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:14",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S2-p4",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-2 Spherically symmetric solutions, Eq. (III.19.14)",
       "notes": "LaTeX: f=e^{-\\alpha\\rho}g; RHS used: e^{-\\alpha\\rho}g",
       "name": "",
@@ -13463,7 +13356,6 @@
         "rho"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -13547,7 +13439,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:16",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S2-p5",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-2 Spherically symmetric solutions, Eq. (III.19.16)",
       "notes": "LaTeX: \\alpha^2=-\\epsilon; RHS used: -\\epsilon",
       "name": "",
@@ -13556,7 +13448,6 @@
         "epsilon"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Neg",
         "arity": "unary",
@@ -13605,7 +13496,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:22",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S2-p7",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-2 Spherically symmetric solutions, Eq. (III.19.22)",
       "notes": "LaTeX: a_{k+1}=\\frac{2(\\alpha k-1)}{k(k+1)} a_k; RHS used: \\frac{2(\\alpha k-1)}{k(k+1)} a_k",
       "name": "",
@@ -13616,7 +13507,6 @@
         "k"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -13752,7 +13642,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S2-p8",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-2 Spherically symmetric solutions, unnumbered display after Eq. (III.19.22)",
       "notes": "LaTeX: a_{k+1}=\\frac{2\\alpha}{k} a_k; RHS used: \\frac{2\\alpha}{k} a_k",
       "name": "",
@@ -13763,7 +13653,6 @@
         "k"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -13845,7 +13734,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:24",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S2-p10",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-2 Spherically symmetric solutions, Eq. (III.19.24)",
       "notes": "LaTeX: E_n=-E_R \\frac{1}{n^2}; RHS used: -E_R \\frac{1}{n^2}",
       "name": "",
@@ -13855,7 +13744,6 @@
         "n"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -13926,7 +13814,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:25",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S2-p12",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-2 Spherically symmetric solutions, Eq. (III.19.25)",
       "notes": "LaTeX: \\psi_n=\\frac{f_n}{\\rho}=\\frac{e^{-\\rho/n}}{\\rho} g_n; RHS used: \\frac{e^{-\\rho/n}}{\\rho} g_n",
       "name": "",
@@ -13937,7 +13825,6 @@
         "rho"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -14035,7 +13922,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:27",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S2-p12",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-2 Spherically symmetric solutions, Eq. (III.19.27)",
       "notes": "LaTeX: a_{k+1}=\\frac{2(k/n-1)}{k(k+1)} a_k; RHS used: \\frac{2(k/n-1)}{k(k+1)} a_k",
       "name": "",
@@ -14046,7 +13933,6 @@
         "n"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -14182,7 +14068,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:28",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S2-p13",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-2 Spherically symmetric solutions, Eq. (III.19.28)",
       "notes": "LaTeX: \\psi_1=e^{-\\rho}; RHS used: e^{-\\rho}",
       "name": "",
@@ -14191,7 +14077,6 @@
         "rho"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "exp",
         "arity": "unary",
@@ -14248,7 +14133,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:29",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S2-p14",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-2 Spherically symmetric solutions, Eq. (III.19.29)",
       "notes": "LaTeX: \\psi_2=(1-\\frac{\\rho}{2})e^{-\\rho/2}; RHS used: (1-\\frac{\\rho}{2})e^{-\\rho/2}",
       "name": "",
@@ -14257,7 +14142,6 @@
         "rho"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -14369,7 +14253,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:30",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S2-p14",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-2 Spherically symmetric solutions, Eq. (III.19.30)",
       "notes": "LaTeX: \\psi_3=(1-\\frac{2\\rho}{3}+\\frac{2}{27} \\rho^2) e^{-\\rho/3}; RHS used: (1-\\frac{2\\rho}{3}+\\frac{2}{27} \\rho^2) e^{-\\rho/3}",
       "name": "",
@@ -14378,7 +14262,6 @@
         "rho"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -14551,7 +14434,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:34",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S3-p9",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-3 States with an angular dependence, Eq. (III.19.34)",
       "notes": "LaTeX: a=\\sqrt{\\frac{4\\pi}{2l+1}}; RHS used: \\sqrt{\\frac{4\\pi}{2l+1}}",
       "name": "",
@@ -14562,7 +14445,6 @@
         "l"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "sqrt",
         "arity": "unary",
@@ -14666,7 +14548,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:36",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S3-p12",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-3 States with an angular dependence, Eq. (III.19.36)",
       "notes": "LaTeX: \\langle{1,0} | {R_yR_z} | {1,+1}\\rangle = -\\frac{1}{\\sqrt{2}}\\sin\\theta e^{i\\phi}; RHS used: -\\frac{1}{\\sqrt{2}}\\sin\\theta e^{i\\phi}",
       "name": "",
@@ -14678,7 +14560,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -14792,7 +14673,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:36",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S3-p12",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-3 States with an angular dependence, Eq. (III.19.36)",
       "notes": "LaTeX: \\langle{1,0} | {R_yR_z} | {1,-1}\\rangle = \\frac{1}{\\sqrt{2}}\\sin\\theta e^{-i\\phi}; RHS used: \\frac{1}{\\sqrt{2}}\\sin\\theta e^{-i\\phi}",
       "name": "",
@@ -14804,7 +14685,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -14918,7 +14798,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:43",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S4-p3",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-4 The general solution for hydrogen, Eq. (III.19.43)",
       "notes": "LaTeX: \\langle{l,0} | {R_y} | {l,l}\\rangle=b (\\sin\\theta)^l; RHS used: b (\\sin\\theta)^l",
       "name": "",
@@ -14929,7 +14809,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -15006,7 +14885,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:45",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S4-p3",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-4 The general solution for hydrogen, Eq. (III.19.45)",
       "notes": "LaTeX: K_l=l(l+1); RHS used: l(l+1)",
       "name": "",
@@ -15015,7 +14894,6 @@
         "l"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -15084,7 +14962,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S4-p5",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-4 The general solution for hydrogen, unnumbered display after Eq. (III.19.46)",
       "notes": "LaTeX: U = \\frac{1}{2}mv_r^2+V+\\frac{L^2}{2mr^2}; RHS used: \\frac{1}{2}mv_r^2+V+\\frac{L^2}{2mr^2}",
       "name": "",
@@ -15097,7 +14975,6 @@
         "v_r"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -15254,7 +15131,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:50",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S4-p6",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-4 The general solution for hydrogen, Eq. (III.19.50)",
       "notes": "LaTeX: a_{k+1}=\\frac{2(\\alpha k-1)}{k(k+1)-l(l+1)} a_k; RHS used: \\frac{2(\\alpha k-1)}{k(k+1)-l(l+1)} a_k",
       "name": "",
@@ -15266,7 +15143,6 @@
         "l"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -15441,7 +15317,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Eq:III:19:51",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_19.html#Ch19-S4-p8",
       "source_locator": "Vol. III, ch. 19 The Hydrogen Atom and The Periodic Table, sec. 19-4 The general solution for hydrogen, Eq. (III.19.51)",
       "notes": "LaTeX: E_n=-\\frac{me^4}{2\\hbar^2}(\\frac{1}{n^2}); RHS used: -\\frac{me^4}{2\\hbar^2}(\\frac{1}{n^2})",
       "name": "",
@@ -15454,7 +15330,6 @@
         "n"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -15580,7 +15455,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_01.html#Eq:III:1:1",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_01.html#Ch1-S2-p2",
       "source_locator": "Vol. III, ch. 1 Quantum Behavior, sec. 1-2 An experiment with bullets, Eq. (III.1.1)",
       "notes": "LaTeX: P_{12}=P_1+P_2; RHS used: P_1+P_2",
       "name": "",
@@ -15590,7 +15465,6 @@
         "P_2"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -15645,7 +15519,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_01.html#Eq:III:1:4",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_01.html#Ch1-S3-p8",
       "source_locator": "Vol. III, ch. 1 Quantum Behavior, sec. 1-3 An experiment with waves, Eq. (III.1.4)",
       "notes": "LaTeX: I_{12}=I_1+I_2+2\\sqrt{I_1I_2}\\cos\\delta; RHS used: I_1+I_2+2\\sqrt{I_1I_2}\\cos\\delta",
       "name": "",
@@ -15656,7 +15530,6 @@
         "delta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -15780,7 +15653,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_01.html#Eq:III:1:6",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_01.html#Ch1-S7-p2",
       "source_locator": "Vol. III, ch. 1 Quantum Behavior, sec. 1-7 First principles of quantum mechanics, Eq. (III.1.6)",
       "notes": "LaTeX: P =|{\\phi}|^2; RHS used: |{\\phi}|^2",
       "name": "",
@@ -15789,7 +15662,6 @@
         "phi"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Pow2",
         "arity": "unary",
@@ -15846,7 +15718,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_01.html#Eq:III:1:7",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_01.html#Ch1-S7-p2",
       "source_locator": "Vol. III, ch. 1 Quantum Behavior, sec. 1-7 First principles of quantum mechanics, Eq. (III.1.7)",
       "notes": "LaTeX: \\phi =\\phi_1+\\phi_2; RHS used: \\phi_1+\\phi_2",
       "name": "",
@@ -15856,7 +15728,6 @@
         "phi_2"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -15911,7 +15782,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_01.html#Eq:III:1:7",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_01.html#Ch1-S7-p2",
       "source_locator": "Vol. III, ch. 1 Quantum Behavior, sec. 1-7 First principles of quantum mechanics, Eq. (III.1.7)",
       "notes": "LaTeX: P =|{\\phi_1+\\phi_2}|^2; RHS used: |{\\phi_1+\\phi_2}|^2",
       "name": "",
@@ -15921,7 +15792,6 @@
         "phi_2"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Pow2",
         "arity": "unary",
@@ -15992,7 +15862,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_20.html#Eq:III:20:11",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_20.html#Ch20-S2-p3",
       "source_locator": "Vol. III, ch. 20 Operators, sec. 20-2 Average energies, Eq. (III.20.11)",
       "notes": "LaTeX: P_i=|{C_i}|^2; RHS used: |{C_i}|^2",
       "name": "",
@@ -16001,7 +15871,6 @@
         "C_i"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Pow2",
         "arity": "unary",
@@ -16058,7 +15927,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Eq:III:21:24",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Ch21-S6-p5",
       "source_locator": "Vol. III, ch. 21 The Schrödinger Equation in a Classical Context_ A Seminar on Superconductivity, sec. 21-6 The Meissner effect, Eq. (III.21.24)",
       "notes": "LaTeX: \\lambda^2=\\rho \\frac{q}{\\epsilon_0 mc^2}; RHS used: \\rho \\frac{q}{\\epsilon_0 mc^2}",
       "name": "",
@@ -16072,7 +15941,6 @@
         "rho"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -16231,7 +16099,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Eq:III:21:25",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Ch21-S6-p7",
       "source_locator": "Vol. III, ch. 21 The Schrödinger Equation in a Classical Context_ A Seminar on Superconductivity, sec. 21-6 The Meissner effect, Eq. (III.21.25)",
       "notes": "LaTeX: \\lambda^2=8\\pi Nr_0; RHS used: 8\\pi Nr_0",
       "name": "",
@@ -16243,7 +16111,6 @@
         "r_0"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -16324,7 +16191,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Ch21-S7-p3",
       "source_locator": "Vol. III, ch. 21 The Schrödinger Equation in a Classical Context_ A Seminar on Superconductivity, sec. 21-7 Flux quantization, unnumbered display after Eq. (III.21.28)",
       "notes": "LaTeX: \\psi=\\sqrt{\\rho}e^{i\\theta}; RHS used: \\sqrt{\\rho}e^{i\\theta}",
       "name": "",
@@ -16336,7 +16203,6 @@
         "theta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -16420,7 +16286,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Eq:III:21:30",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Ch21-S7-p7",
       "source_locator": "Vol. III, ch. 21 The Schrödinger Equation in a Classical Context_ A Seminar on Superconductivity, sec. 21-7 Flux quantization, Eq. (III.21.30)",
       "notes": "LaTeX: \\Phi_0=\\frac{\\pi\\hbar}{q_e}\\approx2\\times10^{-7}\\text{ gauss}\\cdot\\text{cm}^2; RHS used: \\frac{\\pi\\hbar}{q_e}",
       "name": "",
@@ -16432,7 +16298,6 @@
         "q_e"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -16501,7 +16366,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Eq:III:21:41",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Ch21-S9-p4",
       "source_locator": "Vol. III, ch. 21 The Schrödinger Equation in a Classical Context_ A Seminar on Superconductivity, sec. 21-9 The Josephson junction, Eq. (III.21.41)",
       "notes": "LaTeX: \\psi_1 =\\sqrt{\\rho_1}e^{i\\theta_1}; RHS used: \\sqrt{\\rho_1}e^{i\\theta_1}",
       "name": "",
@@ -16513,7 +16378,6 @@
         "theta_1"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -16597,7 +16461,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Eq:III:21:41",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Ch21-S9-p4",
       "source_locator": "Vol. III, ch. 21 The Schrödinger Equation in a Classical Context_ A Seminar on Superconductivity, sec. 21-9 The Josephson junction, Eq. (III.21.41)",
       "notes": "LaTeX: \\psi_2 =\\sqrt{\\rho_2}e^{i\\theta_2}; RHS used: \\sqrt{\\rho_2}e^{i\\theta_2}",
       "name": "",
@@ -16609,7 +16473,6 @@
         "theta_2"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -16693,7 +16556,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Eq:III:21:44",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Ch21-S9-p5",
       "source_locator": "Vol. III, ch. 21 The Schrödinger Equation in a Classical Context_ A Seminar on Superconductivity, sec. 21-9 The Josephson junction, Eq. (III.21.44)",
       "notes": "LaTeX: J=\\frac{2K}{\\hbar}\\sqrt{\\rho_1\\rho_2}\\sin\\delta; RHS used: \\frac{2K}{\\hbar}\\sqrt{\\rho_1\\rho_2}\\sin\\delta",
       "name": "",
@@ -16707,7 +16570,6 @@
         "rho_2"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -16831,7 +16693,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Eq:III:21:45",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Ch21-S9-p6",
       "source_locator": "Vol. III, ch. 21 The Schrödinger Equation in a Classical Context_ A Seminar on Superconductivity, sec. 21-9 The Josephson junction, Eq. (III.21.45)",
       "notes": "LaTeX: J=J_0\\sin\\delta; RHS used: J_0\\sin\\delta",
       "name": "",
@@ -16841,7 +16703,6 @@
         "delta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -16904,7 +16765,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Ch21-S9-p9",
       "source_locator": "Vol. III, ch. 21 The Schrödinger Equation in a Classical Context_ A Seminar on Superconductivity, sec. 21-9 The Josephson junction, unnumbered display after Eq. (III.21.47)",
       "notes": "LaTeX: V=V_0+v\\cos\\omega t; RHS used: V_0+v\\cos\\omega t",
       "name": "",
@@ -16916,7 +16777,6 @@
         "v"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -17006,7 +16866,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Ch21-S9-p9",
       "source_locator": "Vol. III, ch. 21 The Schrödinger Equation in a Classical Context_ A Seminar on Superconductivity, sec. 21-9 The Josephson junction, unnumbered display after Eq. (III.21.47)",
       "notes": "LaTeX: J= J_0[\\sin( \\delta_0 + \\frac{q}{\\hbar}V_0t ) + \\frac{q}{\\hbar}\\frac{v}{\\omega}\\sin\\omega t \\cos( \\delta_0 + \\frac{q}{\\hbar}V_0t )]; RHS used: J_0[\\sin( \\delta_0 + \\frac{q}{\\hbar}V_0t ) + \\frac{q}{\\hbar}\\frac{v}{\\omega}\\sin\\omega t \\cos( \\delta_0 + \\frac{q}{\\hbar}V_0t )]",
       "name": "",
@@ -17022,7 +16882,6 @@
         "v"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -17303,7 +17162,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Ch21-S9-p9",
       "source_locator": "Vol. III, ch. 21 The Schrödinger Equation in a Classical Context_ A Seminar on Superconductivity, sec. 21-9 The Josephson junction, unnumbered display after Eq. (III.21.47)",
       "notes": "LaTeX: \\omega=\\frac{q}{\\hbar} V_0; RHS used: \\frac{q}{\\hbar} V_0",
       "name": "",
@@ -17315,7 +17174,6 @@
         "q"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -17384,7 +17242,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Eq:III:21:52",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Ch21-S9-p11",
       "source_locator": "Vol. III, ch. 21 The Schrödinger Equation in a Classical Context_ A Seminar on Superconductivity, sec. 21-9 The Josephson junction, Eq. (III.21.52)",
       "notes": "LaTeX: J_{\\text{total}} =J_0\\{ \\sin( \\delta_0 - \\frac{q_e}{\\hbar}\\Phi ) +\\sin( \\delta_0 + \\frac{q_e}{\\hbar} \\Phi ) \\} =2J_0\\sin\\delta_0\\cos\\frac{q_e\\Phi}{\\hbar}; RHS used: 2J_0\\sin\\delta_0\\cos\\frac{q_e\\Phi}{\\hbar}",
       "name": "",
@@ -17398,7 +17256,6 @@
         "q_e"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -17522,7 +17379,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Ch21-S9-p12",
       "source_locator": "Vol. III, ch. 21 The Schrödinger Equation in a Classical Context_ A Seminar on Superconductivity, sec. 21-9 The Josephson junction, unnumbered display after Eq. (III.21.52)",
       "notes": "LaTeX: J_{\\text{max}}=2J_0\\left| \\cos(\\frac{q_e}{\\hbar}\\Phi)\\right|; RHS used: 2J_0\\left| \\cos(\\frac{q_e}{\\hbar}\\Phi)\\right|",
       "name": "",
@@ -17535,7 +17392,6 @@
         "q_e"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -17646,7 +17502,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_21.html#Ch21-S9-p12",
       "source_locator": "Vol. III, ch. 21 The Schrödinger Equation in a Classical Context_ A Seminar on Superconductivity, sec. 21-9 The Josephson junction, unnumbered display after Eq. (III.21.52)",
       "notes": "LaTeX: \\Phi=n \\frac{\\pi\\hbar}{q_e}; RHS used: n \\frac{\\pi\\hbar}{q_e}",
       "name": "",
@@ -17659,7 +17515,6 @@
         "q_e"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -17741,7 +17596,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_02.html#Eq:III:2:1",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_02.html#Ch2-S1-p3",
       "source_locator": "Vol. III, ch. 2 The Relation of Wave and Particle Viewpoints, sec. 2-1 Probability wave amplitudes, Eq. (III.2.1)",
       "notes": "LaTeX: E=\\hbar\\omega; RHS used: \\hbar\\omega",
       "name": "",
@@ -17752,7 +17607,6 @@
         "omega"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -17807,7 +17661,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_02.html#Eq:III:2:10",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_02.html#Ch2-S4-p3",
       "source_locator": "Vol. III, ch. 2 The Relation of Wave and Particle Viewpoints, sec. 2-4 The size of an atom, Eq. (III.2.10)",
       "notes": "LaTeX: E=\\hbar^2/2ma^2-e^2/a; RHS used: \\hbar^2/2ma^2-e^2/a",
       "name": "",
@@ -17820,7 +17674,6 @@
         "m"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -17951,7 +17804,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_02.html#Eq:III:2:14",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_02.html#Ch2-S5-p2",
       "source_locator": "Vol. III, ch. 2 The Relation of Wave and Particle Viewpoints, sec. 2-5 Energy levels, Eq. (III.2.14)",
       "notes": "LaTeX: \\omega_{31}=(E_3-E_1)/\\hbar; RHS used: (E_3-E_1)/\\hbar",
       "name": "",
@@ -17963,7 +17816,6 @@
         "E_3"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -18032,7 +17884,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_02.html#Eq:III:2:15",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_02.html#Ch2-S5-p2",
       "source_locator": "Vol. III, ch. 2 The Relation of Wave and Particle Viewpoints, sec. 2-5 Energy levels, Eq. (III.2.15)",
       "notes": "LaTeX: \\omega_{30}=(E_3-E_0)/\\hbar; RHS used: (E_3-E_0)/\\hbar",
       "name": "",
@@ -18044,7 +17896,6 @@
         "E_3"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -18113,7 +17964,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_02.html#Eq:III:2:16",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_02.html#Ch2-S5-p2",
       "source_locator": "Vol. III, ch. 2 The Relation of Wave and Particle Viewpoints, sec. 2-5 Energy levels, Eq. (III.2.16)",
       "notes": "LaTeX: \\omega_{10}=(E_1-E_0)/\\hbar; RHS used: (E_1-E_0)/\\hbar",
       "name": "",
@@ -18125,7 +17976,6 @@
         "E_1"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -18194,7 +18044,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_02.html#Eq:III:2:17",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_02.html#Ch2-S5-p2",
       "source_locator": "Vol. III, ch. 2 The Relation of Wave and Particle Viewpoints, sec. 2-5 Energy levels, Eq. (III.2.17)",
       "notes": "LaTeX: \\omega_{30}=\\omega_{31}+\\omega_{10}; RHS used: \\omega_{31}+\\omega_{10}",
       "name": "",
@@ -18204,7 +18054,6 @@
         "omega_31"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -18259,7 +18108,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Eq:III:4:3",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Ch4-S2-p4",
       "source_locator": "Vol. III, ch. 4 Identical Particles, sec. 4-2 States with two Bose particles, Eq. (III.4.3)",
       "notes": "LaTeX: P_2=|{a_1}|^2|{b_2}|^2+|{a_2}|^2|{b_1}|^2; RHS used: |{a_1}|^2|{b_2}|^2+|{a_2}|^2|{b_1}|^2",
       "name": "",
@@ -18271,7 +18120,6 @@
         "b_2"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -18411,7 +18259,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Eq:III:4:4",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Ch4-S2-p5",
       "source_locator": "Vol. III, ch. 4 Identical Particles, sec. 4-2 States with two Bose particles, Eq. (III.4.4)",
       "notes": "LaTeX: P_2=2|{a}|^2|{b}|^2; RHS used: 2|{a}|^2|{b}|^2",
       "name": "",
@@ -18421,7 +18269,6 @@
         "b"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -18519,7 +18366,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Eq:III:4:6",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Ch4-S2-p6",
       "source_locator": "Vol. III, ch. 4 Identical Particles, sec. 4-2 States with two Bose particles, Eq. (III.4.6)",
       "notes": "LaTeX: P_2=|{a_1b_2+a_2b_1}|^2=4|{a}|^2|{b}|^2; RHS used: 4|{a}|^2|{b}|^2",
       "name": "",
@@ -18529,7 +18376,6 @@
         "b"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -18627,7 +18473,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Eq:III:4:9",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Ch4-S2-p8",
       "source_locator": "Vol. III, ch. 4 Identical Particles, sec. 4-2 States with two Bose particles, Eq. (III.4.9)",
       "notes": "LaTeX: p_a=|{a}|^2 \\Delta_{S}; RHS used: |{a}|^2 \\Delta_{S}",
       "name": "",
@@ -18637,7 +18483,6 @@
         "a"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -18708,7 +18553,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Eq:III:4:10",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Ch4-S2-p9",
       "source_locator": "Vol. III, ch. 4 Identical Particles, sec. 4-2 States with two Bose particles, Eq. (III.4.10)",
       "notes": "LaTeX: p_b=|{b}|^2 \\Delta_{S}; RHS used: |{b}|^2 \\Delta_{S}",
       "name": "",
@@ -18718,7 +18563,6 @@
         "b"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -18789,7 +18633,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Eq:III:4:12",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Ch4-S2-p10",
       "source_locator": "Vol. III, ch. 4 Identical Particles, sec. 4-2 States with two Bose particles, Eq. (III.4.12)",
       "notes": "LaTeX: P_2=|{a}|^2|{b}|^2 (\\Delta_{S})^2; RHS used: |{a}|^2|{b}|^2 (\\Delta_{S})^2",
       "name": "",
@@ -18800,7 +18644,6 @@
         "b"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -18905,7 +18748,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Eq:III:4:14",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Ch4-S2-p11",
       "source_locator": "Vol. III, ch. 4 Identical Particles, sec. 4-2 States with two Bose particles, Eq. (III.4.14)",
       "notes": "LaTeX: P_2(\\text{Bose})=\\frac{1}{2}\\{4|{a}|^2|{b}|^2 (\\Delta_{S})^2\\}= 2|{a}|^2|{b}|^2 (\\Delta_{S})^2; RHS used: 2|{a}|^2|{b}|^2 (\\Delta_{S})^2",
       "name": "",
@@ -18916,7 +18759,6 @@
         "b"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -19034,7 +18876,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Eq:III:4:25",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Ch4-S4-p3",
       "source_locator": "Vol. III, ch. 4 Identical Particles, sec. 4-4 Emission and absorption of photons, Eq. (III.4.25)",
       "notes": "LaTeX: \\langle{n+1} | {n}\\rangle=\\sqrt{n+1} a; RHS used: \\sqrt{n+1} a",
       "name": "",
@@ -19044,7 +18886,6 @@
         "n"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -19121,7 +18962,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Eq:III:4:34",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Ch4-S5-p5",
       "source_locator": "Vol. III, ch. 4 Identical Particles, sec. 4-5 The blackbody spectrum, Eq. (III.4.34)",
       "notes": "LaTeX: k_j=\\frac{j\\pi}{L}; RHS used: \\frac{j\\pi}{L}",
       "name": "",
@@ -19133,7 +18974,6 @@
         "j"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -19202,7 +19042,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Ch4-S5-p5",
       "source_locator": "Vol. III, ch. 4 Identical Particles, sec. 4-5 The blackbody spectrum, unnumbered display after Eq. (III.4.34)",
       "notes": "LaTeX: \\delta k=k_{j+1}-k_j=\\frac{\\pi}{L}; RHS used: \\frac{\\pi}{L}",
       "name": "",
@@ -19213,7 +19053,6 @@
         "L"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -19268,7 +19107,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Ch4-S5-p7",
       "source_locator": "Vol. III, ch. 4 Identical Particles, sec. 4-5 The blackbody spectrum, unnumbered display after Eq. (III.4.36)",
       "notes": "LaTeX: k_x =\\frac{j_x\\pi}{L_x}; RHS used: \\frac{j_x\\pi}{L_x}",
       "name": "",
@@ -19280,7 +19119,6 @@
         "j_x"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -19349,7 +19187,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Ch4-S5-p7",
       "source_locator": "Vol. III, ch. 4 Identical Particles, sec. 4-5 The blackbody spectrum, unnumbered display after Eq. (III.4.36)",
       "notes": "LaTeX: k_y =\\frac{j_y\\pi}{L_y}; RHS used: \\frac{j_y\\pi}{L_y}",
       "name": "",
@@ -19361,7 +19199,6 @@
         "j_y"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -19430,7 +19267,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_04.html#Ch4-S5-p7",
       "source_locator": "Vol. III, ch. 4 Identical Particles, sec. 4-5 The blackbody spectrum, unnumbered display after Eq. (III.4.36)",
       "notes": "LaTeX: k_z =\\frac{j_z\\pi}{L_z}; RHS used: \\frac{j_z\\pi}{L_z}",
       "name": "",
@@ -19442,7 +19279,6 @@
         "j_z"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -19511,7 +19347,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_05.html#Eq:III:5:38",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_05.html#Ch5-S7-p4",
       "source_locator": "Vol. III, ch. 5 Spin One, sec. 5-7 Transforming to a different base, Eq. (III.5.38)",
       "notes": "LaTeX: \\langle{+T} | {+S}\\rangle = \\frac{1}{2}(1+\\cos\\alpha); RHS used: \\frac{1}{2}(1+\\cos\\alpha)",
       "name": "",
@@ -19520,7 +19356,6 @@
         "alpha"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -19597,7 +19432,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_05.html#Eq:III:5:38",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_05.html#Ch5-S7-p4",
       "source_locator": "Vol. III, ch. 5 Spin One, sec. 5-7 Transforming to a different base, Eq. (III.5.38)",
       "notes": "LaTeX: \\langle{0 T } | {+S}\\rangle = -\\frac{1}{\\sqrt{2}} \\sin\\alpha; RHS used: -\\frac{1}{\\sqrt{2}} \\sin\\alpha",
       "name": "",
@@ -19606,7 +19441,6 @@
         "alpha"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -19685,7 +19519,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_05.html#Eq:III:5:38",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_05.html#Ch5-S7-p4",
       "source_locator": "Vol. III, ch. 5 Spin One, sec. 5-7 Transforming to a different base, Eq. (III.5.38)",
       "notes": "LaTeX: \\langle{-T} | {+S}\\rangle = \\frac{1}{2}(1-\\cos\\alpha); RHS used: \\frac{1}{2}(1-\\cos\\alpha)",
       "name": "",
@@ -19694,7 +19528,6 @@
         "alpha"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -19771,7 +19604,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_05.html#Eq:III:5:38",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_05.html#Ch5-S7-p4",
       "source_locator": "Vol. III, ch. 5 Spin One, sec. 5-7 Transforming to a different base, Eq. (III.5.38)",
       "notes": "LaTeX: \\langle{+T} | {0 S}\\rangle = +\\frac{1}{\\sqrt{2}} \\sin\\alpha; RHS used: +\\frac{1}{\\sqrt{2}} \\sin\\alpha",
       "name": "",
@@ -19780,7 +19613,6 @@
         "alpha"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -19851,7 +19683,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_05.html#Eq:III:5:38",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_05.html#Ch5-S7-p4",
       "source_locator": "Vol. III, ch. 5 Spin One, sec. 5-7 Transforming to a different base, Eq. (III.5.38)",
       "notes": "LaTeX: \\langle{0 T } | {0 S}\\rangle = \\cos\\alpha; RHS used: \\cos\\alpha",
       "name": "",
@@ -19860,7 +19692,6 @@
         "alpha"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "cos",
         "arity": "unary",
@@ -19909,7 +19740,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_05.html#Eq:III:5:39",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_05.html#Ch5-S7-p5",
       "source_locator": "Vol. III, ch. 5 Spin One, sec. 5-7 Transforming to a different base, Eq. (III.5.39)",
       "notes": "LaTeX: \\langle{+T} | {+S}\\rangle =e^{+i\\beta}; RHS used: e^{+i\\beta}",
       "name": "",
@@ -19920,7 +19751,6 @@
         "beta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "exp",
         "arity": "unary",
@@ -19983,7 +19813,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_05.html#Eq:III:5:39",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_05.html#Ch5-S7-p5",
       "source_locator": "Vol. III, ch. 5 Spin One, sec. 5-7 Transforming to a different base, Eq. (III.5.39)",
       "notes": "LaTeX: \\langle{-T} | {-S}\\rangle =e^{-i\\beta}; RHS used: e^{-i\\beta}",
       "name": "",
@@ -19994,7 +19824,6 @@
         "beta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "exp",
         "arity": "unary",
@@ -20065,7 +19894,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Ch6-S3-p3",
       "source_locator": "Vol. III, ch. 6 Spin One-Half, sec. 6-3 Rotations about the $\\boldsymbol{z}$-axis, unnumbered display after Eq. (III.6.15)",
       "notes": "LaTeX: C_{p}'=e^{i\\lambda}C_{p}; RHS used: e^{i\\lambda}C_{p}",
       "name": "",
@@ -20077,7 +19906,6 @@
         "lambd"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -20153,7 +19981,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Ch6-S3-p3",
       "source_locator": "Vol. III, ch. 6 Spin One-Half, sec. 6-3 Rotations about the $\\boldsymbol{z}$-axis, unnumbered display after Eq. (III.6.15)",
       "notes": "LaTeX: C_{m}'=e^{i\\mu}C_{m}; RHS used: e^{i\\mu}C_{m}",
       "name": "",
@@ -20165,7 +19993,6 @@
         "mu"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -20241,14 +20068,13 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Ch6-S3-p4",
       "source_locator": "Vol. III, ch. 6 Spin One-Half, sec. 6-3 Rotations about the $\\boldsymbol{z}$-axis, unnumbered display after Eq. (III.6.15)",
       "notes": "LaTeX: \\lambda'=\\frac{\\lambda}{2}-\\frac{\\mu}{2}=-\\mu'; RHS used: -\\mu'",
       "name": "",
       "constant_names": [],
       "variable_names": [],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Neg",
         "arity": "unary",
@@ -20303,7 +20129,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Ch6-S3-p5",
       "source_locator": "Vol. III, ch. 6 Spin One-Half, sec. 6-3 Rotations about the $\\boldsymbol{z}$-axis, unnumbered display after Eq. (III.6.16)",
       "notes": "LaTeX: C_{p}''=e^{i\\lambda}C_{p}'=e^{i2\\lambda}C_{p}; RHS used: e^{i2\\lambda}C_{p}",
       "name": "",
@@ -20315,7 +20141,6 @@
         "lambd"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -20404,7 +20229,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Eq:III:6:19",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Ch6-S3-p8",
       "source_locator": "Vol. III, ch. 6 Spin One-Half, sec. 6-3 Rotations about the $\\boldsymbol{z}$-axis, Eq. (III.6.19)",
       "notes": "LaTeX: C_{m}'=e^{-i\\phi/2}C_{m} \\right\\} \\text{$\\phi$ about $z$}; RHS used: e^{-i\\phi/2}C_{m} \\right\\} \\text{$\\phi$ about $z$}",
       "name": "",
@@ -20416,7 +20241,6 @@
         "phi"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -20514,7 +20338,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Ch6-S4-p2",
       "source_locator": "Vol. III, ch. 6 Spin One-Half, sec. 6-4 Rotations of 180$^{\\boldsymbol{\\circ}}$ and\n90$^{\\boldsymbol{\\circ}}$ about $\\boldsymbol{y}$, unnumbered display after Eq. (III.6.20)",
       "notes": "LaTeX: C_{p}''=e^{i\\beta}C_{m}'=e^{i\\beta}e^{i\\gamma}C_{p}=-C_{p}; RHS used: -C_{p}",
       "name": "",
@@ -20523,7 +20347,6 @@
         "C_p"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Neg",
         "arity": "unary",
@@ -20572,7 +20395,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Eq:III:6:21",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Ch6-S4-p2",
       "source_locator": "Vol. III, ch. 6 Spin One-Half, sec. 6-4 Rotations of 180$^{\\boldsymbol{\\circ}}$ and\n90$^{\\boldsymbol{\\circ}}$ about $\\boldsymbol{y}$, Eq. (III.6.21)",
       "notes": "LaTeX: C_{m}''=e^{i\\gamma}C_{p}'=e^{i\\gamma}e^{i\\beta}C_{m}=-C_{m}; RHS used: -C_{m}",
       "name": "",
@@ -20581,7 +20404,6 @@
         "C_m"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Neg",
         "arity": "unary",
@@ -20630,7 +20452,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Eq:III:6:26",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Ch6-S4-p6",
       "source_locator": "Vol. III, ch. 6 Spin One-Half, sec. 6-4 Rotations of 180$^{\\boldsymbol{\\circ}}$ and\n90$^{\\boldsymbol{\\circ}}$ about $\\boldsymbol{y}$, Eq. (III.6.26)",
       "notes": "LaTeX: \\beta_A=\\beta-\\alpha; RHS used: \\beta-\\alpha",
       "name": "",
@@ -20640,7 +20462,6 @@
         "beta"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -20695,7 +20516,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Ch6-S5-p4",
       "source_locator": "Vol. III, ch. 6 Spin One-Half, sec. 6-5 Rotations about $\\boldsymbol{x}$, unnumbered display after Eq. (III.6.33)",
       "notes": "LaTeX: C_{p}''' =\\frac{1}{\\sqrt{2}} (e^{+i\\alpha/2}C_{p}'-e^{-i\\alpha/2}C_{m}'); RHS used: \\frac{1}{\\sqrt{2}} (e^{+i\\alpha/2}C_{p}'-e^{-i\\alpha/2}C_{m}')",
       "name": "",
@@ -20708,7 +20529,6 @@
         "alpha"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -20887,7 +20707,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Ch6-S5-p4",
       "source_locator": "Vol. III, ch. 6 Spin One-Half, sec. 6-5 Rotations about $\\boldsymbol{x}$, unnumbered display after Eq. (III.6.33)",
       "notes": "LaTeX: C_{m}''' =\\frac{1}{\\sqrt{2}} (e^{+i\\alpha/2}C_{p}'+e^{-i\\alpha/2}C_{m}'); RHS used: \\frac{1}{\\sqrt{2}} (e^{+i\\alpha/2}C_{p}'+e^{-i\\alpha/2}C_{m}')",
       "name": "",
@@ -20900,7 +20720,6 @@
         "alpha"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -21079,7 +20898,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Ch6-S5-p4",
       "source_locator": "Vol. III, ch. 6 Spin One-Half, sec. 6-5 Rotations about $\\boldsymbol{x}$, unnumbered display after Eq. (III.6.33)",
       "notes": "LaTeX: C_{p}''' =\\frac{1}{2} \\{e^{+i\\alpha/2}(C_{p}+C_{m})-e^{-i\\alpha/2}(-C_{p}+C_{m})\\}; RHS used: \\frac{1}{2} \\{e^{+i\\alpha/2}(C_{p}+C_{m})-e^{-i\\alpha/2}(-C_{p}+C_{m})\\}",
       "name": "",
@@ -21092,7 +20911,6 @@
         "alpha"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -21297,7 +21115,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Ch6-S5-p4",
       "source_locator": "Vol. III, ch. 6 Spin One-Half, sec. 6-5 Rotations about $\\boldsymbol{x}$, unnumbered display after Eq. (III.6.33)",
       "notes": "LaTeX: C_{m}''' =\\frac{1}{2} \\{e^{+i\\alpha/2}(C_{p}+C_{m})+e^{-i\\alpha/2}(-C_{p}+C_{m})\\}; RHS used: \\frac{1}{2} \\{e^{+i\\alpha/2}(C_{p}+C_{m})+e^{-i\\alpha/2}(-C_{p}+C_{m})\\}",
       "name": "",
@@ -21310,7 +21128,6 @@
         "alpha"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -21514,7 +21331,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Eq:III:6:35",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Ch6-S6-p1",
       "source_locator": "Vol. III, ch. 6 Spin One-Half, sec. 6-6 Arbitrary rotations, Eq. (III.6.35)",
       "notes": "LaTeX: C_{p}' = \\cos\\frac{\\alpha}{2} e^{i(\\beta+\\gamma)/2}C_{p} + i \\sin\\frac{\\alpha}{2} e^{-i(\\beta-\\gamma)/2}C_{m}; RHS used: \\cos\\frac{\\alpha}{2} e^{i(\\beta+\\gamma)/2}C_{p} + i \\sin\\frac{\\alpha}{2} e^{-i(\\beta-\\gamma)/2}C_{m}",
       "name": "",
@@ -21529,7 +21346,6 @@
         "gamma"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -21795,7 +21611,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Eq:III:6:35",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_06.html#Ch6-S6-p1",
       "source_locator": "Vol. III, ch. 6 Spin One-Half, sec. 6-6 Arbitrary rotations, Eq. (III.6.35)",
       "notes": "LaTeX: C_{m}' =i \\sin\\frac{\\alpha}{2} e^{i(\\beta-\\gamma)/2}C_{p} + \\cos\\frac{\\alpha}{2} e^{-i(\\beta+\\gamma)/2}C_{m}; RHS used: i \\sin\\frac{\\alpha}{2} e^{i(\\beta-\\gamma)/2}C_{p} + \\cos\\frac{\\alpha}{2} e^{-i(\\beta+\\gamma)/2}C_{m}",
       "name": "",
@@ -21810,7 +21626,6 @@
         "gamma"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -22076,7 +21891,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Ch7-S2-p3",
       "source_locator": "Vol. III, ch. 7 The Dependence of Amplitudes on Time, sec. 7-2 Uniform motion, unnumbered display after Eq. (III.7.4)",
       "notes": "LaTeX: t=\\frac{t'-x'v/c^2}{\\sqrt{1-v^2/c^2}}; RHS used: \\frac{t'-x'v/c^2}{\\sqrt{1-v^2/c^2}}",
       "name": "",
@@ -22089,7 +21904,6 @@
         "xp"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -22322,7 +22136,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Eq:III:7:6",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Ch7-S2-p4",
       "source_locator": "Vol. III, ch. 7 The Dependence of Amplitudes on Time, sec. 7-2 Uniform motion, Eq. (III.7.6)",
       "notes": "LaTeX: E_p=\\sqrt{(pc)^2+E_0^2}; RHS used: \\sqrt{(pc)^2+E_0^2}",
       "name": "",
@@ -22334,7 +22148,6 @@
         "p"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "sqrt",
         "arity": "unary",
@@ -22475,7 +22288,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Eq:III:7:7",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Ch7-S2-p4",
       "source_locator": "Vol. III, ch. 7 The Dependence of Amplitudes on Time, sec. 7-2 Uniform motion, Eq. (III.7.7)",
       "notes": "LaTeX: E_p=M_sc^2+W_p; RHS used: M_sc^2+W_p",
       "name": "",
@@ -22487,7 +22300,6 @@
         "W_p"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -22592,7 +22404,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Eq:III:7:8",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Ch7-S2-p4",
       "source_locator": "Vol. III, ch. 7 The Dependence of Amplitudes on Time, sec. 7-2 Uniform motion, Eq. (III.7.8)",
       "notes": "LaTeX: W_p=W_{\\text{int}}+\\frac{p^2}{2M}; RHS used: W_{\\text{int}}+\\frac{p^2}{2M}",
       "name": "",
@@ -22603,7 +22415,6 @@
         "p"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -22694,7 +22505,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Eq:III:7:10",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Ch7-S2-p5",
       "source_locator": "Vol. III, ch. 7 The Dependence of Amplitudes on Time, sec. 7-2 Uniform motion, Eq. (III.7.10)",
       "notes": "LaTeX: k=\\frac{p}{\\hbar}; RHS used: \\frac{p}{\\hbar}",
       "name": "",
@@ -22705,7 +22516,6 @@
         "p"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -22760,7 +22570,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Eq:III:7:11",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Ch7-S2-p5",
       "source_locator": "Vol. III, ch. 7 The Dependence of Amplitudes on Time, sec. 7-2 Uniform motion, Eq. (III.7.11)",
       "notes": "LaTeX: \\lambda=\\frac{2\\pi}{k}=\\frac{h}{p}; RHS used: \\frac{h}{p}",
       "name": "",
@@ -22771,7 +22581,6 @@
         "p"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -22867,7 +22676,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Ch7-S2-p7",
       "source_locator": "Vol. III, ch. 7 The Dependence of Amplitudes on Time, sec. 7-2 Uniform motion, unnumbered display after Eq. (III.7.12)",
       "notes": "LaTeX: v_g=\\frac{\\Delta_{omega}}{\\Delta_{k}}; RHS used: \\frac{\\Delta_{omega}}{\\Delta_{k}}",
       "name": "",
@@ -22877,7 +22686,6 @@
         "Delta_o__m__e__a_g___"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -22932,7 +22740,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Eq:III:7:24",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Ch7-S3-p9",
       "source_locator": "Vol. III, ch. 7 The Dependence of Amplitudes on Time, sec. 7-3 Potential energy; energy conservation, Eq. (III.7.24)",
       "notes": "LaTeX: p_2^2=2M[\\frac{p_1^2}{2M}-V_2+V_1]; RHS used: 2M[\\frac{p_1^2}{2M}-V_2+V_1]",
       "name": "",
@@ -22944,7 +22752,6 @@
         "p_1"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -23075,7 +22882,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Ch7-S4-p1",
       "source_locator": "Vol. III, ch. 7 The Dependence of Amplitudes on Time, sec. 7-4 Forces; the classical limit, unnumbered display after Eq. (III.7.25)",
       "notes": "LaTeX: p_y=F \\frac{w}{v}; RHS used: F \\frac{w}{v}",
       "name": "",
@@ -23086,7 +22893,6 @@
         "w"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -23155,7 +22961,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Eq:III:7:36",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Ch7-S5-p8",
       "source_locator": "Vol. III, ch. 7 The Dependence of Amplitudes on Time, sec. 7-5 The “precession” of a spin one-half particle, Eq. (III.7.36)",
       "notes": "LaTeX: C_{p}(t) =C_{p}(0)e^{-(i/\\hbar)\\mu Bt}; RHS used: C_{p}(0)e^{-(i/\\hbar)\\mu Bt}",
       "name": "",
@@ -23170,7 +22976,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -23294,7 +23099,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Eq:III:7:36",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Ch7-S5-p8",
       "source_locator": "Vol. III, ch. 7 The Dependence of Amplitudes on Time, sec. 7-5 The “precession” of a spin one-half particle, Eq. (III.7.36)",
       "notes": "LaTeX: C_{m}(t) =C_{m}(0)e^{+(i/\\hbar)\\mu Bt}; RHS used: C_{m}(0)e^{+(i/\\hbar)\\mu Bt}",
       "name": "",
@@ -23309,7 +23114,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -23425,7 +23229,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Ch7-S5-p8",
       "source_locator": "Vol. III, ch. 7 The Dependence of Amplitudes on Time, sec. 7-5 The “precession” of a spin one-half particle, unnumbered display after Eq. (III.7.37)",
       "notes": "LaTeX: A_{p}(t)=\\frac{1}{2}e^{(i/\\hbar)\\mu Bt}+ \\frac{1}{2}e^{-(i/\\hbar)\\mu Bt}; RHS used: \\frac{1}{2}e^{(i/\\hbar)\\mu Bt}+ \\frac{1}{2}e^{-(i/\\hbar)\\mu Bt}",
       "name": "",
@@ -23439,7 +23243,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -23649,7 +23452,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Ch7-S5-p8",
       "source_locator": "Vol. III, ch. 7 The Dependence of Amplitudes on Time, sec. 7-5 The “precession” of a spin one-half particle, unnumbered display after Eq. (III.7.37)",
       "notes": "LaTeX: A_{p}(t)=\\cos(\\frac{\\mu B}{\\hbar}t); RHS used: \\cos(\\frac{\\mu B}{\\hbar}t)",
       "name": "",
@@ -23662,7 +23465,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "cos",
         "arity": "unary",
@@ -23752,7 +23554,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Ch7-S5-p9",
       "source_locator": "Vol. III, ch. 7 The Dependence of Amplitudes on Time, sec. 7-5 The “precession” of a spin one-half particle, unnumbered display after Eq. (III.7.37)",
       "notes": "LaTeX: P_{p}=\\cos^2\\frac{\\mu Bt}{\\hbar}; RHS used: \\cos^2\\frac{\\mu Bt}{\\hbar}",
       "name": "",
@@ -23765,7 +23567,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Pow2",
         "arity": "unary",
@@ -23863,7 +23664,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Eq:III:7:38",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_07.html#Ch7-S5-p11",
       "source_locator": "Vol. III, ch. 7 The Dependence of Amplitudes on Time, sec. 7-5 The “precession” of a spin one-half particle, Eq. (III.7.38)",
       "notes": "LaTeX: \\omega_p=\\frac{2\\mu B}{\\hbar}; RHS used: \\frac{2\\mu B}{\\hbar}",
       "name": "",
@@ -23875,7 +23676,6 @@
         "mu"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -23957,7 +23757,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_08.html#Eq:III:8:36",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_08.html#Ch8-S4-p8",
       "source_locator": "Vol. III, ch. 8 The Hamiltonian Matrix, sec. 8-4 How states change with time, Eq. (III.8.36)",
       "notes": "LaTeX: U_{ij}=\\delta_{ij}+K_{ij} \\Delta_{t}; RHS used: \\delta_{ij}+K_{ij} \\Delta_{t}",
       "name": "",
@@ -23968,7 +23768,6 @@
         "delta_i_j"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -24037,7 +23836,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_08.html#Eq:III:8:50",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_08.html#Ch8-S6-p5",
       "source_locator": "Vol. III, ch. 8 The Hamiltonian Matrix, sec. 8-6 The ammonia molecule, Eq. (III.8.50)",
       "notes": "LaTeX: C_1 =\\frac{a}{2} e^{-(i/\\hbar)(E_0-A)t}+ \\frac{b}{2} e^{-(i/\\hbar)(E_0+A)t}; RHS used: \\frac{a}{2} e^{-(i/\\hbar)(E_0-A)t}+ \\frac{b}{2} e^{-(i/\\hbar)(E_0+A)t}",
       "name": "",
@@ -24053,7 +23852,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -24297,7 +24095,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_08.html#Eq:III:8:51",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_08.html#Ch8-S6-p5",
       "source_locator": "Vol. III, ch. 8 The Hamiltonian Matrix, sec. 8-6 The ammonia molecule, Eq. (III.8.51)",
       "notes": "LaTeX: C_2 =\\frac{a}{2} e^{-(i/\\hbar)(E_0-A)t}- \\frac{b}{2} e^{-(i/\\hbar)(E_0+A)t}; RHS used: \\frac{a}{2} e^{-(i/\\hbar)(E_0-A)t}- \\frac{b}{2} e^{-(i/\\hbar)(E_0+A)t}",
       "name": "",
@@ -24313,7 +24111,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -24557,7 +24354,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_08.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_08.html#Ch8-S6-p9",
       "source_locator": "Vol. III, ch. 8 The Hamiltonian Matrix, sec. 8-6 The ammonia molecule, unnumbered display after Eq. (III.8.51)",
       "notes": "LaTeX: C_1 =e^{-(i/\\hbar)E_0t}( \\frac{e^{(i/\\hbar)At}+e^{-(i/\\hbar)At}}{2} ); RHS used: e^{-(i/\\hbar)E_0t}( \\frac{e^{(i/\\hbar)At}+e^{-(i/\\hbar)At}}{2} )",
       "name": "",
@@ -24571,7 +24368,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -24808,7 +24604,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_08.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_08.html#Ch8-S6-p9",
       "source_locator": "Vol. III, ch. 8 The Hamiltonian Matrix, sec. 8-6 The ammonia molecule, unnumbered display after Eq. (III.8.51)",
       "notes": "LaTeX: C_2 =e^{-(i/\\hbar)E_0t}( \\frac{e^{(i/\\hbar)At}-e^{-(i/\\hbar)At}}{2} ); RHS used: e^{-(i/\\hbar)E_0t}( \\frac{e^{(i/\\hbar)At}-e^{-(i/\\hbar)At}}{2} )",
       "name": "",
@@ -24822,7 +24618,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -25059,7 +24854,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_08.html#Eq:III:8:52",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_08.html#Ch8-S6-p9",
       "source_locator": "Vol. III, ch. 8 The Hamiltonian Matrix, sec. 8-6 The ammonia molecule, Eq. (III.8.52)",
       "notes": "LaTeX: C_1 =e^{-(i/\\hbar)E_0t}\\cos\\frac{At}{\\hbar}; RHS used: e^{-(i/\\hbar)E_0t}\\cos\\frac{At}{\\hbar}",
       "name": "",
@@ -25073,7 +24868,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -25218,7 +25012,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_08.html#Eq:III:8:53",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_08.html#Ch8-S6-p9",
       "source_locator": "Vol. III, ch. 8 The Hamiltonian Matrix, sec. 8-6 The ammonia molecule, Eq. (III.8.53)",
       "notes": "LaTeX: C_2 =ie^{-(i/\\hbar)E_0t}\\sin\\frac{At}{\\hbar}; RHS used: ie^{-(i/\\hbar)E_0t}\\sin\\frac{At}{\\hbar}",
       "name": "",
@@ -25232,7 +25026,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -25390,7 +25183,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Ch9-S1-p10",
       "source_locator": "Vol. III, ch. 9 The Ammonia Maser, sec. 9-1 The states of an ammonia molecule, unnumbered display after Eq. (III.9.5)",
       "notes": "LaTeX: C_{\\mathit{II}}=\\frac{1}{\\sqrt{2}} [C_1+C_2]; RHS used: \\frac{1}{\\sqrt{2}} [C_1+C_2]",
       "name": "",
@@ -25400,7 +25193,6 @@
         "C_2"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -25477,7 +25269,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Ch9-S1-p11",
       "source_locator": "Vol. III, ch. 9 The Ammonia Maser, sec. 9-1 The states of an ammonia molecule, unnumbered display after Eq. (III.9.5)",
       "notes": "LaTeX: C_{\\mathit{I}}=\\frac{1}{\\sqrt{2}} [C_1-C_2]; RHS used: \\frac{1}{\\sqrt{2}} [C_1-C_2]",
       "name": "",
@@ -25487,7 +25279,6 @@
         "C_2"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -25564,7 +25355,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Eq:III:9:18",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Ch9-S2-p6",
       "source_locator": "Vol. III, ch. 9 The Ammonia Maser, sec. 9-2 The molecule in a static electric field, Eq. (III.9.18)",
       "notes": "LaTeX: C_1 =a_1e^{-(i/\\hbar)Et}; RHS used: a_1e^{-(i/\\hbar)Et}",
       "name": "",
@@ -25578,7 +25369,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -25689,7 +25479,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Eq:III:9:19",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Ch9-S2-p6",
       "source_locator": "Vol. III, ch. 9 The Ammonia Maser, sec. 9-2 The molecule in a static electric field, Eq. (III.9.19)",
       "notes": "LaTeX: C_2 =a_2e^{-(i/\\hbar)Et}; RHS used: a_2e^{-(i/\\hbar)Et}",
       "name": "",
@@ -25703,7 +25493,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -25814,7 +25603,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Eq:III:9:26",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Ch9-S2-p9",
       "source_locator": "Vol. III, ch. 9 The Ammonia Maser, sec. 9-2 The molecule in a static electric field, Eq. (III.9.26)",
       "notes": "LaTeX: E_{\\mathit{I}} = \\frac{H_{11} + H_{22}}{2} + \\sqrt{\\frac{(H_{11} - H_{22})^2}{4} + H_{12}H_{21}}; RHS used: \\frac{H_{11} + H_{22}}{2} + \\sqrt{\\frac{(H_{11} - H_{22})^2}{4} + H_{12}H_{21}}",
       "name": "",
@@ -25826,7 +25615,6 @@
         "H_22"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Add",
         "arity": "binary",
@@ -25978,7 +25766,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Eq:III:9:27",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Ch9-S2-p9",
       "source_locator": "Vol. III, ch. 9 The Ammonia Maser, sec. 9-2 The molecule in a static electric field, Eq. (III.9.27)",
       "notes": "LaTeX: E_{\\mathit{II}} = \\frac{H_{11} + H_{22}}{2} - \\sqrt{\\frac{(H_{11} - H_{22})^2}{4} + H_{12}H_{21}}; RHS used: \\frac{H_{11} + H_{22}}{2} - \\sqrt{\\frac{(H_{11} - H_{22})^2}{4} + H_{12}H_{21}}",
       "name": "",
@@ -25990,7 +25778,6 @@
         "H_22"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -26142,7 +25929,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Eq:III:9:40",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Ch9-S3-p3",
       "source_locator": "Vol. III, ch. 9 The Ammonia Maser, sec. 9-3 Transitions in a time-dependent field, Eq. (III.9.40)",
       "notes": "LaTeX: C_{\\mathit{I}}=\\gamma_{\\mathit{I}}e^{-i(E_0+A)t/\\hbar}= \\gamma_{\\mathit{I}}e^{-it/\\hbar}; RHS used: \\gamma_{\\mathit{I}}e^{-it/\\hbar}",
       "name": "",
@@ -26155,7 +25942,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -26272,7 +26058,7 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Eq:III:9:40",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Ch9-S3-p3",
       "source_locator": "Vol. III, ch. 9 The Ammonia Maser, sec. 9-3 Transitions in a time-dependent field, Eq. (III.9.40)",
       "notes": "LaTeX: C_{\\mathit{II}}=\\gamma_{\\mathit{II}}e^{-i(E_0-A)t/\\hbar}= \\gamma_{\\mathit{II}}e^{-it/\\hbar}; RHS used: \\gamma_{\\mathit{II}}e^{-it/\\hbar}",
       "name": "",
@@ -26284,7 +26070,6 @@
         "t"
       ],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -26401,14 +26186,13 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Eq:III:9:49",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Ch9-S4-p2",
       "source_locator": "Vol. III, ch. 9 The Ammonia Maser, sec. 9-4 Transitions at resonance, Eq. (III.9.49)",
       "notes": "LaTeX: P_{\\mathit{I}}=|{\\gamma_{\\mathit{I}}}|^2= \\cos^2 \\frac{\\mu\\mathcal{E}_0}{\\hbar}t; RHS used: |{\\gamma_{\\mathit{I}}}|^2",
       "name": "",
       "constant_names": [],
       "variable_names": [],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Pow2",
         "arity": "unary",
@@ -26512,14 +26296,13 @@
       "representative": true,
       "in_released": false,
       "source_kind": "html",
-      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Eq:III:9:50",
+      "source_url": "https://www.feynmanlectures.caltech.edu/III_09.html#Ch9-S4-p2",
       "source_locator": "Vol. III, ch. 9 The Ammonia Maser, sec. 9-4 Transitions at resonance, Eq. (III.9.50)",
       "notes": "LaTeX: P_{\\mathit{II}}=|{\\gamma_{\\mathit{II}}}|^2= \\sin^2 \\frac{\\mu\\mathcal{E}_0}{\\hbar}t; RHS used: |{\\gamma_{\\mathit{II}}}|^2",
       "name": "",
       "constant_names": [],
       "variable_names": [],
       "consideration": "in",
-      "public": true,
       "tree": {
         "label": "Pow2",
         "arity": "unary",

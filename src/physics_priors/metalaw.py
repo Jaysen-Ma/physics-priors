@@ -297,7 +297,8 @@ def formula_latex(expr: str, symbol_tex=None) -> str:
         if isinstance(node, ast.Call):
             tex = _call_tex(node, walk)
             if tex is not None:
-                return tex, _PREC_ATOM
+                precedence = _PREC_MUL if node.func.id in {"Dot", "Cross"} else _PREC_ATOM
+                return tex, precedence
             args = ", ".join(walk(a, 0) for a in node.args)
             fmt = _CALL_TEX.get(node.func.id)
             tex = fmt(args) if fmt and len(node.args) == 1 else (

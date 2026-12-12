@@ -1,6 +1,6 @@
 {
   "model": "gpt-6.2-sol",
-  "catalogue_sha256": "95edf5933cff76fff6aa93a8665ee1e25e1f78e92b0acf7e823c4c8a62be9682",
+  "catalogue_sha256": "117be4397960c6c9551b483d90b11e002b73c07090e1b5e4be2a3a86501c6ad8",
   "taxonomy": "Six subject branches.",
   "benchmark_variants": [
     {"id": "I.9.18b", "branches": ["Mechanics"]},

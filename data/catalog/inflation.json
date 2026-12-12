@@ -2,8 +2,8 @@
   "released_csv": "physics-formulae-patterns/data/Inflation.csv",
   "released_repo": "https://github.com/andrei-const/physics-formulae-patterns",
   "released_commit": "2aa199b5a1d210dacd122f97c3e8086d3e54f752",
-  "source_kind": "pdf",
-  "source_url": "https://arxiv.org/pdf/1303.3787",
+  "source_kind": "html",
+  "source_url": "https://arxiv.org/html/1303.3787v5",
   "board_url": "https://arxiv.org/abs/1303.3787",
   "board_label": "arXiv:1303.3787",
   "M_Pl_is": "reduced Planck mass (CSV wrote c)",
@@ -32,9 +32,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "SI (CSV #1)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S4.SS1",
+      "source_locator": "Sec. 4.1 (SI)",
       "notes": "",
       "name": "Starobinsky Inflation",
       "constant_names": [
@@ -43,7 +43,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -168,9 +167,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "RCHI (CSV #2)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS1",
+      "source_locator": "Sec. 5.1 (RCHI)",
       "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula preserves the released expression. A is a constant.",
       "name": "Radiatively Corrected Higgs Inflation",
       "constant_names": [
@@ -180,7 +179,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -403,9 +401,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "LFI (CSV #3)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS2",
+      "source_locator": "Sec. 5.2 (LFI)",
       "notes": "",
       "name": "Large Field Inflation",
       "constant_names": [
@@ -414,7 +412,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -485,9 +482,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "MLFI (CSV #4)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS3",
+      "source_locator": "Sec. 5.3 (MLFI)",
       "notes": "",
       "name": "Mixed Large Field Inflation",
       "constant_names": [
@@ -496,7 +493,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -620,9 +616,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "RCMI (CSV #5)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS4",
+      "source_locator": "Sec. 5.4 (RCMI)",
       "notes": "",
       "name": "Radiatively Corrected Massive Inflation",
       "constant_names": [
@@ -631,7 +627,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -801,9 +796,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "RCQI (CSV #6)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS5",
+      "source_locator": "Sec. 5.5 (RCQI)",
       "notes": "",
       "name": "Radiatively Corrected Quartic Inflation",
       "constant_names": [
@@ -812,7 +807,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -936,16 +930,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "NI (CSV #7)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS6",
+      "source_locator": "Sec. 5.6 (NI)",
       "notes": "",
       "name": "Natural Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1023,9 +1016,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "ESI (CSV #8)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS7",
+      "source_locator": "Sec. 5.7 (ESI)",
       "notes": "",
       "name": "Exponential SUSY Inflation",
       "constant_names": [
@@ -1034,7 +1027,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1132,9 +1124,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "PLI (CSV #9)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS8",
+      "source_locator": "Sec. 5.8 (PLI)",
       "notes": "",
       "name": "Power Law Inflation",
       "constant_names": [
@@ -1143,7 +1135,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1228,9 +1219,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "KMII (CSV #10)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS9",
+      "source_locator": "Sec. 5.9 (KMII)",
       "notes": "",
       "name": "Kähler Moduli Inflation I",
       "constant_names": [
@@ -1239,7 +1230,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1363,9 +1353,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "HF1I (CSV #11)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS10",
+      "source_locator": "Sec. 5.10 (HF1I)",
       "notes": "Martin et al., Eq. (5.142).",
       "name": "Horizon Flow Inflation at first order",
       "constant_names": [
@@ -1374,7 +1364,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1576,16 +1565,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "CWI (CSV #12)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS11",
+      "source_locator": "Sec. 5.11 (CWI)",
       "notes": "",
       "name": "Coleman–Weinberg Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1709,9 +1697,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "LI (CSV #13)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS12",
+      "source_locator": "Sec. 5.12 (LI)",
       "notes": "",
       "name": "Loop Inflation",
       "constant_names": [
@@ -1720,7 +1708,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -1811,9 +1798,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "RpI (CSV #14)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS13",
+      "source_locator": "Sec. 5.13 (RpI)",
       "notes": "",
       "name": "(R + R^{2p}) Inflation",
       "constant_names": [
@@ -1822,7 +1809,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2091,16 +2077,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "DWI (CSV #15)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS14",
+      "source_locator": "Sec. 5.14 (DWI)",
       "notes": "",
       "name": "Double-Well Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2185,16 +2170,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "MHI (CSV #16)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS15",
+      "source_locator": "Sec. 5.15 (MHI)",
       "notes": "",
       "name": "Mutated Hilltop Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2272,9 +2256,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "RGI (CSV #17)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS16",
+      "source_locator": "Sec. 5.16 (RGI)",
       "notes": "",
       "name": "Radion Gauge Inflation",
       "constant_names": [
@@ -2283,7 +2267,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2394,16 +2377,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "MSSMI (CSV #18)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS17",
+      "source_locator": "Sec. 5.17 (MSSMI)",
       "notes": "",
       "name": "MSSM Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2598,16 +2580,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "RIPI (CSV #19)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS18",
+      "source_locator": "Sec. 5.18 (RIPI)",
       "notes": "",
       "name": "Renormalizable Inflection Point Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2790,16 +2771,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "AI (CSV #20)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS19",
+      "source_locator": "Sec. 5.19 (AI)",
       "notes": "",
       "name": "Arctan Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -2903,9 +2883,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "CNAI (CSV #21)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS20",
+      "source_locator": "Sec. 5.20 (CNAI)",
       "notes": "CSV has unbalanced brackets; catalog formula is metalaw.EI_BRACKET_REPAIRS. Inflation.csv is not edited. Martin et al., Eq. (5.291).",
       "name": "Constant n_s A Inflation",
       "constant_names": [
@@ -2914,7 +2894,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3053,7 +3032,7 @@
       "corpus": "inflation",
       "original_id": "CNBI",
       "id": "CNBI",
-      "formula": "(M**4)*((3-a**2)*(tan(a*x/(M_Pl*sqrt(2)))**2-3))",
+      "formula": "(M**4)*((3-a**2)*tan(a*x/(M_Pl*sqrt(2)))**2-3)",
       "original_formula": "(M**4)*((3-a**2)*(tan(a*x/(c*sqrt(2)))**2-3)",
       "output": "V",
       "n_variables": 4,
@@ -3065,10 +3044,10 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "CNBI (CSV #22)",
-      "notes": "CSV has unbalanced brackets; catalog formula is metalaw.EI_BRACKET_REPAIRS. Inflation.csv is not edited.",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.E467",
+      "source_locator": "Eq. (467) (CNBI)",
+      "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula preserves the released expression. The subtraction of 3 is outside the (3 − α²) factor.",
       "name": "Constant n_s B Inflation",
       "constant_names": [
         "M_Pl"
@@ -3076,7 +3055,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3096,41 +3074,41 @@
             ]
           },
           {
-            "label": "Mult",
+            "label": "Subtract",
             "arity": "binary",
             "kind": "op",
             "children": [
               {
-                "label": "Subtract",
+                "label": "Mult",
                 "arity": "binary",
                 "kind": "op",
                 "children": [
                   {
-                    "label": "3",
-                    "arity": "nullary",
-                    "kind": "number",
-                    "children": []
-                  },
-                  {
-                    "label": "Pow2",
-                    "arity": "unary",
+                    "label": "Subtract",
+                    "arity": "binary",
                     "kind": "op",
                     "children": [
                       {
-                        "label": "a",
+                        "label": "3",
                         "arity": "nullary",
-                        "kind": "variable",
+                        "kind": "number",
                         "children": []
+                      },
+                      {
+                        "label": "Pow2",
+                        "arity": "unary",
+                        "kind": "op",
+                        "children": [
+                          {
+                            "label": "a",
+                            "arity": "nullary",
+                            "kind": "variable",
+                            "children": []
+                          }
+                        ]
                       }
                     ]
-                  }
-                ]
-              },
-              {
-                "label": "Subtract",
-                "arity": "binary",
-                "kind": "op",
-                "children": [
+                  },
                   {
                     "label": "Pow2",
                     "arity": "unary",
@@ -3196,20 +3174,20 @@
                         ]
                       }
                     ]
-                  },
-                  {
-                    "label": "3",
-                    "arity": "nullary",
-                    "kind": "number",
-                    "children": []
                   }
                 ]
+              },
+              {
+                "label": "3",
+                "arity": "nullary",
+                "kind": "number",
+                "children": []
               }
             ]
           }
         ]
       },
-      "latex": "M^{4} \\left(3 - a^{2}\\right) \\left(\\tan\\left(\\frac{a x}{M_{\\mathrm{Pl}} \\sqrt{2}}\\right)^{2} - 3\\right)"
+      "latex": "M^{4} \\left(\\left(3 - a^{2}\\right) \\tan\\left(\\frac{a x}{M_{\\mathrm{Pl}} \\sqrt{2}}\\right)^{2} - 3\\right)"
     },
     {
       "corpus": "inflation",
@@ -3227,16 +3205,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "OSTI (CSV #23)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS22",
+      "source_locator": "Sec. 5.22 (OSTI)",
       "notes": "",
       "name": "Open String Tachyonic Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3348,16 +3325,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "WRI (CSV #24)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS23",
+      "source_locator": "Sec. 5.23 (WRI)",
       "notes": "",
       "name": "Witten–O’Raifeartaigh Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3429,9 +3405,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "CCSI (CSV #25)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS25",
+      "source_locator": "Sec. 5.25 (CCSI)",
       "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula preserves the released expression.",
       "name": "Cubicly Corrected Starobinsky Inflation",
       "constant_names": [
@@ -3440,7 +3416,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -3953,9 +3928,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "SBKI (CSV #26)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS26",
+      "source_locator": "Sec. 5.26 (SBKI)",
       "notes": "",
       "name": "Symmetry Breaking Kähler Inflation",
       "constant_names": [
@@ -3964,7 +3939,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4148,16 +4122,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "AHI (CSV #27)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS27",
+      "source_locator": "Sec. 5.27 (AHI)",
       "notes": "",
       "name": "Axion Hilltop Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4320,16 +4293,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "PAI",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS28",
+      "source_locator": "Sec. 5.28 (PAI)",
       "notes": "CSV Number blank.",
       "name": "Pure Arctan Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4394,9 +4366,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "SAAI (CSV #28)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS29",
+      "source_locator": "Sec. 5.29 (SAAI)",
       "notes": "",
       "name": "Superconformal α-attractor A Inflation",
       "constant_names": [
@@ -4405,7 +4377,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4543,9 +4514,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "TMI (CSV #29)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S5.SS30",
+      "source_locator": "Sec. 5.30 (TMI)",
       "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula preserves the released expression.",
       "name": "T-Model Inflation",
       "constant_names": [
@@ -4554,7 +4525,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4665,16 +4635,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "SFI (CSV #30)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS1",
+      "source_locator": "Sec. 6.1 (SFI)",
       "notes": "In Eq. (6.1), a0 denotes μ and a1 denotes p.",
       "name": "Small Field Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -4758,9 +4727,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "II (CSV #31)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS2",
+      "source_locator": "Sec. 6.2 (II)",
       "notes": "Martin et al., Eq. (6.23), contains two amplitude terms.",
       "name": "Intermediate Inflation",
       "constant_names": [
@@ -4769,7 +4738,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Subtract",
         "arity": "binary",
@@ -4973,22 +4941,22 @@
       "corpus": "inflation",
       "original_id": "KMIII",
       "id": "KMIII",
-      "formula": "(M**4)*(1-a0*(x/M_Pl)*exp(-a1*x/M_Pl))",
+      "formula": "(M**4)*(1-a0*(x/M_Pl)**(4/3)*exp(-a1*(x/M_Pl)**(4/3)))",
       "original_formula": "(M**4)*(1-a0*(x/c)*exp(-a1*x/c))",
       "output": "V",
       "n_variables": 5,
-      "n_numbers": 1,
+      "n_numbers": 5,
       "n_constants": 2,
-      "complexity": 18,
+      "complexity": 26,
       "status": "original",
       "family": null,
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "KMIII (CSV #32)",
-      "notes": "",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.E699",
+      "source_locator": "Eq. (699) (KMIII)",
+      "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula preserves the released expression. The model derivation uses (φ/M_Pl)^(4/3) in both places, as does ASPIC. The summary table omits both powers.",
       "name": "Kähler Moduli Inflation II",
       "constant_names": [
         "M_Pl"
@@ -4996,7 +4964,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5043,21 +5010,47 @@
                         "children": []
                       },
                       {
-                        "label": "Div",
+                        "label": "Pow",
                         "arity": "binary",
                         "kind": "op",
                         "children": [
                           {
-                            "label": "x",
-                            "arity": "nullary",
-                            "kind": "variable",
-                            "children": []
+                            "label": "Div",
+                            "arity": "binary",
+                            "kind": "op",
+                            "children": [
+                              {
+                                "label": "x",
+                                "arity": "nullary",
+                                "kind": "variable",
+                                "children": []
+                              },
+                              {
+                                "label": "M_Pl",
+                                "arity": "nullary",
+                                "kind": "constant",
+                                "children": []
+                              }
+                            ]
                           },
                           {
-                            "label": "M_Pl",
-                            "arity": "nullary",
-                            "kind": "constant",
-                            "children": []
+                            "label": "Div",
+                            "arity": "binary",
+                            "kind": "op",
+                            "children": [
+                              {
+                                "label": "4",
+                                "arity": "nullary",
+                                "kind": "number",
+                                "children": []
+                              },
+                              {
+                                "label": "3",
+                                "arity": "nullary",
+                                "kind": "number",
+                                "children": []
+                              }
+                            ]
                           }
                         ]
                       }
@@ -5069,30 +5062,17 @@
                     "kind": "op",
                     "children": [
                       {
-                        "label": "Div",
+                        "label": "Mult",
                         "arity": "binary",
                         "kind": "op",
                         "children": [
                           {
-                            "label": "Mult",
-                            "arity": "binary",
+                            "label": "Neg",
+                            "arity": "unary",
                             "kind": "op",
                             "children": [
                               {
-                                "label": "Neg",
-                                "arity": "unary",
-                                "kind": "op",
-                                "children": [
-                                  {
-                                    "label": "a1",
-                                    "arity": "nullary",
-                                    "kind": "variable",
-                                    "children": []
-                                  }
-                                ]
-                              },
-                              {
-                                "label": "x",
+                                "label": "a1",
                                 "arity": "nullary",
                                 "kind": "variable",
                                 "children": []
@@ -5100,10 +5080,49 @@
                             ]
                           },
                           {
-                            "label": "M_Pl",
-                            "arity": "nullary",
-                            "kind": "constant",
-                            "children": []
+                            "label": "Pow",
+                            "arity": "binary",
+                            "kind": "op",
+                            "children": [
+                              {
+                                "label": "Div",
+                                "arity": "binary",
+                                "kind": "op",
+                                "children": [
+                                  {
+                                    "label": "x",
+                                    "arity": "nullary",
+                                    "kind": "variable",
+                                    "children": []
+                                  },
+                                  {
+                                    "label": "M_Pl",
+                                    "arity": "nullary",
+                                    "kind": "constant",
+                                    "children": []
+                                  }
+                                ]
+                              },
+                              {
+                                "label": "Div",
+                                "arity": "binary",
+                                "kind": "op",
+                                "children": [
+                                  {
+                                    "label": "4",
+                                    "arity": "nullary",
+                                    "kind": "number",
+                                    "children": []
+                                  },
+                                  {
+                                    "label": "3",
+                                    "arity": "nullary",
+                                    "kind": "number",
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
                           }
                         ]
                       }
@@ -5115,7 +5134,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - a_{0} \\frac{x}{M_{\\mathrm{Pl}}} e^{\\frac{-a_{1} x}{M_{\\mathrm{Pl}}}}\\right)"
+      "latex": "M^{4} \\left(1 - a_{0} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{\\frac{4}{3}} e^{-a_{1} \\left(\\frac{x}{M_{\\mathrm{Pl}}}\\right)^{\\frac{4}{3}}}\\right)"
     },
     {
       "corpus": "inflation",
@@ -5133,9 +5152,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "LMI (CSV #33)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS4",
+      "source_locator": "Sec. 6.4 (LMI)",
       "notes": "",
       "name": "Logamediate Inflation",
       "constant_names": [
@@ -5144,7 +5163,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5307,16 +5325,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "TWI (CSV #34)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS5",
+      "source_locator": "Sec. 6.5 (TWI)",
       "notes": "",
       "name": "Twisted Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5447,16 +5464,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "GMSSMI (CSV #35)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS6",
+      "source_locator": "Sec. 6.6 (GMSSMI)",
       "notes": "",
       "name": "Generalized MSSM Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5664,16 +5680,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "GRIPI (CSV #36)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS7",
+      "source_locator": "Sec. 6.7 (GRIPI)",
       "notes": "",
       "name": "Generalized Renormalizable Point Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -5869,9 +5884,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "BSUSYBI (CSV #37)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS8",
+      "source_locator": "Sec. 6.8 (BSUSYBI)",
       "notes": "",
       "name": "Brane SUSY Breaking Inflation",
       "constant_names": [
@@ -5880,7 +5895,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6031,16 +6045,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "TI (CSV #38)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS9",
+      "source_locator": "Sec. 6.9 (TI)",
       "notes": "",
       "name": "Tip Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6171,16 +6184,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "PSNI (CSV #39)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS11",
+      "source_locator": "Sec. 6.11 (PSNI)",
       "notes": "",
       "name": "Pseudo Natural Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6278,9 +6290,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "NCKI (CSV #40)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS12",
+      "source_locator": "Sec. 6.12 (NCKI)",
       "notes": "",
       "name": "Non-Canonical Kähler Inflation",
       "constant_names": [
@@ -6289,7 +6301,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6426,9 +6437,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "CSI (CSV #41)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS13",
+      "source_locator": "Sec. 6.13 (CSI)",
       "notes": "",
       "name": "Constant Spectrum Inflation",
       "constant_names": [
@@ -6437,7 +6448,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -6528,16 +6538,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "OI (CSV #42)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS14",
+      "source_locator": "Sec. 6.14 (OI)",
       "notes": "",
       "name": "Orientifold Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6643,7 +6652,7 @@
       "corpus": "inflation",
       "original_id": "CNCI",
       "id": "CNCI",
-      "formula": "(M**4)*((3+a0**2)*(coth(a0*x/(M_Pl*sqrt(2)))**2-3))",
+      "formula": "(M**4)*((3+a0**2)*coth(a0*x/(M_Pl*sqrt(2)))**2-3)",
       "original_formula": "(M**4)*((3+a0**2)*((coth(a0*x/(c*sqrt(2))**2-3)",
       "output": "V",
       "n_variables": 4,
@@ -6655,10 +6664,10 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "CNCI (CSV #43)",
-      "notes": "CSV has unbalanced brackets; catalog formula is metalaw.EI_BRACKET_REPAIRS. Inflation.csv is not edited.",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.E907",
+      "source_locator": "Eq. (907) (CNCI)",
+      "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula preserves the released expression. The subtraction of 3 is outside the (3 + α²) factor.",
       "name": "Constant n_s C Inflation",
       "constant_names": [
         "M_Pl"
@@ -6666,7 +6675,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6686,41 +6694,41 @@
             ]
           },
           {
-            "label": "Mult",
+            "label": "Subtract",
             "arity": "binary",
             "kind": "op",
             "children": [
               {
-                "label": "Add",
+                "label": "Mult",
                 "arity": "binary",
                 "kind": "op",
                 "children": [
                   {
-                    "label": "3",
-                    "arity": "nullary",
-                    "kind": "number",
-                    "children": []
-                  },
-                  {
-                    "label": "Pow2",
-                    "arity": "unary",
+                    "label": "Add",
+                    "arity": "binary",
                     "kind": "op",
                     "children": [
                       {
-                        "label": "a0",
+                        "label": "3",
                         "arity": "nullary",
-                        "kind": "variable",
+                        "kind": "number",
                         "children": []
+                      },
+                      {
+                        "label": "Pow2",
+                        "arity": "unary",
+                        "kind": "op",
+                        "children": [
+                          {
+                            "label": "a0",
+                            "arity": "nullary",
+                            "kind": "variable",
+                            "children": []
+                          }
+                        ]
                       }
                     ]
-                  }
-                ]
-              },
-              {
-                "label": "Subtract",
-                "arity": "binary",
-                "kind": "op",
-                "children": [
+                  },
                   {
                     "label": "Pow2",
                     "arity": "unary",
@@ -6786,20 +6794,20 @@
                         ]
                       }
                     ]
-                  },
-                  {
-                    "label": "3",
-                    "arity": "nullary",
-                    "kind": "number",
-                    "children": []
                   }
                 ]
+              },
+              {
+                "label": "3",
+                "arity": "nullary",
+                "kind": "number",
+                "children": []
               }
             ]
           }
         ]
       },
-      "latex": "M^{4} \\left(3 + a_{0}^{2}\\right) \\left(\\coth\\left(\\frac{a_{0} x}{M_{\\mathrm{Pl}} \\sqrt{2}}\\right)^{2} - 3\\right)"
+      "latex": "M^{4} \\left(\\left(3 + a_{0}^{2}\\right) \\coth\\left(\\frac{a_{0} x}{M_{\\mathrm{Pl}} \\sqrt{2}}\\right)^{2} - 3\\right)"
     },
     {
       "corpus": "inflation",
@@ -6817,9 +6825,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "SBI (CSV #44)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS16",
+      "source_locator": "Sec. 6.16 (SBI)",
       "notes": "",
       "name": "Supergravity Brane Inflation",
       "constant_names": [
@@ -6828,7 +6836,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -6972,9 +6979,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "SSBI (CSV #45)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS17",
+      "source_locator": "Sec. 6.17 (SSBI)",
       "notes": "",
       "name": "Spontaneous Symmetry Breaking Inflation",
       "constant_names": [
@@ -6983,7 +6990,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7120,9 +7126,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "IMI (CSV #46)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS18",
+      "source_locator": "Sec. 6.18 (IMI)",
       "notes": "",
       "name": "Inverse Monomial Inflation",
       "constant_names": [
@@ -7131,7 +7137,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7209,16 +7214,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "BI (CSV #47)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS19",
+      "source_locator": "Sec. 6.19 (BI)",
       "notes": "",
       "name": "Brane Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7309,16 +7313,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "SAII (CSV #48)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS20",
+      "source_locator": "Sec. 6.20 (SAII)",
       "notes": "Martin et al., Eq. (6.351).",
       "name": "String Axion Inflation I",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7456,22 +7459,22 @@
       "corpus": "inflation",
       "original_id": "",
       "id": "VFMI",
-      "formula": "(M**4)*(1-b*(2*(1+(2-a)/(2*sqrt(3)*b)*(x/M_Pl)))**(-1))*exp(3*b/(1-a)*((1+(2-a)/(2*sqrt(3)*b)*(x/M_Pl))**(2*(1-a)/(2-a))-1))",
+      "formula": "(M**4)*(1-b/(2*(1+(2-a)/(2*sqrt(3*b))*(x/M_Pl))**(2*a/(2-a))))*exp(3*b/(1-a)*((1+(2-a)/(2*sqrt(3*b))*(x/M_Pl))**(2*(1-a)/(2-a))-1))",
       "original_formula": "(M**4)*(1-b*(2*(1+(2-a)/(2*sqrt(3)*b))*x/c)**(-1))*exp(3*b/(1-a)*((1+((2-a)/2*sqrt(3)*b)*x/c)**(2*(1-a)/(2-a))-1))",
       "output": "V",
-      "n_variables": 12,
-      "n_numbers": 17,
+      "n_variables": 14,
+      "n_numbers": 18,
       "n_constants": 2,
-      "complexity": 66,
+      "complexity": 71,
       "status": "original",
       "family": null,
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "VFMI",
-      "notes": "CSV Filename and Number blank between SAII (#48) and FI (#50); this is Mukhanov Inflation (VFMI). Catalog formula follows Martin arXiv:1303.3787; original_formula preserves the released expression. The field ratio φ/M_Pl enters both bracketed factors in the source expression.",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.E1029",
+      "source_locator": "Eq. (1029) (VFMI)",
+      "notes": "CSV Filename and Number blank between SAII (#48) and FI (#50); this is Mukhanov Inflation (VFMI). Catalog formula follows Martin arXiv:1303.3787; original_formula preserves the released expression. Both field factors contain √(3β), and the prefactor raises its field factor to 2α/(2−α).",
       "name": "Mukhanov Inflation",
       "constant_names": [
         "M_Pl"
@@ -7479,7 +7482,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -7515,7 +7517,7 @@
                     "children": []
                   },
                   {
-                    "label": "Mult",
+                    "label": "Div",
                     "arity": "binary",
                     "kind": "op",
                     "children": [
@@ -7526,21 +7528,21 @@
                         "children": []
                       },
                       {
-                        "label": "Pow",
+                        "label": "Mult",
                         "arity": "binary",
                         "kind": "op",
                         "children": [
                           {
-                            "label": "Mult",
+                            "label": "2",
+                            "arity": "nullary",
+                            "kind": "number",
+                            "children": []
+                          },
+                          {
+                            "label": "Pow",
                             "arity": "binary",
                             "kind": "op",
                             "children": [
-                              {
-                                "label": "2",
-                                "arity": "nullary",
-                                "kind": "number",
-                                "children": []
-                              },
                               {
                                 "label": "Add",
                                 "arity": "binary",
@@ -7587,19 +7589,19 @@
                                             "kind": "op",
                                             "children": [
                                               {
-                                                "label": "Mult",
-                                                "arity": "binary",
+                                                "label": "2",
+                                                "arity": "nullary",
+                                                "kind": "number",
+                                                "children": []
+                                              },
+                                              {
+                                                "label": "sqrt",
+                                                "arity": "unary",
                                                 "kind": "op",
                                                 "children": [
                                                   {
-                                                    "label": "2",
-                                                    "arity": "nullary",
-                                                    "kind": "number",
-                                                    "children": []
-                                                  },
-                                                  {
-                                                    "label": "sqrt",
-                                                    "arity": "unary",
+                                                    "label": "Mult",
+                                                    "arity": "binary",
                                                     "kind": "op",
                                                     "children": [
                                                       {
@@ -7607,16 +7609,16 @@
                                                         "arity": "nullary",
                                                         "kind": "number",
                                                         "children": []
+                                                      },
+                                                      {
+                                                        "label": "b",
+                                                        "arity": "nullary",
+                                                        "kind": "variable",
+                                                        "children": []
                                                       }
                                                     ]
                                                   }
                                                 ]
-                                              },
-                                              {
-                                                "label": "b",
-                                                "arity": "nullary",
-                                                "kind": "variable",
-                                                "children": []
                                               }
                                             ]
                                           }
@@ -7644,19 +7646,51 @@
                                     ]
                                   }
                                 ]
-                              }
-                            ]
-                          },
-                          {
-                            "label": "Neg",
-                            "arity": "unary",
-                            "kind": "op",
-                            "children": [
+                              },
                               {
-                                "label": "1",
-                                "arity": "nullary",
-                                "kind": "number",
-                                "children": []
+                                "label": "Div",
+                                "arity": "binary",
+                                "kind": "op",
+                                "children": [
+                                  {
+                                    "label": "Mult",
+                                    "arity": "binary",
+                                    "kind": "op",
+                                    "children": [
+                                      {
+                                        "label": "2",
+                                        "arity": "nullary",
+                                        "kind": "number",
+                                        "children": []
+                                      },
+                                      {
+                                        "label": "a",
+                                        "arity": "nullary",
+                                        "kind": "variable",
+                                        "children": []
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "label": "Subtract",
+                                    "arity": "binary",
+                                    "kind": "op",
+                                    "children": [
+                                      {
+                                        "label": "2",
+                                        "arity": "nullary",
+                                        "kind": "number",
+                                        "children": []
+                                      },
+                                      {
+                                        "label": "a",
+                                        "arity": "nullary",
+                                        "kind": "variable",
+                                        "children": []
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             ]
                           }
@@ -7779,19 +7813,19 @@
                                         "kind": "op",
                                         "children": [
                                           {
-                                            "label": "Mult",
-                                            "arity": "binary",
+                                            "label": "2",
+                                            "arity": "nullary",
+                                            "kind": "number",
+                                            "children": []
+                                          },
+                                          {
+                                            "label": "sqrt",
+                                            "arity": "unary",
                                             "kind": "op",
                                             "children": [
                                               {
-                                                "label": "2",
-                                                "arity": "nullary",
-                                                "kind": "number",
-                                                "children": []
-                                              },
-                                              {
-                                                "label": "sqrt",
-                                                "arity": "unary",
+                                                "label": "Mult",
+                                                "arity": "binary",
                                                 "kind": "op",
                                                 "children": [
                                                   {
@@ -7799,16 +7833,16 @@
                                                     "arity": "nullary",
                                                     "kind": "number",
                                                     "children": []
+                                                  },
+                                                  {
+                                                    "label": "b",
+                                                    "arity": "nullary",
+                                                    "kind": "variable",
+                                                    "children": []
                                                   }
                                                 ]
                                               }
                                             ]
-                                          },
-                                          {
-                                            "label": "b",
-                                            "arity": "nullary",
-                                            "kind": "variable",
-                                            "children": []
                                           }
                                         ]
                                       }
@@ -7911,7 +7945,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(1 - b \\left(2 \\left(1 + \\frac{2 - a}{2 \\sqrt{3} b} \\frac{x}{M_{\\mathrm{Pl}}}\\right)\\right)^{-1}\\right) e^{\\frac{3 b}{1 - a} \\left(\\left(1 + \\frac{2 - a}{2 \\sqrt{3} b} \\frac{x}{M_{\\mathrm{Pl}}}\\right)^{\\frac{2 \\left(1 - a\\right)}{2 - a}} - 1\\right)}"
+      "latex": "M^{4} \\left(1 - \\frac{b}{2 \\left(1 + \\frac{2 - a}{2 \\sqrt{3 b}} \\frac{x}{M_{\\mathrm{Pl}}}\\right)^{\\frac{2 a}{2 - a}}}\\right) e^{\\frac{3 b}{1 - a} \\left(\\left(1 + \\frac{2 - a}{2 \\sqrt{3 b}} \\frac{x}{M_{\\mathrm{Pl}}}\\right)^{\\frac{2 \\left(1 - a\\right)}{2 - a}} - 1\\right)}"
     },
     {
       "corpus": "inflation",
@@ -7929,9 +7963,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "FI (CSV #50)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS22",
+      "source_locator": "Sec. 6.22 (FI)",
       "notes": "",
       "name": "Fibre Inflation",
       "constant_names": [
@@ -7940,7 +7974,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8392,16 +8425,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "HBI (CSV #51)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS23",
+      "source_locator": "Sec. 6.23 (HBI)",
       "notes": "CSV has unbalanced brackets; catalog formula is metalaw.EI_BRACKET_REPAIRS. Inflation.csv is not edited.",
       "name": "Hyperbolic Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8479,16 +8511,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "SHI (CSV #52)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS24",
+      "source_locator": "Sec. 6.24 (SHI)",
       "notes": "",
       "name": "Smeared Higgs Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8704,16 +8735,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "DEI (CSV #53)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS25",
+      "source_locator": "Sec. 6.25 (DEI)",
       "notes": "Martin et al., Eq. (6.419).",
       "name": "Double Exponential Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -8857,16 +8887,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "SDI (CSV #54)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS26",
+      "source_locator": "Sec. 6.26 (SDI)",
       "notes": "",
       "name": "S-Dual Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -8931,16 +8960,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "GDWI (CSV #55)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS27",
+      "source_locator": "Sec. 6.27 (GDWI)",
       "notes": "",
       "name": "Generalized Double Well Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9044,16 +9072,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "SABI (CSV #56)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS29",
+      "source_locator": "Sec. 6.29 (SABI)",
       "notes": "",
       "name": "Superconformal α-attractor B Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9210,9 +9237,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "SATI (CSV #57)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S6.SS30",
+      "source_locator": "Sec. 6.30 (SATI)",
       "notes": "CSV has unbalanced brackets; catalog formula is metalaw.EI_BRACKET_REPAIRS. Inflation.csv is not edited.",
       "name": "Superconformal α-attractor T Inflation",
       "constant_names": [
@@ -9221,7 +9248,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9345,9 +9371,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "RMI (CSV #58)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S7.SS1",
+      "source_locator": "Sec. 7.1 (RMI)",
       "notes": "",
       "name": "Running-mass Inflation",
       "constant_names": [
@@ -9356,7 +9382,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9526,16 +9551,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "VHI (CSV #59)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S7.SS2",
+      "source_locator": "Sec. 7.2 (VHI)",
       "notes": "Martin et al., Eq. (7.21).",
       "name": "Valley Hybrid Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9619,16 +9643,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "DSI (CSV #60)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S7.SS3",
+      "source_locator": "Sec. 7.3 (DSI)",
       "notes": "Martin et al., Eq. (7.46).",
       "name": "Dynamical Supersymmetric Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9719,9 +9742,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "GMLFI (CSV #61)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S7.SS4",
+      "source_locator": "Sec. 7.4 (GMLFI)",
       "notes": "",
       "name": "Generalized Mixed Large Field Inflation",
       "constant_names": [
@@ -9730,7 +9753,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9866,16 +9888,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "LPI (CSV #62)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S7.SS5",
+      "source_locator": "Sec. 7.5 (LPI)",
       "notes": "",
       "name": "Logarithmic Potential Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -9992,9 +10013,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "CNDI (CSV #63)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S7.SS6",
+      "source_locator": "Sec. 7.6 (CNDI)",
       "notes": "",
       "name": "Constant n_s D Inflation",
       "constant_names": [
@@ -10003,7 +10024,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Div",
         "arity": "binary",
@@ -10127,16 +10147,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "SAIII (CSV #64)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S7.SS7",
+      "source_locator": "Sec. 7.7 (SAIII)",
       "notes": "",
       "name": "String Axion Inflation II",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10346,7 +10365,7 @@
       "corpus": "inflation",
       "original_id": "RCLFI",
       "id": "RCLFI",
-      "formula": "(M**4)*((x/a0)**a1+a1*(x/a0)**4*log(x/a0))",
+      "formula": "(M**4)*((x/a0)**a1+a2*(x/a0)**4*log(x/a0))",
       "original_formula": "(M**4)*((x/a0)**a1+a1*(x/a0)**4*log(x/a0))",
       "output": "V",
       "n_variables": 9,
@@ -10358,16 +10377,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "RCLFI (CSV #65)",
-      "notes": "",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S7.E1282",
+      "source_locator": "Eq. (1282) (RCLFI)",
+      "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula preserves the released expression. a1 is the exponent p, and a2 is the independent correction coefficient α.",
       "name": "Radiatively Corrected Large Field Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10434,7 +10452,7 @@
                     "kind": "op",
                     "children": [
                       {
-                        "label": "a1",
+                        "label": "a2",
                         "arity": "nullary",
                         "kind": "variable",
                         "children": []
@@ -10499,7 +10517,7 @@
           }
         ]
       },
-      "latex": "M^{4} \\left(\\left(\\frac{x}{a_{0}}\\right)^{a_{1}} + a_{1} \\left(\\frac{x}{a_{0}}\\right)^{4} \\log\\left(\\frac{x}{a_{0}}\\right)\\right)"
+      "latex": "M^{4} \\left(\\left(\\frac{x}{a_{0}}\\right)^{a_{1}} + a_{2} \\left(\\frac{x}{a_{0}}\\right)^{4} \\log\\left(\\frac{x}{a_{0}}\\right)\\right)"
     },
     {
       "corpus": "inflation",
@@ -10517,9 +10535,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "NCLI (CSV #66)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S7.SS9",
+      "source_locator": "Sec. 7.9 (NCLI)",
       "notes": "",
       "name": "Non-Renormalizable Corrected Loop Inflation",
       "constant_names": [
@@ -10528,7 +10546,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10684,16 +10701,15 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "HNI (CSV #67)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S7.SS10",
+      "source_locator": "Sec. 7.10 (HNI)",
       "notes": "Catalog formula follows Martin arXiv:1303.3787; original_formula preserves the released expression.",
       "name": "Hybrid Natural Inflation",
       "constant_names": [],
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10784,9 +10800,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "NFI (CSV #68)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S7.SS11",
+      "source_locator": "Sec. 7.11 (NFI)",
       "notes": "",
       "name": "N-Formalism Inflation",
       "constant_names": [
@@ -10795,7 +10811,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",
@@ -10893,9 +10908,9 @@
       "family_role": null,
       "representative": true,
       "in_released": true,
-      "source_kind": "pdf",
-      "source_url": "https://arxiv.org/pdf/1303.3787",
-      "source_locator": "RCIPI (CSV #69)",
+      "source_kind": "html",
+      "source_url": "https://arxiv.org/html/1303.3787v5#S7.SS12",
+      "source_locator": "Sec. 7.12 (RCIPI)",
       "notes": "",
       "name": "Radiatively Corrected Inflection Point Inflation",
       "constant_names": [
@@ -10904,7 +10919,6 @@
       "variable_names": [],
       "consideration": "",
       "branch": "",
-      "public": true,
       "tree": {
         "label": "Mult",
         "arity": "binary",

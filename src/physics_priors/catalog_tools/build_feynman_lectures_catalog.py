@@ -8,11 +8,9 @@ pages in ``data/feynman/``, per-page macros expanded) and
 ``quantity = closed-form RHS`` selection rule, sympy parse, operator counts,
 within-volume dedupe).
 
-The text of the Feynman Lectures is (c) California Institute of Technology. The
-user has decided that the extracted expressions may be shown publicly with a
-source link to feynmanlectures.caltech.edu for every expression, so records and
-payloads carry ``public: true`` (``PUBLIC`` below). ``--counts-only DIR`` still
-writes copies without formula text.
+The text of the Feynman Lectures is (c) California Institute of Technology.
+Each extracted expression links to its source on feynmanlectures.caltech.edu.
+``--counts-only DIR`` also writes copies with operator counts and references.
 Records that are one of the 100 AI-Feynman benchmark expressions
 (``feynman.json``) carry ``benchmark_overlap`` so they are not counted twice.
 
@@ -27,12 +25,14 @@ from collections import Counter
 from pathlib import Path
 
 from physics_priors import metalaw as M
-from physics_priors.catalog import CATALOG_DIR, FormulaRecord, apply_constants, attach_counts
+from physics_priors.catalog import (
+    CATALOG_DIR, PHYSICS_CONSTANTS, FormulaRecord, apply_constants, attach_counts,
+    feynman_benchmark_locator, feynman_source,
+)
 from physics_priors.paths import ROOT, require_checkout
 
 from .symbol_tex import symbol_tex
 
-PUBLIC = True  # decided by the user (2026-10-13): show expressions with per-expression source links
 PRIVATE_FIELDS = ("formula", "original_formula", "tree", "latex", "notes", "name",
                   "constant_names", "variable_names", "c1", "hbar1", "c1_hbar1")
 
@@ -82,6 +82,12 @@ def apply_fixes(recs: list, rows: list, vol: str, fixes: dict) -> list:
             row["py"] = fx["new_formula"]
             symbols = {k[5:] for k in M.count_operators(row["py"]) if k.startswith("name:")}
             row["variable_names"] = [v for v in row.get("variable_names", []) if v in symbols]
+            if fx["error_type"] in {"subscript_order", "dropped_prime"}:
+                constants = PHYSICS_CONSTANTS | set(row.get("constant_names", [])) | {"pi", "e"}
+                row["variable_names"] = sorted(set(row["variable_names"]) | (symbols - constants))
+            if fx["error_type"] == "truncated_row":
+                row["tex"] = row["source_tex"]
+                row["rhs"] = ""
         elif fx["action"] == "constants":
             row["constant_names"] = sorted(set(row.get("constant_names", [])) | set(fx["add_constants"].split(";")))
             row["variable_names"] = [v for v in row.get("variable_names", []) if v not in row["constant_names"]]
@@ -113,7 +119,8 @@ def benchmark_index() -> dict:
         if not m:
             continue
         vol, ch = m.group(1), int(m.group(2))
-        eqs = {f"{vol}.{a}.{b}" for a, b in re.findall(r"\((\d+)\.(\d+)[a-z]?", r["source_locator"])}
+        locator = feynman_benchmark_locator(r["original_id"])
+        eqs = {f"{vol}.{a}.{b}" for a, b in re.findall(r"\((\d+)\.(\d+)[a-z]?", locator)}
         sig = (signature(r["formula"]), consts(r["formula"]))
         out.setdefault((vol, ch), []).append(dict(id=r["id"], eqs=eqs, sig=sig))
     return out
@@ -153,9 +160,9 @@ def row_to_json(row: dict, vol: str) -> dict:
         status="extension", family=None, family_role=None, representative=True, in_released=False,
         source_kind="html", source_url=row["url"],
         source_locator=f"Vol. {vol}, ch. {row['chapter']} {row['chapter_title']}, sec. {row['section']}, {where}",
-        notes="; ".join(p for p in (f"LaTeX: {row['tex']}", f"RHS used: {row['rhs']}") if p),
+        notes=f"LaTeX: {row['tex']}" + (f"; RHS used: {row['rhs']}" if row["rhs"] else ""),
         name="", constant_names=row.get("constant_names", []), variable_names=row.get("variable_names", []),
-        consideration="in", public=PUBLIC,
+        consideration="in",
     )
     rec = attach_counts(apply_constants(rec))
     d = rec.to_json()
@@ -244,12 +251,16 @@ def main() -> int:
             if family:
                 record.update(family=family, family_role="lecture_variant")
         unmatched = assign_overlap(recs, vol, bench)
+        for record in recs:
+            record["source_url"], record["source_locator"] = feynman_source(
+                record["id"], record["source_url"], record["source_locator"]
+            )
         bench_eqs = {e for (v, _), bs in bench.items() if v == vol for b in bs for e in b["eqs"]}
         payload = {
             "corpus": f"feynman_lectures_v{n}", "citation": CITATION[vol], "source_kind": "html",
             "source_url": f"https://www.feynmanlectures.caltech.edu/{vol}_toc.html",
             "board_url": f"https://www.feynmanlectures.caltech.edu/{vol}_toc.html", "board_label": f"Feynman Lectures Vol. {vol}",
-            "public": PUBLIC, "release_formulas": PUBLIC,
+            "release_formulas": True,
             "copyright_note": "(c) California Institute of Technology. Expressions shown with a link to the source equation at feynmanlectures.caltech.edu.",
             "extraction": "user-saved chapter HTML (data/feynman/) -> MathJax TeX + page macros -> display equations "
                           "-> selection rule quantity = closed-form RHS (+ Feynman-specific hazards) -> sympy parse_latex -> metalaw.count_operators; "

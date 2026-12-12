@@ -120,7 +120,8 @@ LAWS: tuple[LeemisLaw, ...] = (
         "Negative hypergeometric",
         "discrete",
         "binom(n1+x-1, x)*binom(n3-n1+n2-x-1, n2-x)/binom(n3+n2-1, n2)",
-        "x = max(0, n1+n2-n3), …, n2",
+        "x = 0, …, n2",
+        notes="0 < n1 < n3. Support follows the authors’ distribution chart.",
     ),
     LeemisLaw(
         "pascal",
@@ -365,7 +366,7 @@ LAWS: tuple[LeemisLaw, ...] = (
         "idb",
         "IDB",
         "continuous",
-        "(1+kappa*x)**(delta*x+gamma)/(1+kappa*x)**(gamma/kappa+1)*exp(-delta*x**2/2)",
+        "((1+kappa*x)*delta*x+gamma)/(1+kappa*x)**(gamma/kappa+1)*exp(-delta*x**2/2)",
         "x > 0",
         notes="γ ≥ 0",
     ),
@@ -435,6 +436,7 @@ LAWS: tuple[LeemisLaw, ...] = (
         "continuous",
         "exp(-(log(x/alpha)/beta)**2/2)/(sqrt(2*pi)*beta*x)",
         "x > 0",
+        notes="α > 0 and β > 0 in this parameterisation.",
     ),
     LeemisLaw(
         "logistic",
@@ -638,7 +640,7 @@ LAWS: tuple[LeemisLaw, ...] = (
         "weibull",
         "Weibull",
         "continuous",
-        "(beta/alpha)*x**(beta-1)*exp(-(x/alpha)**beta)",
+        "(beta/alpha)*x**(beta-1)*exp(-x**beta/alpha)",
         "x > 0",
     ),
 )

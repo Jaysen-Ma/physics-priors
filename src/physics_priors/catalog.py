@@ -6,9 +6,9 @@ The Constantin release lives at
 `data/catalog/{feynman,wiki,inflation}.json` from those CSVs, applying the Wikipedia annotations in `data/wiki_branches.json`.
 
 Source URLs, by corpus:
-  feynman   — one HTML chapter per id, `https://www.feynmanlectures.caltech.edu/{I,II,III}_{cc}.html`
-  wiki      — per-equation Wikipedia page once identified; until then the named-equations list
-  inflation — one PDF for every model, arXiv:1303.3787; locator is the model acronym
+  feynman   — paragraphs and tables in the Caltech HTML edition
+  wiki      — formula-specific Wikipedia sections or the citation for the recorded variant
+  inflation — model sections in Encyclopædia Inflationaris, arXiv:1303.3787v5
   feynman_lectures_v1/v2/v3 — Feynman Lectures chapter HTML, one link per equation
               ((c) Caltech; shown with source links; physics_priors.catalog_tools.build_feynman_lectures_catalog)
 """
@@ -20,8 +20,10 @@ import random
 import re
 from collections import Counter
 from dataclasses import asdict, dataclass, field
+from functools import cache
 from pathlib import Path
 from typing import Callable, Iterable
+from urllib.parse import quote
 
 from . import RANDOM_SEED
 from . import metalaw as M
@@ -73,15 +75,15 @@ WIKI_LIST_URL = (
 
 
 def wiki_article_url(title: str) -> str:
-    from urllib.parse import quote
     return "https://en.wikipedia.org/wiki/" + quote(
         title.replace(" ", "_"), safe=":_()'-*"
     )
 
 
 INFLATION_ABS_URL = "https://arxiv.org/abs/1303.3787"
-INFLATION_PDF_URL = "https://arxiv.org/pdf/1303.3787"
+INFLATION_HTML_URL = "https://arxiv.org/html/1303.3787v5"
 FEYNMAN_HOME_URL = "https://www.feynmanlectures.caltech.edu/"
+FEYNMAN_SOURCES = ROOT / "data" / "feynman_source_locations.csv"
 FEYNMAN_CHAPTER_URL = (
     "https://www.feynmanlectures.caltech.edu/{volume}_{chapter:02d}.html"
 )
@@ -122,8 +124,6 @@ class FormulaRecord:
     operator_counts: Counter = field(default_factory=Counter, repr=False, compare=False)
     consideration: str = ""
     branch: str = ""
-    # False: formula text may not be released; publish counts + refs only.
-    public: bool = True
 
     def to_json(self) -> dict:
         d = asdict(self)
@@ -193,22 +193,19 @@ def rewrite_units(record: FormulaRecord, mode: str) -> str:
       c1         — speed of light → 1
       hbar1      — unreduced h → 2πħ, then ħ = 1
       c1_hbar1   — both
-      natural    — the paper's EI convention applied here: every painted
-                   physics constant except M_Pl is set to 1 (ħ cancelled
-                   via hbar1 when h is a constant)
     """
     if mode == "as_written":
         return record.formula
+    if mode not in {"c1", "hbar1", "c1_hbar1"}:
+        raise ValueError(f"Unknown constant convention: {mode}")
     consts = set(record.constant_names)
     formula = record.formula
     drop: set[str] = set()
-    if mode in {"hbar1", "c1_hbar1", "natural"} and "h" in consts:
+    if mode in {"hbar1", "c1_hbar1"} and "h" in consts:
         formula = M.set_hbar_to_one(formula)
         consts.discard("h")
     if mode in {"c1", "c1_hbar1"}:
         drop.add("c")
-    if mode == "natural":
-        drop |= PHYSICS_CONSTANTS - {"M_Pl"}
     drop &= consts
     if drop:
         formula = M.set_names_to_one(formula, drop)
@@ -463,12 +460,38 @@ _FEYNMAN_PATCHES: dict[str, dict] = {
         "notes": ("Dipole field in polar form; also in FLP II.6. Working "
                   "default for this family."),
     },
+    "I.29.16": {
+        "notes": ("AI Feynman Table 4 gives the magnitude with a minus sign. "
+                  "Lecture Eq. (29.16) gives the squared amplitude with a plus sign. "
+                  "Shifting one phase by π converts between the two conventions."),
+    },
     "III.9.52": {
         "formula": "(p_d*Ef*t/(h/(2*pi)))**2*sin((omega-omega_0)*t/2)**2/((omega-omega_0)*t/2)**2",
         "notes": ("Lecture Eq. (9.52) squares the transition-amplitude prefactor. "
                   "The released formula omitted that square."),
     },
 }
+
+
+def feynman_benchmark_locator(original_id: str) -> str:
+    """Retain the equation aliases used to match the released benchmark to the Lectures."""
+    return _FEYNMAN_PATCHES.get(original_id, {}).get("source_locator", feynman_locator(original_id))
+
+
+@cache
+def feynman_source_locations() -> dict[str, tuple[str, str]]:
+    with FEYNMAN_SOURCES.open(newline="", encoding="utf-8") as stream:
+        return {row["id"]: (row["fragment"], row["locator"]) for row in csv.DictReader(stream)}
+
+
+def feynman_source(record_id: str, url: str | None, locator: str) -> tuple[str | None, str]:
+    """Link curated rows to static Caltech anchors rather than raw MathJax labels."""
+    fragment, revised_locator = feynman_source_locations().get(record_id, ("", ""))
+    if url and fragment:
+        url = f"{url.split('#', 1)[0]}#{fragment}"
+    elif url and "#Eq:" in url:
+        url = url.split("#", 1)[0]
+    return url, revised_locator or locator
 
 
 def seed_feynman(csv_path: Path | None = None) -> list[FormulaRecord]:
@@ -502,6 +525,10 @@ def seed_feynman(csv_path: Path | None = None) -> list[FormulaRecord]:
             setattr(rec, key, value)
         records.append(attach_counts(apply_constants(rec)))
     records.extend(attach_counts(apply_constants(r)) for r in _extra_feynman())
+    for record in records:
+        record.source_url, record.source_locator = feynman_source(
+            record.id, record.source_url, record.source_locator
+        )
     return records
 
 
@@ -526,6 +553,14 @@ def _rename_wiki_names(formula: str) -> str:
 
 
 _WIKI_PATCHES: dict[str, dict] = {
+    "Wiki_5": {
+        "formula": "P*pi*a**2",
+        "notes": "The source gives the load at one contact, δW = Pπa².",
+    },
+    "Wiki_6": {
+        "formula": "2*pi*a**3/3",
+        "notes": "The source gives the volume of one hemispherical wear particle.",
+    },
     # R is the molar gas constant on these rows, not a radius / resistance.
     # Wiki_31's R0 is Callendar resistance.
     "Wiki_7": {
@@ -573,6 +608,10 @@ _WIKI_PATCHES: dict[str, dict] = {
         "formula": "exp(-(z**2*q**2*kappa)/(8*pi*epsilonr*epsilon0*kb*T))",
         "notes": "Debye–Hückel. CSV `kB` renamed to Feynman `kb`.",
     },
+    "Wiki_41": {
+        "notes": "D_v is positive for an observer moving toward the source. "
+                 "The moving-source interpretation uses a first-order approximation.",
+    },
 }
 
 
@@ -619,8 +658,102 @@ _WIKI_PAGES: dict[str, tuple[str, str]] = {
     "Wiki_38": ("Churchill–Bernstein equation", "Nusselt number"),
     "Wiki_39": ("Darcy–Weisbach equation", "pipe pressure drop"),
     "Wiki_40": ("Debye–Hückel theory", "activity coefficient"),
-    "Wiki_41": ("Doppler effect", "moving source, stationary observer"),
+    "Wiki_41": ("Doppler effect", "moving observer, stationary source"),
 }
+
+
+_WIKI_SOURCE_SECTIONS = {
+    "1": "Theory",
+    "2": "Theory",
+    "3": "Theory",
+    "4": "Equation",
+    "5": "Derivation",
+    "6": "Derivation",
+    "7": "Formulation",
+    "8": "Modified_Arrhenius_equation",
+    "9": "Modified_Arrhenius_equation",
+    "10": "General_form",
+    "11": "Partition_function_and_measure",
+    "12": "Derivation",
+    "13": "The_original_BWR_equation",
+    "14": "Incompressible_flow_equation",
+    "15": "Incompressible_flow_equation",
+    "16": "Incompressible_flow_equation",
+    "17": "Incompressible_flow_equation",
+    "18": "Incompressible_flow_equation",
+    "19": "Incompressible_flow_equation",
+    "20": "Incompressible_flow_equation",
+    "21": "Compressible_flow_in_fluid_dynamics",
+    "22": "Compressible_flow_in_thermodynamics",
+    "23": "Expressions_for_the_equation_of_state",
+    "24": "Expressions_for_the_equation_of_state",
+    "25": "Expressions_for_the_equation_of_state",
+    "27": "Equation",
+    "28": "Sudden_expansion_of_a_pipe",
+    "29": "Sudden_expansion_of_a_pipe",
+    "30": "Changes_of_basis",
+    "32": "Linear_polymers:_one_monomer_in_excess",
+    "33": "Formulation",
+    "34": "Examples",
+    "35": "Examples",
+    "36": "Examples",
+    "37": "Examples",
+    "38": "Heat_transfer_definition",
+    "39": "Pressure-loss_equation",
+    "40": "Mathematical_development",
+    "41": "General",
+    "42": "Equation",
+    "43": "Common_versions_of_the_Fenske_equation",
+    "44": "Power_(intensity)_reflection_and_transmission_coefficients",
+    "45": "Power_(intensity)_reflection_and_transmission_coefficients",
+    "46": "Equation_for_monovalent_ions",
+    "49": "Pipe_equation",
+    "51": "Proportion_of_ligand-bound_receptors",
+    "59": "General_form_with_chemical_activities",
+    "60": "FAO_56_Penman-Monteith_equation",
+    "62": "Governing_equations",
+    "63": "Governing_equations",
+    "64": "Description",
+    "65": "General_form",
+    "66": "Description",
+    "67": "Use",
+    "68": "The_equation",
+    "69": "Stokes–Einstein–Sutherland_equation",
+    "73": "Van_Deemter_equation",
+    "74": "Description",
+    "75": "Simplification_to_planar_geometry,_Young's_relation",
+    "77": "Preliminaries",
+    "78": "Separation_of_variables",
+    "79": "Dirac's_relativistic_quantum_mechanics",
+    "80": "Definition",
+    "81": "Equation",
+    "82": "Mathematical_details",
+    "84": "Free_spin-0_particle",
+    "85": "Continuity_equation_for_quantum_mechanics",
+    "87": "Path_integral",
+    "88": "Derivation",
+}
+_WIKI_SOURCE_ARTICLES = {
+    "56": "Clausius–Mossotti relation",
+    "69": "Einstein relation (kinetic theory)",
+    "75": "Wetting",
+}
+
+
+def _wiki_source(ident: str, article: str) -> dict[str, str]:
+    row = ident.removeprefix("Wiki_")
+    if row == "54":
+        return {
+            "source_kind": "pdf",
+            "source_url": "https://www.pnnl.gov/sites/default/files/media/file/WTP-RPT-098.pdf#page=48",
+            "source_locator": "PNNL WTP-RPT-098, Eq. (4.15) and friction-factor definitions",
+        }
+    article = _WIKI_SOURCE_ARTICLES.get(row, article)
+    url = wiki_article_url(article)
+    section = _WIKI_SOURCE_SECTIONS.get(row)
+    if section:
+        url += "#" + quote(section, safe="_,().-")
+    return {"source_kind": "html", "source_url": url, "source_locator": article}
 
 
 def seed_wiki(csv_path: Path | None = None) -> list[FormulaRecord]:
@@ -634,6 +767,13 @@ def seed_wiki(csv_path: Path | None = None) -> list[FormulaRecord]:
         formula = row[2]
         if not original_id or not formula.strip():
             continue
+        page = _WIKI_PAGES.get(original_id)
+        if page:
+            article, name = page
+            source = _wiki_source(original_id, article)
+        else:
+            name = ""
+            source = {"source_kind": "html", "source_url": WIKI_LIST_URL, "source_locator": row[1].strip()}
         rec = FormulaRecord(
             corpus="wiki",
             original_id=original_id,
@@ -645,17 +785,10 @@ def seed_wiki(csv_path: Path | None = None) -> list[FormulaRecord]:
             status="original",
             family=None, family_role=None,
             representative=True, in_released=True,
-            source_kind="html",
-            source_url=WIKI_LIST_URL,
-            source_locator=row[1].strip(),
+            **source,
             notes="",
+            name=name,
         )
-        page = _WIKI_PAGES.get(original_id)
-        if page:
-            article, name = page
-            rec.name = name
-            rec.source_url = wiki_article_url(article)
-            rec.source_locator = article
         for key, value in _WIKI_PATCHES.get(original_id, {}).items():
             setattr(rec, key, value)
         rec.formula = _rename_wiki_names(rec.formula)
@@ -692,7 +825,7 @@ _WIKI_EXTENSION = (
     ("Hazen–Williams equation", "pipe flow speed",
      "k*C*R**0.63*S**0.54", ("R",), ()),
     ("Henderson–Hasselbalch equation", "pH from pKa",
-     "pK_a+log(Base/Acid)", (), ()),
+     "pK_a+log(Base/Acid)/log(10)", (), ()),
     ("Hill equation (biochemistry)", "fractional occupancy",
      "L**n/(K_d+L**n)", (), ()),
     ("Kapustinskii equation", "lattice energy",
@@ -701,9 +834,9 @@ _WIKI_EXTENSION = (
      "A*cos(2*phi)+B*cos(phi)+C", (), ()),
     ("Kozeny–Carman equation", "pressure drop through a packed bed",
      "150*mu/(Phi**2*d_p**2)*((1-eps)**2)/(eps**3)*V_0", (), ()),
-    ("Leonard–Merritt mass estimator", "mass inside radius R",
+    ("Leonard–Merritt mass estimator", "single-tracer contribution to the sample-averaged mass estimate",
      "(16/(3*pi*G))*R*(2*V_R**2+V_T**2)", ("R",), ()),
-    ("Lorentz–Lorenz equation", "molar refractivity",
+    ("Lorentz–Lorenz equation", "Clausius–Mossotti number-density polarizability",
      "N*alpha/(3*epsilon0)", (), ()),
     ("Mark–Houwink equation", "intrinsic viscosity",
      "K*M**a", (), ()),
@@ -743,7 +876,7 @@ _WIKI_EXTENSION = (
      "A+B/u+C*u", (), ()),
     ("Van der Waals equation", "pressure",
      "R*T/(v-b)-a/v**2", (), ()),
-    ("Young–Dupré equation", "Young: γ_SL + γ_LG cos θ",
+    ("Young–Dupré equation", "Young’s contact-angle relation for a planar interface",
      "gamma_SL+gamma_LG*cos(theta)", (), ()),
     ("Young–Laplace equation", "pressure jump",
      "-gamma*(1/R_1+1/R_2)", (), ()),
@@ -767,9 +900,7 @@ def _wiki_extension_records(start: int) -> list[FormulaRecord]:
             status="extension",
             family=None, family_role=None,
             representative=True, in_released=False,
-            source_kind="html",
-            source_url=wiki_article_url(article),
-            source_locator=article,
+            **_wiki_source(wid, article),
             notes=note,
             name=name,
             constant_names=list(constants),
@@ -783,8 +914,7 @@ def _wiki_extension_records(start: int) -> list[FormulaRecord]:
 # Defining equations of quantum mechanics, one per law, from the Wikipedia
 # article. Equality is the root and is not an operator. A differentiation
 # variable, an integral measure, and a domain label are not nodes.
-# `I` is the imaginary unit. Not part of the released 41 or the algebraic
-# extension, and not drawn on the Wikipedia scatter.
+# `I` is the imaginary unit. These expressions are included for reference.
 _WIKI_QM = (
     ("Schrödinger equation", "time-dependent Schrödinger equation",
      "I*hbar*Partial(Psi) = -hbar**2/(2*m)*Partial2(Psi) + V*Psi",
@@ -799,7 +929,7 @@ _WIKI_QM = (
      "Partial2(phi)/c**2 - Laplacian(phi) + m**2*c**2/hbar**2*phi = 0",
      (), ("hbar",)),
     ("Pauli equation", "Pauli equation",
-     "Dot(sigma, p - q*A)**2/(2*m)*psi + q*phi*psi = I*hbar*Partial(psi)",
+     "(Dot(sigma, p - q*A)**2/(2*m) + q*phi)*psi = I*hbar*Partial(psi)",
      (), ("I", "hbar")),
     ("Heisenberg picture", "Heisenberg equation of motion",
      "D(A) = I/hbar*Commutator(H, A) + Partial(A)",
@@ -828,8 +958,7 @@ _WIKI_QM = (
 def _wiki_qm_records(start: int) -> list[FormulaRecord]:
     note = ("Defining equation from the Wikipedia article. Equality is the "
             "root and is not an operator. Differentiation variables and the "
-            "path measure are binders, not nodes. Not in the released 41 "
-            "or the algebraic extension.")
+            "path measure are binders, not nodes.")
     records = []
     for i, (article, name, formula, variables, constants) in enumerate(_WIKI_QM):
         wid = f"Wiki_{start + i}"
@@ -841,12 +970,11 @@ def _wiki_qm_records(start: int) -> list[FormulaRecord]:
             original_formula=formula,
             output=None,
             n_variables=0, n_numbers=0, n_constants=0, complexity=0,
-            status="qm",
+            status="extension",
             family=None, family_role=None,
             representative=True, in_released=False,
-            source_kind="html",
-            source_url=wiki_article_url(article),
-            source_locator=article,
+            consideration="out",
+            **_wiki_source(wid, article),
             notes=note,
             name=name,
             constant_names=list(constants),
@@ -932,25 +1060,54 @@ _EI_NAMES = {
     "RCIPI": "Radiatively Corrected Inflection Point Inflation",
 }
 
+# Model sections in the versioned Encyclopædia Inflationaris HTML.
+_EI_SECTIONS = {
+    "SI": "S4.SS1",
+    "RCHI": "S5.SS1", "LFI": "S5.SS2", "MLFI": "S5.SS3", "RCMI": "S5.SS4",
+    "RCQI": "S5.SS5", "NI": "S5.SS6", "ESI": "S5.SS7", "PLI": "S5.SS8",
+    "KMII": "S5.SS9", "HF1I": "S5.SS10", "CWI": "S5.SS11", "LI": "S5.SS12",
+    "RpI": "S5.SS13", "DWI": "S5.SS14", "MHI": "S5.SS15", "RGI": "S5.SS16",
+    "MSSMI": "S5.SS17", "RIPI": "S5.SS18", "AI": "S5.SS19", "CNAI": "S5.SS20",
+    "CNBI": "S5.SS21", "OSTI": "S5.SS22", "WRI": "S5.SS23", "CCSI": "S5.SS25",
+    "SBKI": "S5.SS26", "AHI": "S5.SS27", "PAI": "S5.SS28", "SAAI": "S5.SS29",
+    "TMI": "S5.SS30",
+    "SFI": "S6.SS1", "II": "S6.SS2", "KMIII": "S6.SS3", "LMI": "S6.SS4",
+    "TWI": "S6.SS5", "GMSSMI": "S6.SS6", "GRIPI": "S6.SS7", "BSUSYBI": "S6.SS8",
+    "TI": "S6.SS9", "PSNI": "S6.SS11", "NCKI": "S6.SS12", "CSI": "S6.SS13",
+    "OI": "S6.SS14", "CNCI": "S6.SS15", "SBI": "S6.SS16", "SSBI": "S6.SS17",
+    "IMI": "S6.SS18", "BI": "S6.SS19", "SAII": "S6.SS20", "VFMI": "S6.SS21",
+    "FI": "S6.SS22", "HBI": "S6.SS23", "SHI": "S6.SS24", "DEI": "S6.SS25",
+    "SDI": "S6.SS26", "GDWI": "S6.SS27", "SABI": "S6.SS29", "SATI": "S6.SS30",
+    "RMI": "S7.SS1", "VHI": "S7.SS2", "DSI": "S7.SS3", "GMLFI": "S7.SS4",
+    "LPI": "S7.SS5", "CNDI": "S7.SS6", "SAIII": "S7.SS7", "RCLFI": "S7.SS8",
+    "NCLI": "S7.SS9", "HNI": "S7.SS10", "NFI": "S7.SS11", "RCIPI": "S7.SS12",
+}
+
 # Source details for the expressions in Encyclopaedia Inflationaris.
 _EI_SOURCE_NOTES = {
     "HF1I": "Martin et al., Eq. (5.142).",
     "CNAI": "Martin et al., Eq. (5.291).",
+    "CNBI": "The subtraction of 3 is outside the (3 − α²) factor.",
     "SFI": "In Eq. (6.1), a0 denotes μ and a1 denotes p.",
     "II": "Martin et al., Eq. (6.23), contains two amplitude terms.",
+    "KMIII": "The model derivation uses (φ/M_Pl)^(4/3) in both places, as does ASPIC. The summary table omits both powers.",
+    "CNCI": "The subtraction of 3 is outside the (3 + α²) factor.",
     "SAII": "Martin et al., Eq. (6.351).",
-    "VFMI": "The field ratio φ/M_Pl enters both bracketed factors in the source expression.",
+    "VFMI": "Both field factors contain √(3β), and the prefactor raises its field factor to 2α/(2−α).",
     "DEI": "Martin et al., Eq. (6.419).",
     "VHI": "Martin et al., Eq. (7.21).",
     "DSI": "Martin et al., Eq. (7.46).",
+    "RCLFI": "a1 is the exponent p, and a2 is the independent correction coefficient α.",
 }
+
+_EI_SOURCE_EQUATIONS = {"CNBI": 467, "KMIII": 699, "CNCI": 907, "VFMI": 1029, "RCLFI": 1282}
 
 # CSV Filename blank, Number blank, between SAII (#48) and FI (#50).
 _VFMI_CSV = (
     "(M**4)*(1-b*(2*(1+(2-a)/(2*sqrt(3)*b))*x/c)**(-1))*exp("
     "3*b/(1-a)*((1+((2-a)/2*sqrt(3)*b)*x/c)**(2*(1-a)/(2-a))-1))"
 )
-# Martin table / ASPIC, CSV `c` spelling. Applied before rename_ei_c.
+# Model equations and ASPIC, with the CSV's `c` spelling for M_Pl.
 # The original_formula field preserves the released CSV string.
 _EI_FORMULA_PATCHES = {
     # Table + ASPIC rchisr: AI x / (16 π² √6), not A/π²·16·√6.
@@ -958,12 +1115,14 @@ _EI_FORMULA_PATCHES = {
         "(M**4)*(1-2*exp(-sqrt(2/3)*x/c)"
         "+(A/(16*pi**2*sqrt(6)))*(x/c))"
     ),
-    # Both (1+…) factors are 1 + (2-α)/(2 √3 β)·(φ/M_Pl); CSV multiplied
-    # the first (1+…) by x/c from the outside.
+    "CNBI": "(M**4)*((3-a**2)*tan(a*x/(c*sqrt(2)))**2-3)",
+    "KMIII": "(M**4)*(1-a0*(x/c)**(4/3)*exp(-a1*(x/c)**(4/3)))",
+    "CNCI": "(M**4)*((3+a0**2)*coth(a0*x/(c*sqrt(2)))**2-3)",
     "VFMI": (
-        "(M**4)*(1-b*(2*(1+(2-a)/(2*sqrt(3)*b)*(x/c)))**(-1))*exp("
-        "3*b/(1-a)*((1+(2-a)/(2*sqrt(3)*b)*(x/c))**(2*(1-a)/(2-a))-1))"
+        "(M**4)*(1-b/(2*(1+(2-a)/(2*sqrt(3*b))*(x/c))**(2*a/(2-a))))*exp("
+        "3*b/(1-a)*((1+(2-a)/(2*sqrt(3*b))*(x/c))**(2*(1-a)/(2-a))-1))"
     ),
+    "RCLFI": "(M**4)*((x/a0)**a1+a2*(x/a0)**4*log(x/a0))",
     "CCSI": (
         "(M**4)*((1-exp(-sqrt(2/3)*x/c))**2*"
         "(1+sqrt(1+3*a0*(exp(sqrt(2/3)*x/c)-1))+2*a0*(exp(sqrt(2/3)*x/c)-1))"
@@ -988,9 +1147,8 @@ def rename_ei_c(formula: str) -> str:
 def seed_inflation(csv_path: Path | None = None) -> list[FormulaRecord]:
     """Seed Encyclopaedia Inflationaris from Inflation.csv. CSV is not edited.
 
-    Catalog id is the CSV Filename. The blank Filename is VFMI. Six
-    unbalanced-bracket rows get `metalaw.EI_BRACKET_REPAIRS` as `formula`;
-    Source-checked formulas in `_EI_FORMULA_PATCHES` take precedence.
+    Catalog id is the CSV Filename. The blank Filename is VFMI. Rows with
+    unbalanced brackets use a source-checked formula or a bracket repair.
     RCHI's A is a constant.
     `original_formula` stays the CSV string. Status stays original.
     CSV `c` is renamed `M_Pl`.
@@ -1032,8 +1190,13 @@ def seed_inflation(csv_path: Path | None = None) -> list[FormulaRecord]:
                 notes.append(
                     "CSV has unbalanced brackets; catalog formula is "
                     "metalaw.EI_BRACKET_REPAIRS. Inflation.csv is not edited.")
-        csv_number = row[1].strip()
-        locator = rec_id if not csv_number else f"{rec_id} (CSV #{csv_number})"
+        section = _EI_SECTIONS[rec_id]
+        locator = f"Sec. {section[1:].replace('.SS', '.')} ({rec_id})"
+        fragment = section
+        if rec_id in _EI_SOURCE_EQUATIONS:
+            equation = _EI_SOURCE_EQUATIONS[rec_id]
+            fragment = f"{section.split('.')[0]}.E{equation}"
+            locator = f"Eq. ({equation}) ({rec_id})"
         rec = FormulaRecord(
             corpus="inflation",
             original_id=csv_id,
@@ -1045,8 +1208,8 @@ def seed_inflation(csv_path: Path | None = None) -> list[FormulaRecord]:
             status="original",
             family=None, family_role=None,
             representative=True, in_released=True,
-            source_kind="pdf",
-            source_url=INFLATION_PDF_URL,
+            source_kind="html",
+            source_url=f"{INFLATION_HTML_URL}#{fragment}",
             source_locator=locator,
             notes=" ".join(notes),
             name=_EI_NAMES[rec_id],
@@ -1253,7 +1416,8 @@ def scatter_records(corpus: str) -> list[FormulaRecord]:
         return [r for r in recs if r.consideration == "in" and r.formula.strip()]
     if corpus == "wiki":
         return [r for r in recs
-                if r.formula.strip() and (r.in_released or r.status == "extension")]
+                if r.formula.strip() and r.consideration != "out"
+                and (r.in_released or r.status == "extension")]
     return select(recs, "released")
 
 
@@ -1587,15 +1751,14 @@ def main() -> int:
             }),
             ("wiki", seed_wiki(), wiki_path(), {
                 **released_csv_meta("Wiki.csv"),
-                "source_kind": "html",
-                "source_url_note": "per-record Wikipedia article, not the named-equations list",
+                "source_url_note": "Per-record source, with the relevant section or PDF page where available.",
                 "board_url": WIKI_LIST_URL,
                 "board_label": "named-equations list",
             }),
             ("inflation", seed_inflation(), inflation_path(), {
                 **released_csv_meta("Inflation.csv"),
-                "source_kind": "pdf",
-                "source_url": INFLATION_PDF_URL,
+                "source_kind": "html",
+                "source_url": INFLATION_HTML_URL,
                 "board_url": INFLATION_ABS_URL,
                 "board_label": "arXiv:1303.3787",
                 "M_Pl_is": "reduced Planck mass (CSV wrote c)",
